@@ -1,0 +1,81 @@
+{
+  "total_datasets": 116,
+  "by_access_tier": {
+    "credentialed_dua": 8,
+    "open_direct": 99,
+    "open_registration": 5,
+    "restricted_application": 4
+  },
+  "by_repository": {
+    "Ajou University ABMI (ecgview.org)": 1,
+    "Aliyun TianChi": 1,
+    "BDSP / AWS Open Data": 1,
+    "Figshare": 3,
+    "Figshare / pecg.nbscn.org": 1,
+    "ICBEB / GitHub community mirror (DeepPSP/torch_ecg)": 1,
+    "ICBEB / PhysioNet Challenge 2020-2021 mirror": 1,
+    "PhysioNet": 99,
+    "SciLifeLab Figshare": 1,
+    "Springer Nature Figshare": 1,
+    "UK Biobank Showcase": 1,
+    "Zenodo": 4,
+    "Zenodo (torch_ecg verbatim mirror)": 1
+  },
+  "by_recording_type": {
+    "continuous": 52,
+    "epoched": 9,
+    "mixed": 4,
+    "short_snapshot": 50,
+    "unknown": 1
+  },
+  "by_raw_or_processed": {
+    "derivative_declared": 19,
+    "mixed": 4,
+    "phantom_synthetic": 4,
+    "preprocessed_declared": 6,
+    "raw_declared": 82,
+    "unknown": 1
+  },
+  "by_sync_evidence_level": {
+    "L0_single_modality": 77,
+    "L2_same_subject_or_session_name": 19,
+    "L3_shared_container_or_hardware_clock": 20
+  },
+  "by_verification_status": {
+    "api_tree_verified": 86,
+    "paper_only_needs_portal_check": 2,
+    "primary_page_verified": 28
+  },
+  "multimodal_datasets": 39,
+  "single_modality_datasets": 77,
+  "has_diagnostic_text_datasets": 12,
+  "synthetic_phantom_datasets": 4,
+  "raw_storage_gb_sum_with_overlaps": 11096.49,
+  "unique_real_waveform_datasets_all_tiers": 82,
+  "open_unique_real_count": 74,
+  "open_unique_real_storage_gb": 8403.83,
+  "open_unique_real_declared_hours_known_only": 634888.3,
+  "open_unique_real_recordings_known_only": 1949038,
+  "open_unique_real_subjects_known_only": 554688,
+  "open_unique_short_count": 28,
+  "open_unique_short_recordings": 1318994,
+  "open_unique_short_subjects": 509551,
+  "open_unique_short_gb": 161.51,
+  "open_unique_short_hours_known_only": 2533.95,
+  "open_unique_cont_count": 40,
+  "open_unique_cont_recordings": 620975,
+  "open_unique_cont_subjects": 43855,
+  "open_unique_cont_gb": 8151.34,
+  "open_unique_cont_hours_known_only": 632164.7,
+  "open_unique_other_count": 6,
+  "open_unique_other_recordings": 9069,
+  "open_unique_other_subjects": 1282,
+  "open_unique_other_gb": 90.98,
+  "open_unique_other_hours_known_only": 189.66,
+  "credentialed_unique_real_count": 3,
+  "credentialed_unique_real_recordings": 11729495,
+  "credentialed_unique_real_subjects": 2168772,
+  "open_reg_unique_real_count": 5,
+  "restricted_unique_real_count": 2,
+  "cinc_2020_2021_incremental_unique_records_note": 13797
+}

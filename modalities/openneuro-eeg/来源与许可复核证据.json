@@ -1,0 +1,686 @@
+{
+  "frozen_utc": "2026-12-21T15:50:30+00:00",
+  "checked_utc": "2026-12-21T17:26:18+00:00",
+  "scope": "selected pinned roots (README discrepancy or missing license)",
+  "datasets": [
+    {
+      "id": "ds001971",
+      "tag": "1.1.1",
+      "catalog_license": "Creative commons",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "466d916f5f31168088c01869ca7ff375a94f44c1",
+          "size": 871,
+          "source": "https://openneuro.org/crn/datasets/ds001971/objects/466d916f5f31168088c01869ca7ff375a94f44c1?filename=dataset_description.json",
+          "fields": {
+            "Name": "Audiocue walking study",
+            "License": "Creative commons",
+            "DatasetDOI": "10.18112/openneuro.ds001971.v1.1.1",
+            "ReferencesAndLinks": [
+              "http://www.jneurosci.org/content/36/7/2212.short"
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds002721",
+      "tag": "1.0.3",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "8e7919eba1bd3b9752b0c13bb5bf7fe3d8efbbc0",
+          "size": 391,
+          "source": "https://openneuro.org/crn/datasets/ds002721/objects/8e7919eba1bd3b9752b0c13bb5bf7fe3d8efbbc0?filename=dataset_description.json",
+          "fields": {
+            "Name": "An EEG dataset recorded during affective music listening",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds002721.v1.0.3"
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds002723",
+      "tag": "1.1.0",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "fec133fc3776f40500129de91c29212d8ecfa7fc",
+          "size": 432,
+          "source": "https://openneuro.org/crn/datasets/ds002723/objects/fec133fc3776f40500129de91c29212d8ecfa7fc?filename=dataset_description.json",
+          "fields": {
+            "Name": "A dataset recorded during development of an affective brain-computer music interface: testing session",
+            "License": "CC0",
+            "DatasetDOI": "10.18112/openneuro.ds002723.v1.1.0"
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds003620",
+      "tag": "1.1.1",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "LICENSE",
+          "object": "MD5E-s25297--70050bcd6964eb2a5e0149891fde89b3",
+          "size": 25297,
+          "source": "https://openneuro.org/crn/datasets/ds003620/objects/MD5E-s25297--70050bcd6964eb2a5e0149891fde89b3?filename=LICENSE",
+          "opening_lines": [
+            "ODC Open Database License (ODbL)",
+            "Preamble",
+            "The Open Database License (ODbL) is a license agreement intended to",
+            "allow users to freely share, modify, and use this Database while",
+            "maintaining this same freedom for others. Many databases are covered by"
+          ]
+        },
+        {
+          "path": "dataset_description.json",
+          "object": "eeaabcadaf6c1df7c8f90f3085411f25c96f6235",
+          "size": 1569,
+          "source": "https://openneuro.org/crn/datasets/ds003620/objects/eeaabcadaf6c1df7c8f90f3085411f25c96f6235?filename=dataset_description.json",
+          "fields": {
+            "Name": "Runabout: A mobile EEG study of auditory oddball processing in laboratory and real-world conditions",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds003620.v1.1.1",
+            "ReferencesAndLinks": [
+              "Liebherr, Corcoran, et al. (2021). EEG and behavioral correlates of attentional processing while walking and navigating naturalistic environments. Sci Rep 11, 22325. doi: 10.1038/s41598-021-01772-8"
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "LICENSE",
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds003751",
+      "tag": "1.0.6",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "LICENSE",
+          "object": "MD5E-s25297--70050bcd6964eb2a5e0149891fde89b3",
+          "size": 25297,
+          "source": "https://openneuro.org/crn/datasets/ds003751/objects/MD5E-s25297--70050bcd6964eb2a5e0149891fde89b3?filename=LICENSE",
+          "opening_lines": [
+            "ODC Open Database License (ODbL)",
+            "Preamble",
+            "The Open Database License (ODbL) is a license agreement intended to",
+            "allow users to freely share, modify, and use this Database while",
+            "maintaining this same freedom for others. Many databases are covered by"
+          ]
+        },
+        {
+          "path": "dataset_description.json",
+          "object": "6a07181f23b9350c90c8b7c105a7cbc8643be72c",
+          "size": 1818,
+          "source": "https://openneuro.org/crn/datasets/ds003751/objects/6a07181f23b9350c90c8b7c105a7cbc8643be72c?filename=dataset_description.json",
+          "fields": {
+            "Name": "Dataset on Emotion with Naturalistic Stimuli (DENS)",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds003751.v1.0.6",
+            "DatasetType": "raw",
+            "ReferencesAndLinks": [
+              "Mishra, Sudhakar, Mohammad Asif, and Uma Shankar Tiwary. \"Dataset on Emotions using Naturalistic Stimuli (DENS).\" bioRxiv (2021).",
+              "Mishra, S., Asif, M., & Tiwary, U. S. (2021). Naturalistic paradigm reveals multi-component emotion dynamics in theta and beta bands using DENS dataset. bioRxiv, 2021-08."
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "LICENSE",
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds005021",
+      "tag": "1.2.1",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "22901b3e6aa9e2ae23bc99a186a20819c9c4298a",
+          "size": 942,
+          "source": "https://openneuro.org/crn/datasets/ds005021/objects/22901b3e6aa9e2ae23bc99a186a20819c9c4298a?filename=dataset_description.json",
+          "fields": {
+            "Name": "Tilt Illusion by Phase",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds005021.v1.2.1"
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds005170",
+      "tag": "1.1.2",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "accc4430498147c2f5021dee86c25072c9e39874",
+          "size": 1440,
+          "source": "https://openneuro.org/crn/datasets/ds005170/objects/accc4430498147c2f5021dee86c25072c9e39874?filename=dataset_description.json",
+          "fields": {
+            "Name": "Chisco",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds005170.v1.1.2"
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds005305",
+      "tag": "1.0.1",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "311e9467e8d1a1b88f5bb91f0d9d7b78146b9c58",
+          "size": 478,
+          "source": "https://openneuro.org/crn/datasets/ds005305/objects/311e9467e8d1a1b88f5bb91f0d9d7b78146b9c58?filename=dataset_description.json",
+          "fields": {
+            "Name": "EEG Resting-state Microstates Correlates of Executive Functions",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds005305.v1.0.1",
+            "ReferencesAndLinks": [
+              "https://osf.io/zfhcn/"
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds005383",
+      "tag": "1.0.0",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "a70c712533f1f176cb27cb6a386aa9891781123b",
+          "size": 584,
+          "source": "https://openneuro.org/crn/datasets/ds005383/objects/a70c712533f1f176cb27cb6a386aa9891781123b?filename=dataset_description.json",
+          "fields": {
+            "Name": "TMNRED, A Chinese Language EEG Dataset for Fuzzy Semantic Target Identification in Natural Reading Environments",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds005383.v1.0.0",
+            "DatasetType": "raw"
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds005620",
+      "tag": "1.0.0",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "cfde66836563f30ade158c7941d0b45563c34d37",
+          "size": 1025,
+          "source": "https://openneuro.org/crn/datasets/ds005620/objects/cfde66836563f30ade158c7941d0b45563c34d37?filename=dataset_description.json",
+          "fields": {
+            "Name": "A repeated awakening study exploring the capacity of complexity measures to capture dreaming during propofol sedation",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds005620.v1.0.0",
+            "DatasetType": "raw"
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds005688",
+      "tag": "1.0.1",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "b0a8ae28656a603e2d4fcac85d4ffbf1ad2e78f2",
+          "size": 861,
+          "source": "https://openneuro.org/crn/datasets/ds005688/objects/b0a8ae28656a603e2d4fcac85d4ffbf1ad2e78f2?filename=dataset_description.json",
+          "fields": {
+            "Name": "visStim",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds005688.v1.0.1",
+            "ReferencesAndLinks": [
+              "https://in_submission_for_publication.com/VisStim"
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds005815",
+      "tag": "2.0.1",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "bb499de6eae8ed7c4e4a4df0e08b23d6be2d10c3",
+          "size": 804,
+          "source": "https://openneuro.org/crn/datasets/ds005815/objects/bb499de6eae8ed7c4e4a4df0e08b23d6be2d10c3?filename=dataset_description.json",
+          "fields": {
+            "Name": "A Human EEG\nDataset for Multisensory Perception and Mental\nImagery",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds005815.v2.0.1",
+            "DatasetType": "raw",
+            "SourceDatasets": [
+              {
+                "URL": "N/A",
+                "Version": "N/A"
+              }
+            ],
+            "GeneratedBy": [
+              {
+                "Name": "N/A",
+                "Version": "N/A",
+                "CodeURL": ""
+              }
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds005946",
+      "tag": "1.0.1",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "e293a4bcd579fb3b7dc450e2abbf5bcfaf94537c",
+          "size": 1139,
+          "source": "https://openneuro.org/crn/datasets/ds005946/objects/e293a4bcd579fb3b7dc450e2abbf5bcfaf94537c?filename=dataset_description.json",
+          "fields": {
+            "Name": "ERC_CoG PROMENADE - WP2 - MetaImagery (Metaphor and Mental Imagery)",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds005946.v1.0.1",
+            "DatasetType": "derivative",
+            "GeneratedBy": [
+              {
+                "Name": "FieldTrip",
+                "Version": "20241025",
+                "Description": "data2bids converter",
+                "CodeURL": "https://github.com/fieldtrip/fieldtrip/blob/release/data2bids.m",
+                "URI": "https://www.fieldtriptoolbox.org"
+              }
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds006563",
+      "tag": "1.0.0",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "a2f810ea51f72b7f3f73740ca54538399e7d2479",
+          "size": 647,
+          "source": "https://openneuro.org/crn/datasets/ds006563/objects/a2f810ea51f72b7f3f73740ca54538399e7d2479?filename=dataset_description.json",
+          "fields": {
+            "Name": "Dimension-based attention modulates early visual processing",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds006563.v1.0.0",
+            "ReferencesAndLinks": [
+              "Gramann, K., Töllner, T. and Müller, H.J. (2010), Dimension-based attention modulates early visual processing. Psychophysiology, 47: 968-978. https://doi.org/10.1111/j.1469-8986.2010.00998.x"
+            ],
+            "GeneratedBy": [
+              {
+                "Name": "EEG-BIDS",
+                "Version": "10.2"
+              }
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds006801",
+      "tag": "1.0.0",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "a483d97191665e652b5d54bd0d273d42b621a72d",
+          "size": 924,
+          "source": "https://openneuro.org/crn/datasets/ds006801/objects/a483d97191665e652b5d54bd0d273d42b621a72d?filename=dataset_description.json",
+          "fields": {
+            "Name": "Resting-state EEG before and after different study methods",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds006801.v1.0.0",
+            "DatasetType": "raw"
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds006850",
+      "tag": "1.0.0",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "231614af9a3401dac09ffaa6183768ec30797764",
+          "size": 911,
+          "source": "https://openneuro.org/crn/datasets/ds006850/objects/231614af9a3401dac09ffaa6183768ec30797764?filename=dataset_description.json",
+          "fields": {
+            "Name": "Urban Appraisal: Physiological Recording during Rating of Different Urban Environments",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds006850.v1.0.0",
+            "DatasetType": "raw",
+            "ReferencesAndLinks": [
+              "n/a"
+            ],
+            "GeneratedBy": [
+              {
+                "Name": "FieldTrip",
+                "Version": "unknown",
+                "Description": "data2bids converter",
+                "URI": "https://www.fieldtriptoolbox.org"
+              }
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds007221",
+      "tag": "1.0.3",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "f9a1f2f88128cca55f9035f876ef564d6deab593",
+          "size": 939,
+          "source": "https://openneuro.org/crn/datasets/ds007221/objects/f9a1f2f88128cca55f9035f876ef564d6deab593?filename=dataset_description.json",
+          "fields": {
+            "Name": "Cross-Environment Multi-Paradigm Motor Imagery EEG Dataset",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds007221.v1.0.3",
+            "DatasetType": "raw",
+            "GeneratedBy": [
+              {
+                "Name": "MNE-BIDS",
+                "Version": "0.17.0",
+                "CodeURL": "https://mne.tools/mne-bids/"
+              }
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds007541",
+      "tag": "1.0.2",
+      "catalog_license": null,
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "SHA256E-s1539--de9dccb499899606d5a9c8c645feec77e79a76efd20fad449946d4201624a0c7.json",
+          "size": 1539,
+          "source": "https://openneuro.org/crn/datasets/ds007541/objects/SHA256E-s1539--de9dccb499899606d5a9c8c645feec77e79a76efd20fad449946d4201624a0c7.json?filename=dataset_description.json",
+          "fields": {
+            "Name": "Multi-identity Information Authentication EEG Dataset",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds007541.v1.0.2",
+            "DatasetType": "raw",
+            "ReferencesAndLinks": [
+              "OpenNeuro accession number: ds007541"
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds007609",
+      "tag": "1.0.0",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "80807d2061cbe51e82a9e4c1623c029d72fbface",
+          "size": 1020,
+          "source": "https://openneuro.org/crn/datasets/ds007609/objects/80807d2061cbe51e82a9e4c1623c029d72fbface?filename=dataset_description.json",
+          "fields": {
+            "Name": "Resting-State EEG and Trait Anxiety",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds007609.v1.0.0",
+            "DatasetType": "raw",
+            "ReferencesAndLinks": [
+              "https://doi.org/10.1162/IMAG.a.44"
+            ],
+            "SourceDatasets": [],
+            "GeneratedBy": [
+              {
+                "Name": "Custom MATLAB scripts",
+                "Description": "BIDS conversion scripts in code/ directory"
+              }
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds007720",
+      "tag": "1.0.1",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "3a77436df2a3683ee4e481fe8a7d6d475c133148",
+          "size": 2443,
+          "source": "https://openneuro.org/crn/datasets/ds007720/objects/3a77436df2a3683ee4e481fe8a7d6d475c133148?filename=dataset_description.json",
+          "fields": {
+            "Name": "BCI-FIT: A customization protocol for communication brain-computer interface systems.",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds007720.v1.0.1",
+            "DatasetType": "raw",
+            "ReferencesAndLinks": [
+              "https://github.com/CAMBI-tech/BciPy"
+            ],
+            "SourceDatasets": [
+              {
+                "URL": "Original BciPy raw recordings retained at OHSU; not publicly distributed. Contact petersbe@ohsu.edu for access requests.",
+                "Version": "BciPy 2.0.0"
+              }
+            ],
+            "GeneratedBy": [
+              {
+                "Name": "BciPy convert_study_to_bids.py",
+                "Version": "2.0.0",
+                "Description": "Converted from BciPy raw format to BIDS by Tab Memmott using BciPy and MNE-BIDS.",
+                "CodeURL": "https://github.com/CAMBI-tech/BciPy"
+              }
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds007823",
+      "tag": "1.0.3",
+      "catalog_license": null,
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "SHA256E-s2707--1ff0a4ea641035826e81e8376cc19e0e3a4e0ca617dddaef04d171a7fe529b72.json",
+          "size": 2707,
+          "source": "https://openneuro.org/crn/datasets/ds007823/objects/SHA256E-s2707--1ff0a4ea641035826e81e8376cc19e0e3a4e0ca617dddaef04d171a7fe529b72.json?filename=dataset_description.json",
+          "fields": {
+            "Name": "A COVID-19 survivors and close contacts EEG dataset",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds007823.v1.0.3",
+            "DatasetType": "raw",
+            "ReferencesAndLinks": [
+              "Calzada-Reyes A., Galán-García L., Virués-Alba T., Charroó-Ruiz L., Perez-Mayo L., Bringas-Vega M.L., Bosch-Bayard J., Acosta-Ymas Y., Aubert-.Vázquez E., Vega-Hernández M., Gutiérrez-Gil J., Caballero-Moreno A., Valdés-Virués A., Valdés-Sosa M., Peng Ren , Dezhong Yao, Luo Cheng, Rodriguez-Labrada R., Valdés-Sosa P.  EEG Signatures of COVID-19 Survival compared to close contacts and the Cuban EEG normative database. Clinical Neurophysiology Practice. 2026; 11, 174-186; https://doi.org/10.1016/j.cnp.2026.02.007"
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds007827",
+      "tag": "1.0.1",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "16c76cab25a2a3168c680f4b17739d3dac9d1b3b",
+          "size": 949,
+          "source": "https://openneuro.org/crn/datasets/ds007827/objects/16c76cab25a2a3168c680f4b17739d3dac9d1b3b?filename=dataset_description.json",
+          "fields": {
+            "Name": "Loneliness EEG - Roving Oddball Task",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds007827.v1.0.1",
+            "DatasetType": "raw"
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds007964",
+      "tag": "1.0.0",
+      "catalog_license": null,
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "SHA256E-s603--bb17e8cef20048df338eed6ee3cb5facc03ca6e63e34db9f32b6a92b5d3c1fa1.json",
+          "size": 603,
+          "source": "https://openneuro.org/crn/datasets/ds007964/objects/SHA256E-s603--bb17e8cef20048df338eed6ee3cb5facc03ca6e63e34db9f32b6a92b5d3c1fa1.json?filename=dataset_description.json",
+          "fields": {
+            "Name": "Disentangling objects' contextual associations from perceptual and conceptual attributes using time-resolved neural decoding",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds007964.v1.0.0"
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds008809",
+      "tag": "1.0.1",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "525091db8581a6224e2504d22fe5e2eeeedefea9",
+          "size": 561,
+          "source": "https://openneuro.org/crn/datasets/ds008809/objects/525091db8581a6224e2504d22fe5e2eeeedefea9?filename=dataset_description.json",
+          "fields": {
+            "Name": "ChineseInnerSpeech_HI",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds008809.v1.0.1",
+            "DatasetType": "raw",
+            "GeneratedBy": [
+              {
+                "Name": "MNE-BIDS",
+                "Version": "0.17.0",
+                "CodeURL": "https://mne.tools/mne-bids/"
+              }
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    },
+    {
+      "id": "ds008878",
+      "tag": "1.0.0",
+      "catalog_license": "CC0",
+      "metadata": [
+        {
+          "path": "dataset_description.json",
+          "object": "ba797007d34374cf8acb625b7d9d0aff7b7a0324",
+          "size": 455,
+          "source": "https://openneuro.org/crn/datasets/ds008878/objects/ba797007d34374cf8acb625b7d9d0aff7b7a0324?filename=dataset_description.json",
+          "fields": {
+            "Name": "Chinese compound word priming EEG local review snapshot",
+            "License": "CC0",
+            "DatasetDOI": "doi:10.18112/openneuro.ds008878.v1.0.0",
+            "DatasetType": "raw",
+            "GeneratedBy": [
+              {
+                "Name": "scientific-data-code",
+                "Version": "0.2.0-review"
+              }
+            ]
+          }
+        }
+      ],
+      "listed_names": [
+        "dataset_description.json"
+      ]
+    }
+  ]
+}

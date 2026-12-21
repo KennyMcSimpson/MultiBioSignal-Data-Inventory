@@ -1,0 +1,665 @@
+{
+  "dedup_role_counts": {
+    "canonical_primary": 819,
+    "cross_track_duplicate": 74,
+    "deprecated_or_removed": 2,
+    "subset_or_derived": 37,
+    "synthetic_or_non_waveform": 5
+  },
+  "explicit_rules_applied_count": 54,
+  "url_dedup_applied_count": 60,
+  "unresolved_canonical_url_collisions": 0,
+  "unresolved_canonical_doi_collisions": 0,
+  "shared_portal_urls_excluded": [
+    "https://bnci-horizon-2020.eu/database/data-sets",
+    "https://isip.piconepress.com/projects/nedc/html/tuh_eeg",
+    "https://zenodo.org/records/15900394"
+  ],
+  "shared_doi_allowlist": [
+    "https://bnci-horizon-2020.eu/database/data-sets",
+    "https://doi.org/10.1038/s41597-025-04861-9",
+    "https://doi.org/10.1038/sdata.2014.53",
+    "https://doi.org/10.1109/tnsre.2020.3011181",
+    "https://doi.org/10.1371/journal.pone.0186132"
+  ],
+  "openneuro_internal_cross_dataset_duplicates": {
+    "dataset_count": 41,
+    "shared_payload_objects": 1256,
+    "shared_complete_unit_signatures": 681,
+    "pair_count": 41,
+    "intra_dataset_count": 32,
+    "intra_duplicate_groups": 104
+  },
+  "diagnostic_text_policy": {
+    "bundled_or_same_repo_table": "Text/reports distributed inside or directly alongside the dataset repo (e.g. heedb-bdsp, mc-med rads.csv, nchsdb).",
+    "linked_external_clinical_db": "Waveform repo itself does NOT embed text; text resides in a separate linked credentialed clinical DB (e.g. MIMIC-III/IV Clinical, MGH/MF linked reports)."
+  },
+  "explicit_rules_applied": [
+    {
+      "global_id": "ecg:bidmc",
+      "role": "subset_or_derived",
+      "parent": "ppg:physionet_mimic3wdb",
+      "reason": "BIDMC derived from MIMIC-II/III waveforms."
+    },
+    {
+      "global_id": "ecg:challenge-2020",
+      "role": "subset_or_derived",
+      "parent": "ecg:ptb-xl",
+      "reason": "CinC 2020 superset overlapping PTB-XL/CPSC/INCART (+13,797 incremental from Georgia/CPSC-Extra)."
+    },
+    {
+      "global_id": "ecg:challenge-2021",
+      "role": "subset_or_derived",
+      "parent": "ecg:ptb-xl",
+      "reason": "CinC 2021 superset overlapping PTB-XL/Chapman/Ningbo/CPSC/INCART/Georgia."
+    },
+    {
+      "global_id": "ecg:chf2db",
+      "role": "subset_or_derived",
+      "parent": "ecg:chfdb",
+      "reason": "Derived RR-interval database (non-waveform) linked to BIDMC CHF family."
+    },
+    {
+      "global_id": "ecg:code-15",
+      "role": "subset_or_derived",
+      "parent": "ecg:code-full",
+      "reason": "CODE-15% (345,779 ECGs / 43.12 GB, open_direct) is a strict subset of CODE-full (restricted_application, 167.21 GB). Substitute in Phase 1 open downloads."
+    },
+    {
+      "global_id": "ecg:code-test",
+      "role": "subset_or_derived",
+      "parent": "ecg:code-full",
+      "reason": "CODE-test (827 ECGs / 0.20 GB, open_direct) is a strict subset of CODE-full."
+    },
+    {
+      "global_id": "ecg:cpsc-2018",
+      "role": "subset_or_derived",
+      "parent": "ecg:challenge-2020",
+      "reason": "CPSC-2018 included inside CinC 2020/2021."
+    },
+    {
+      "global_id": "ecg:mimic-iv-ecg-demo",
+      "role": "subset_or_derived",
+      "parent": "ecg:mimic-iv-ecg",
+      "reason": "Demo subset of MIMIC-IV-ECG."
+    },
+    {
+      "global_id": "ecg:mimic-iv-ecg-ext-icd-labels",
+      "role": "subset_or_derived",
+      "parent": "ecg:mimic-iv-ecg",
+      "reason": "ICD label extension joined to MIMIC-IV-ECG."
+    },
+    {
+      "global_id": "ecg:mimic-iv-ext-cardiac-disease",
+      "role": "subset_or_derived",
+      "parent": "ecg:mimic-iv-ecg",
+      "reason": "Cardiac disease label extension joined to MIMIC-IV-ECG."
+    },
+    {
+      "global_id": "ecg:mimic-iv-ext-ecg-glucose",
+      "role": "subset_or_derived",
+      "parent": "ecg:mimic-iv-ecg",
+      "reason": "Glucose label extension joined to MIMIC-IV-ECG."
+    },
+    {
+      "global_id": "ecg:mimic3wdb-matched",
+      "role": "subset_or_derived",
+      "parent": "ppg:physionet_mimic3wdb",
+      "reason": "MIMIC-III Waveform Matched is a strict subset of mimic3wdb."
+    },
+    {
+      "global_id": "ecg:nsr2db",
+      "role": "subset_or_derived",
+      "parent": "ecg:nsrdb",
+      "reason": "Derived RR-interval database (non-waveform) linked to MIT-BIH NSR family."
+    },
+    {
+      "global_id": "ecg:ptb-xl-plus",
+      "role": "subset_or_derived",
+      "parent": "ecg:ptb-xl",
+      "reason": "Derived feature/annotation extension of PTB-XL."
+    },
+    {
+      "global_id": "ecg:symile-mimic",
+      "role": "subset_or_derived",
+      "parent": "ecg:mimic-iv-ecg",
+      "reason": "Multimodal subset joined to MIMIC-IV-ECG."
+    },
+    {
+      "global_id": "ecg:vitaldb-arrhythmia",
+      "role": "subset_or_derived",
+      "parent": "ppg:vitaldb",
+      "reason": "Arrhythmia subset derived from VitalDB."
+    },
+    {
+      "global_id": "eeg-other:hbn_eeg",
+      "role": "cross_track_duplicate",
+      "parent": "openneuro-eeg:ds005505",
+      "reason": "HBN-EEG releases hosted on OpenNeuro (10/11 in frozen 488 snapshot; R7 ds005511 live post-freeze: 381 subj / 244.83 GiB)."
+    },
+    {
+      "global_id": "eeg-other:physionet_i_care",
+      "role": "deprecated_or_removed",
+      "parent": "eeg-other:bdsp_icare",
+      "reason": "PhysioNet i-care/2.1 files removed (HTTP 403 / S3 empty); migrated to BDSP bdsp-icare/2.0."
+    },
+    {
+      "global_id": "eeg-other:physionet_nch_sleep",
+      "role": "cross_track_duplicate",
+      "parent": "multimodal-psg-eog:nsrr:nchsdb",
+      "reason": "PhysioNet nch-sleep/3.1.0 mirrors NSRR NCHSDB."
+    },
+    {
+      "global_id": "eeg-other:physionet_shhpsgdb",
+      "role": "subset_or_derived",
+      "parent": "multimodal-psg-eog:nsrr:shhs",
+      "reason": "Single-case SHHS sample record on PhysioNet."
+    },
+    {
+      "global_id": "eeg-other:physionet_sleep_edf",
+      "role": "subset_or_derived",
+      "parent": "multimodal-psg-eog:physionet:sleep-edfx",
+      "reason": "Legacy Sleep-EDF subset of Sleep-EDFx."
+    },
+    {
+      "global_id": "eeg-other:qmul_deap",
+      "role": "cross_track_duplicate",
+      "parent": "multimodal-psg-eog:ext:deap",
+      "reason": "Same DOI 10.1109/t-affc.2011.15 (DEAP)."
+    },
+    {
+      "global_id": "eeg-other:tuh_tuab",
+      "role": "subset_or_derived",
+      "parent": "eeg-other:tuh_tueg",
+      "reason": "TUAB is a subset of TUEG."
+    },
+    {
+      "global_id": "eeg-other:tuh_tuar",
+      "role": "subset_or_derived",
+      "parent": "eeg-other:tuh_tueg",
+      "reason": "TUAR is a subset of TUEG."
+    },
+    {
+      "global_id": "eeg-other:tuh_tuep",
+      "role": "subset_or_derived",
+      "parent": "eeg-other:tuh_tueg",
+      "reason": "TUEP is a subset of TUEG."
+    },
+    {
+      "global_id": "eeg-other:tuh_tuev",
+      "role": "subset_or_derived",
+      "parent": "eeg-other:tuh_tueg",
+      "reason": "TUEV is a subset of TUEG."
+    },
+    {
+      "global_id": "eeg-other:tuh_tusl",
+      "role": "subset_or_derived",
+      "parent": "eeg-other:tuh_tueg",
+      "reason": "TUSL is a subset of TUEG."
+    },
+    {
+      "global_id": "eeg-other:tuh_tusz",
+      "role": "subset_or_derived",
+      "parent": "eeg-other:tuh_tueg",
+      "reason": "TUSZ is a subset of TUEG."
+    },
+    {
+      "global_id": "emg:figshare_way_eeg_gal",
+      "role": "cross_track_duplicate",
+      "parent": "multimodal-psg-eog:figshare:c.988376",
+      "reason": "Same DOI 10.1038/sdata.2014.47 (WAY-EEG-GAL, 10.34 GB); multimodal-psg-eog retains raw_declared."
+    },
+    {
+      "global_id": "emg:openneuro_ds005873_seizeit2",
+      "role": "cross_track_duplicate",
+      "parent": "openneuro-eeg:ds005873",
+      "reason": "SeizeIT2 OpenNeuro ds005873 (EEG+ECG+EMG+MOV) canonicalized in openneuro-eeg."
+    },
+    {
+      "global_id": "emg:physionet_icehg_ds",
+      "role": "subset_or_derived",
+      "parent": "emg:physionet_e2tpehg_db",
+      "reason": "Drawn from same 1997-2006 Ljubljana ~1,211-record uterine EHG pool as e2tpehg-db."
+    },
+    {
+      "global_id": "emg:physionet_tpehgdb",
+      "role": "subset_or_derived",
+      "parent": "emg:physionet_e2tpehg_db",
+      "reason": "Drawn from same 1997-2006 Ljubljana ~1,211-record uterine EHG pool as e2tpehg-db."
+    },
+    {
+      "global_id": "emg:physionet_tpehgt",
+      "role": "subset_or_derived",
+      "parent": "emg:physionet_e2tpehg_db",
+      "reason": "Drawn from same 1997-2006 Ljubljana ~1,211-record uterine EHG pool as e2tpehg-db."
+    },
+    {
+      "global_id": "multimodal-psg-eog:bdsp:icare-v2",
+      "role": "cross_track_duplicate",
+      "parent": "eeg-other:bdsp_icare",
+      "reason": "BDSP icare-v2 duplicate entry; canonicalized in eeg-other:bdsp_icare (1,020 patients: 607/107/306)."
+    },
+    {
+      "global_id": "multimodal-psg-eog:ext:mahnob-hci",
+      "role": "cross_track_duplicate",
+      "parent": "eeg-other:mahnob_hci",
+      "reason": "Same DOI 10.1109/t-affc.2011.25 (MAHNOB-HCI); eeg-other retains n_subjects=27."
+    },
+    {
+      "global_id": "multimodal-psg-eog:figshare:8869157",
+      "role": "cross_track_duplicate",
+      "parent": "ppg:figshare_case",
+      "reason": "Same DOI 10.1038/s41597-019-0209-0 (CASE); ppg:figshare_case retains 30 rec / 20.0 h / raw_declared."
+    },
+    {
+      "global_id": "multimodal-psg-eog:openneuro:ds005555",
+      "role": "cross_track_duplicate",
+      "parent": "openneuro-eeg:ds005555",
+      "reason": "BOAS OpenNeuro ds005555 cross-referenced from openneuro-eeg."
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:i-care",
+      "role": "deprecated_or_removed",
+      "parent": "eeg-other:bdsp_icare",
+      "reason": "PhysioNet i-care/2.1 files removed; migrated to BDSP bdsp-icare/2.0."
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:mimic3wdb-matched",
+      "role": "subset_or_derived",
+      "parent": "ppg:physionet_mimic3wdb",
+      "reason": "MIMIC-III Waveform Matched is a strict subset of mimic3wdb."
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:nch-sleep",
+      "role": "cross_track_duplicate",
+      "parent": "multimodal-psg-eog:nsrr:nchsdb",
+      "reason": "PhysioNet nch-sleep/3.1.0 mirrors NSRR NCHSDB."
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:shhpsgdb",
+      "role": "subset_or_derived",
+      "parent": "multimodal-psg-eog:nsrr:shhs",
+      "reason": "Single-case SHHS sample record on PhysioNet."
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:sleep-edf",
+      "role": "subset_or_derived",
+      "parent": "multimodal-psg-eog:physionet:sleep-edfx",
+      "reason": "Legacy Sleep-EDF subset of Sleep-EDFx."
+    },
+    {
+      "global_id": "openneuro-eeg:ds004362",
+      "role": "cross_track_duplicate",
+      "parent": "eeg-other:physionet_eegmmidb",
+      "reason": "OpenNeuro ds004362 is a mirror of PhysioNet eegmmidb/1.0.0 (README L4)."
+    },
+    {
+      "global_id": "other-biosignals:openneuro_ds004514",
+      "role": "cross_track_duplicate",
+      "parent": "openneuro-eeg:ds004514",
+      "reason": "OpenNeuro ds004514 (EEG+fNIRS) canonicalized in openneuro-eeg."
+    },
+    {
+      "global_id": "other-biosignals:openneuro_ds004752",
+      "role": "cross_track_duplicate",
+      "parent": "openneuro-eeg:ds004752",
+      "reason": "OpenNeuro ds004752 (EEG+iEEG) canonicalized in openneuro-eeg."
+    },
+    {
+      "global_id": "ppg:physionet_bidmc",
+      "role": "subset_or_derived",
+      "parent": "ppg:physionet_mimic3wdb",
+      "reason": "BIDMC derived from MIMIC-II/III waveforms."
+    },
+    {
+      "global_id": "ppg:physionet_mimic3wdb_matched",
+      "role": "subset_or_derived",
+      "parent": "ppg:physionet_mimic3wdb",
+      "reason": "MIMIC-III Waveform Matched is a strict subset of mimic3wdb."
+    },
+    {
+      "global_id": "ppg:physionet_mimic_iii_ext_ca",
+      "role": "subset_or_derived",
+      "parent": "ppg:physionet_mimic3wdb",
+      "reason": "Cardiac-arrest extension subset of MIMIC-III waveforms."
+    },
+    {
+      "global_id": "ppg:physionet_mimic_iii_ext_ppg",
+      "role": "subset_or_derived",
+      "parent": "ppg:physionet_mimic3wdb",
+      "reason": "Annotation/extension subset of MIMIC-III waveforms."
+    },
+    {
+      "global_id": "ppg:physionet_pulsedb_ext_synthetic",
+      "role": "synthetic_or_non_waveform",
+      "parent": "ppg:pulsedb",
+      "reason": "Synthetic physics-modeled derivative of PulseDB."
+    },
+    {
+      "global_id": "ppg:pulsedb",
+      "role": "subset_or_derived",
+      "parent": "ppg:physionet_mimic3wdb",
+      "reason": "PulseDB curated from MIMIC-III Matched (2,423 subj) + VitalDB (2,938 subj)."
+    },
+    {
+      "global_id": "ppg:uci_cuffless_bp",
+      "role": "subset_or_derived",
+      "parent": "ppg:physionet_mimic3wdb",
+      "reason": "UCI Cuff-less BP derived from MIMIC-II."
+    },
+    {
+      "global_id": "ppg:uci_wesad",
+      "role": "cross_track_duplicate",
+      "parent": "multimodal-psg-eog:uci:wesad",
+      "reason": "WESAD canonicalized under multimodal-psg-eog."
+    },
+    {
+      "global_id": "ppg:zenodo_mimic_perform",
+      "role": "subset_or_derived",
+      "parent": "ppg:physionet_mimic3wdb",
+      "reason": "Benchmark subset extracted from MIMIC-III."
+    }
+  ],
+  "url_dedup_applied": [
+    {
+      "global_id": "other-biosignals:swec_ethz_shortterm",
+      "owner": "other-biosignals:swec_ethz_longterm",
+      "url": "http://ieeg-swez.ethz.ch"
+    },
+    {
+      "global_id": "eeg-other:bcmi_seed_vig",
+      "owner": "multimodal-psg-eog:ext:seed-vig",
+      "url": "https://bcmi.sjtu.edu.cn/home/seed/seed-vig.html"
+    },
+    {
+      "global_id": "ppg:physionet_auricle",
+      "owner": "multimodal-psg-eog:physionet:auricle",
+      "url": "https://physionet.org/content/auricle/1.0.1"
+    },
+    {
+      "global_id": "ecg:autonomic-aging-cardiovascular",
+      "owner": "multimodal-psg-eog:physionet:autonomic-aging-cardiovascular",
+      "url": "https://physionet.org/content/autonomic-aging-cardiovascular/1.0.0"
+    },
+    {
+      "global_id": "ppg:physionet_big_ideas_glycemic",
+      "owner": "multimodal-psg-eog:physionet:big-ideas-glycemic-wearable",
+      "url": "https://physionet.org/content/big-ideas-glycemic-wearable/1.1.3"
+    },
+    {
+      "global_id": "ppg:physionet_bp_graphene_bioimpedance",
+      "owner": "other-biosignals:physionet_bp_graphene_bioz",
+      "url": "https://physionet.org/content/bp-graphene-bioimpedance/1.0.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_brain_wearable_monitoring",
+      "owner": "multimodal-psg-eog:physionet:brain-wearable-monitoring",
+      "url": "https://physionet.org/content/brain-wearable-monitoring/1.0.0"
+    },
+    {
+      "global_id": "ppg:physionet_brain_wearable_monitoring",
+      "owner": "multimodal-psg-eog:physionet:brain-wearable-monitoring",
+      "url": "https://physionet.org/content/brain-wearable-monitoring/1.0.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_capslpdb",
+      "owner": "multimodal-psg-eog:physionet:capslpdb",
+      "url": "https://physionet.org/content/capslpdb/1.0.0"
+    },
+    {
+      "global_id": "ppg:physionet_cardiowave_portable",
+      "owner": "ecg:cardiowave-portable",
+      "url": "https://physionet.org/content/cardiowave-portable/1.0.0"
+    },
+    {
+      "global_id": "other-biosignals:physionet_cebsdb",
+      "owner": "ecg:cebsdb",
+      "url": "https://physionet.org/content/cebsdb/1.0.0"
+    },
+    {
+      "global_id": "ppg:physionet_challenge_2015",
+      "owner": "ecg:challenge-2015",
+      "url": "https://physionet.org/content/challenge-2015/1.0.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_challenge_2018",
+      "owner": "multimodal-psg-eog:physionet:challenge-2018",
+      "url": "https://physionet.org/content/challenge-2018/1.0.0"
+    },
+    {
+      "global_id": "other-biosignals:physionet_charisdb",
+      "owner": "ecg:charisdb",
+      "url": "https://physionet.org/content/charisdb/1.0.0"
+    },
+    {
+      "global_id": "ppg:physionet_cogwear",
+      "owner": "multimodal-psg-eog:physionet:consumer-grade-wearables",
+      "url": "https://physionet.org/content/consumer-grade-wearables/1.0.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_cps_dataset_sleep",
+      "owner": "multimodal-psg-eog:physionet:cps-dataset-sleep",
+      "url": "https://physionet.org/content/cps-dataset-sleep/1.0.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_dreamt",
+      "owner": "multimodal-psg-eog:physionet:dreamt",
+      "url": "https://physionet.org/content/dreamt/2.2.0"
+    },
+    {
+      "global_id": "ppg:physionet_dreamt",
+      "owner": "multimodal-psg-eog:physionet:dreamt",
+      "url": "https://physionet.org/content/dreamt/2.2.0"
+    },
+    {
+      "global_id": "ecg:drivedb",
+      "owner": "multimodal-psg-eog:physionet:drivedb",
+      "url": "https://physionet.org/content/drivedb/1.0.0"
+    },
+    {
+      "global_id": "other-biosignals:physionet_e2tpehg_db",
+      "owner": "emg:physionet_e2tpehg_db",
+      "url": "https://physionet.org/content/e2tpehg-db/1.0.0"
+    },
+    {
+      "global_id": "other-biosignals:physionet_ecg_spider_clip",
+      "owner": "ecg:ecg-spider-clip",
+      "url": "https://physionet.org/content/ecg-spider-clip/1.0.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_eeg_eye_gaze_data",
+      "owner": "multimodal-psg-eog:physionet:eeg-eye-gaze-data",
+      "url": "https://physionet.org/content/eeg-eye-gaze-data/1.0.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_eeg_eye_gaze_fls",
+      "owner": "multimodal-psg-eog:physionet:eeg-eye-gaze-for-fls-tasks",
+      "url": "https://physionet.org/content/eeg-eye-gaze-for-fls-tasks/1.0.0"
+    },
+    {
+      "global_id": "other-biosignals:physionet_ephnogram",
+      "owner": "ecg:ephnogram",
+      "url": "https://physionet.org/content/ephnogram/1.0.0"
+    },
+    {
+      "global_id": "ppg:physionet_finger_pip",
+      "owner": "multimodal-psg-eog:physionet:finger-pip-database",
+      "url": "https://physionet.org/content/finger-pip-database/1.0.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_hmc_sleep_staging",
+      "owner": "multimodal-psg-eog:physionet:hmc-sleep-staging",
+      "url": "https://physionet.org/content/hmc-sleep-staging/1.1"
+    },
+    {
+      "global_id": "ppg:physionet_in_gauge_en_gage",
+      "owner": "multimodal-psg-eog:physionet:in-gauge-and-en-gage",
+      "url": "https://physionet.org/content/in-gauge-and-en-gage/1.0.0"
+    },
+    {
+      "global_id": "ecg:mc-med",
+      "owner": "ppg:physionet_mc_med",
+      "url": "https://physionet.org/content/mc-med/1.0.1"
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:mc-med",
+      "owner": "ppg:physionet_mc_med",
+      "url": "https://physionet.org/content/mc-med/1.0.1"
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:mghdb",
+      "owner": "ecg:mghdb",
+      "url": "https://physionet.org/content/mghdb/1.0.0"
+    },
+    {
+      "global_id": "ecg:mimic3wdb",
+      "owner": "ppg:physionet_mimic3wdb",
+      "url": "https://physionet.org/content/mimic3wdb/1.0"
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:mimic3wdb",
+      "owner": "ppg:physionet_mimic3wdb",
+      "url": "https://physionet.org/content/mimic3wdb/1.0"
+    },
+    {
+      "global_id": "ppg:physionet_mimic4wdb",
+      "owner": "ecg:mimic4wdb",
+      "url": "https://physionet.org/content/mimic4wdb/0.1.0"
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:mimic4wdb",
+      "owner": "ecg:mimic4wdb",
+      "url": "https://physionet.org/content/mimic4wdb/0.1.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_motion_artifact",
+      "owner": "multimodal-psg-eog:physionet:motion-artifact",
+      "url": "https://physionet.org/content/motion-artifact/1.0.0"
+    },
+    {
+      "global_id": "ppg:physionet_movers",
+      "owner": "multimodal-psg-eog:physionet:movers",
+      "url": "https://physionet.org/content/movers/1.0.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_multimodal_gait_dataset",
+      "owner": "emg:physionet_multimodal_gait",
+      "url": "https://physionet.org/content/multimodal-gait-dataset/1.0.0"
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:multimodal-gait-dataset",
+      "owner": "emg:physionet_multimodal_gait",
+      "url": "https://physionet.org/content/multimodal-gait-dataset/1.0.0"
+    },
+    {
+      "global_id": "ppg:physionet_multimodal_nback_music",
+      "owner": "multimodal-psg-eog:physionet:multimodal-nback-music",
+      "url": "https://physionet.org/content/multimodal-nback-music/1.0.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_neuro_stress_resilience_hci",
+      "owner": "ppg:physionet_neuro_stress_resilience_hci",
+      "url": "https://physionet.org/content/neuro-stress-resilience-hci/1.0.0"
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:neuro-stress-resilience-hci",
+      "owner": "ppg:physionet_neuro_stress_resilience_hci",
+      "url": "https://physionet.org/content/neuro-stress-resilience-hci/1.0.0"
+    },
+    {
+      "global_id": "other-biosignals:physionet_propofol_autonomic",
+      "owner": "multimodal-psg-eog:physionet:propofol-anesthesia-dynamics",
+      "url": "https://physionet.org/content/propofol-anesthesia-dynamics/1.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_psg_ipa",
+      "owner": "multimodal-psg-eog:physionet:psg-ipa",
+      "url": "https://physionet.org/content/psg-ipa/1.0.0"
+    },
+    {
+      "global_id": "ppg:physionet_pulse_transit_time_ppg",
+      "owner": "multimodal-psg-eog:physionet:pulse-transit-time-ppg",
+      "url": "https://physionet.org/content/pulse-transit-time-ppg/1.1.0"
+    },
+    {
+      "global_id": "ecg:qol-stress",
+      "owner": "multimodal-psg-eog:physionet:qol-stress",
+      "url": "https://physionet.org/content/qol-stress/1.1.0"
+    },
+    {
+      "global_id": "other-biosignals:physionet_respiratory_heartrate",
+      "owner": "multimodal-psg-eog:physionet:respiratory-heartrate-dataset",
+      "url": "https://physionet.org/content/respiratory-heartrate-dataset/1.0.0"
+    },
+    {
+      "global_id": "ecg:scientisst-move-biosignals",
+      "owner": "emg:physionet_scientisst_move",
+      "url": "https://physionet.org/content/scientisst-move-biosignals/1.0.1"
+    },
+    {
+      "global_id": "ppg:physionet_scientisst_move",
+      "owner": "emg:physionet_scientisst_move",
+      "url": "https://physionet.org/content/scientisst-move-biosignals/1.0.1"
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:scientisst-move-biosignals",
+      "owner": "emg:physionet_scientisst_move",
+      "url": "https://physionet.org/content/scientisst-move-biosignals/1.0.1"
+    },
+    {
+      "global_id": "ppg:physionet_senssmarttech",
+      "owner": "ecg:senssmarttech",
+      "url": "https://physionet.org/content/senssmarttech/1.0.0"
+    },
+    {
+      "global_id": "other-biosignals:physionet_senssmarttech",
+      "owner": "ecg:senssmarttech",
+      "url": "https://physionet.org/content/senssmarttech/1.0.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_sleep_edfx",
+      "owner": "multimodal-psg-eog:physionet:sleep-edfx",
+      "url": "https://physionet.org/content/sleep-edfx/1.0.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_slpdb",
+      "owner": "multimodal-psg-eog:physionet:slpdb",
+      "url": "https://physionet.org/content/slpdb/1.0.0"
+    },
+    {
+      "global_id": "eeg-other:physionet_ucddb",
+      "owner": "multimodal-psg-eog:physionet:ucddb",
+      "url": "https://physionet.org/content/ucddb/1.0.0"
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:vitaldb",
+      "owner": "ppg:vitaldb",
+      "url": "https://physionet.org/content/vitaldb/1.0.0"
+    },
+    {
+      "global_id": "ecg:vtac",
+      "owner": "ppg:physionet_vtac",
+      "url": "https://physionet.org/content/vtac/1.1"
+    },
+    {
+      "global_id": "ppg:physionet_wearable_stress_exercise",
+      "owner": "multimodal-psg-eog:physionet:wearable-device-dataset",
+      "url": "https://physionet.org/content/wearable-device-dataset/1.0.1"
+    },
+    {
+      "global_id": "ppg:physionet_wearable_exam_stress",
+      "owner": "multimodal-psg-eog:physionet:wearable-exam-stress",
+      "url": "https://physionet.org/content/wearable-exam-stress/1.0.0"
+    },
+    {
+      "global_id": "ecg:wearable-exercise-frailty",
+      "owner": "multimodal-psg-eog:physionet:wearable-exercise-frailty",
+      "url": "https://physionet.org/content/wearable-exercise-frailty/1.0.0"
+    },
+    {
+      "global_id": "ppg:zenodo_k_emocon",
+      "owner": "multimodal-psg-eog:zenodo:3931963",
+      "url": "https://zenodo.org/records/3931963"
+    }
+  ]
+}
