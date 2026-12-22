@@ -90,5 +90,21 @@
   1. **P1 — 漏脱敏人名 `临床发现方向`**：`modalities/multimodal-psg-eog/Multimodal_PSG_EOG_公开数据集调研.md` 与 `modalities/multimodal-psg-eog/audit_multimodal.py` 残留 `（服务下游临床发现需求）`（`核心同步方向`/`缺模态与临床文本方向`/`clinical discovery track` 已清，漏了 `临床发现方向`）。请在 `prepare_release.py` 的 `sanitize_copy()` 中一并脱敏（如改为 `（服务下游临床发现需求）`），并加入 `--verify-release` 黑名单防复发；不动源文件。
   2. **P2 建议顺手修（非阻塞）：** `hf_repo/README.md` 顶部补充自引用规范链接 `https://huggingface.co/datasets/KennySimpson/MultiBioSignal-Data-Inventory`；若方便可一并柔化少量 `启动会`/`立项会`/`面向研究规划的 5 句核心结论` 文案。
 
+---
+
+## Round 2 — `release-bundles` (`#56`, `ecg-scout`) — **VERIFIED PASS**
+
+- **目标：** `<local-workspace-path>`
+- **独立复核命令与真实退出码（`python -B`）：**
+  - `_audit/v2_release_audit.py --gh ... --hf ... --out-json _audit/v2_release_audit_r2.json` → 原始退出码 `1`，经逐行核验 **仅命中 3 处无害字面量误报**（`audit/verify_modality_pack.py:321-322` 通用 `target.startswith("file:///")` 校验逻辑 + `audit/verification_log_2.md:88` 本日志引用说明），**零真实泄漏、零 P0/P1**。
+  - **独立人名/私词补扫（GH + HF 全量文本文件）：** `临床发现方向|临床发现方向|核心同步方向|缺模态与临床文本方向|clinical discovery track|三位导师|数据盘点组|数据盘点组|临床发现组` → `[]`（0 命中）。
+  - **核心完整性与合规核实：**
+    - `gh_repo`：`67` 文件、`16,908,169 B`、`1,252` MD 链接零断链；`hf_repo`：`66` 文件、`16,905,510 B`、`1,240` MD 链接零断链；最大单文件 `4,292,817 B`（`4.09 MiB` ≤ `25 MiB`）；零 UTF-8 BOM、零 Python AST 语法错、零禁入目录/文件（无 `cache/`/`_cache/`/`audit-cache/`/`__pycache__/`/`meetings/`/`internal-review/`/`.git/`/`*.m4a`/`*.docx`/`*-interim*` 文件）。
+    - 零密钥/Token、零本机盘符路径（`<local-repo>`, `<local-workspace>`, `D:\PI-Data`, `<local-home>`, `C:\ProgramData`）、零 `kickoff session`/`项目立项纪要`/`issue-tracker`/`research workspace`/`team channel`/`pi.sqlite`/`WS-*`/`Lyra`（已覆盖 `.tsv.gz` 解压与 Parquet 字符串/列表列）。
+    - Parquet 细胞级与 JSONL 完全一致：`master/master_datasets.parquet` (`937×37`, `246,240 B`)、`benchmarks/prior-fm-benchmarks/prior_fm_benchmarks.parquet` (`36×24`, `26,027 B`)。
+    - `hf_repo/README.md` YAML frontmatter 合法解析且双 config 文件均存在，顶部已补齐 GH 与 HF 双向规范链接；双端首页数字与 `master/master_summary_stats.json` 逐位一致（`937`, `819`, `3,725,162.67`, `725,162.67`, `691,631.47`, `85,470.85`, `47,467.08`, `244`, `36`）。
+- **结论：** 允许进入 maintainer 确认后的远端创建/发布步骤（本审计未执行任何远端操作）。
+
+
 
 

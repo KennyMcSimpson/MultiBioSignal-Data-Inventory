@@ -1,5 +1,6 @@
 {
-  "generated_utc": "2026-12-21T19:36:26+00:00",
+  "schema_version": "master_v2.0",
+  "generated_utc": "2026-12-22T03:01:51+00:00",
   "is_full_all_7_tracks": true,
   "tracks_loaded": [
     "openneuro-eeg",
@@ -11,62 +12,131 @@
     "other-biosignals"
   ],
   "total_rows_all": 937,
+  "total_columns": 45,
   "canonical_primary_totals": {
-    "datasets": 819,
-    "n_subjects_sum_declared": 3348449,
-    "n_subjects_reported_n": 757,
+    "datasets": 818,
+    "n_subjects_sum_declared": 3348418,
+    "n_subjects_reported_n": 756,
     "n_recordings_sum_declared": 15532120,
     "n_recordings_reported_n": 711,
     "total_hours_declared": 3725162.67,
     "hours_reported_n": 402,
-    "storage_gb_or_gib_declared": 47467.08,
+    "storage_gb_or_gib_declared": 47466.84,
     "storage_reported_n": 700,
-    "multimodal_datasets": 364,
+    "multimodal_datasets": 363,
     "has_diagnostic_text_datasets": 11
   },
   "canonical_excl_mimic3_rounded_3m_hours": {
-    "datasets": 818,
-    "n_subjects_sum_declared": 3318449,
-    "n_subjects_reported_n": 756,
+    "datasets": 817,
+    "n_subjects_sum_declared": 3318418,
+    "n_subjects_reported_n": 755,
     "n_recordings_sum_declared": 15464290,
     "n_recordings_reported_n": 710,
     "total_hours_declared": 725162.67,
     "hours_reported_n": 401,
-    "storage_gb_or_gib_declared": 40767.08,
+    "storage_gb_or_gib_declared": 40766.84,
     "storage_reported_n": 699,
-    "multimodal_datasets": 363,
+    "multimodal_datasets": 362,
     "has_diagnostic_text_datasets": 11
   },
   "canonical_commercial_clear_no_nc_no_conflict_no_missing_lic": {
-    "datasets": 749,
-    "n_subjects_sum_declared": 2860255,
-    "n_subjects_reported_n": 698,
-    "n_recordings_sum_declared": 13888994,
-    "n_recordings_reported_n": 663,
-    "total_hours_declared": 3085470.85,
-    "hours_reported_n": 386,
-    "storage_gb_or_gib_declared": 44252.08,
-    "storage_reported_n": 666,
-    "multimodal_datasets": 324,
-    "has_diagnostic_text_datasets": 9
+    "datasets": 745,
+    "n_subjects_sum_declared": 2859713,
+    "n_subjects_reported_n": 696,
+    "n_recordings_sum_declared": 13887009,
+    "n_recordings_reported_n": 662,
+    "total_hours_declared": 3082814.85,
+    "hours_reported_n": 385,
+    "storage_gb_or_gib_declared": 43985.24,
+    "storage_reported_n": 665,
+    "multimodal_datasets": 320,
+    "has_diagnostic_text_datasets": 10
   },
-  "canonical_nc_or_license_conflict_count": 33,
-  "canonical_unreported_license_count": 37,
+  "canonical_commercial_clear_excl_mimic3_3m": {
+    "datasets": 744,
+    "n_subjects_sum_declared": 2829713,
+    "n_subjects_reported_n": 695,
+    "n_recordings_sum_declared": 13819179,
+    "n_recordings_reported_n": 661,
+    "total_hours_declared": 82814.85,
+    "hours_reported_n": 384,
+    "storage_gb_or_gib_declared": 37285.24,
+    "storage_reported_n": 664,
+    "multimodal_datasets": 319,
+    "has_diagnostic_text_datasets": 10
+  },
+  "commercial_clear_pct_of_non_mimic3_hours": 11.42,
+  "canonical_nc_or_license_conflict_count": 37,
+  "canonical_unreported_license_count": 36,
+  "canonical_brain_heart_l3_count": 75,
+  "canonical_brain_heart_l3_added_over_v1": [
+    "eeg-other:caueeg",
+    "eeg-other:physionet_chbmit",
+    "multimodal-psg-eog:physionet:ucddb",
+    "ppg:vitaldb"
+  ],
+  "canonical_brain_heart_l3_removed_no_declared_eeg": [
+    "multimodal-psg-eog:nsrr:bestair",
+    "multimodal-psg-eog:nsrr:heartbeat",
+    "multimodal-psg-eog:nsrr:numom2b",
+    "multimodal-psg-eog:nsrr:riccadsa"
+  ],
+  "canonical_paper_only_count": 5,
+  "canonical_paper_only_ids": [
+    "ecg:tianchi-hefei-ecg",
+    "eeg-other:mahnob_hci",
+    "emg:putemg_poznan",
+    "multimodal-psg-eog:ext:amigos",
+    "multimodal-psg-eog:ext:deap"
+  ],
+  "canonical_companion_coverage": {
+    "has_clinical_tabular_companion": 200,
+    "has_stimulus_or_transcript": 149,
+    "has_linked_imaging": 51,
+    "has_linked_text_qa": 32,
+    "has_linked_companion_ehr": 91
+  },
+  "v1_to_v2_delta": {
+    "v1_baseline": {
+      "canonical_primary_datasets": 819,
+      "commercial_clear_datasets": 749,
+      "commercial_clear_hours_excl_mimic3": 85470.85,
+      "commercial_clear_pct_of_non_mimic3": 11.79,
+      "has_diagnostic_text_canonical": 11,
+      "brain_heart_l3_canonical": 75,
+      "paper_only_canonical": 12,
+      "unreported_license_canonical": 37,
+      "storage_gb_or_gib_declared": 47467.08
+    },
+    "canonical_datasets_delta": -1,
+    "commercial_clear_datasets_delta": -4,
+    "commercial_clear_hours_excl_mimic3_delta": -2656.0,
+    "has_diagnostic_text_delta": 0,
+    "brain_heart_l3_delta": 0,
+    "paper_only_delta": -7,
+    "unreported_license_delta": -1,
+    "storage_gb_or_gib_delta": -0.24
+  },
   "by_dedup_role": {
-    "canonical_primary": 819,
-    "cross_track_duplicate": 74,
+    "canonical_primary": 818,
+    "cross_track_duplicate": 75,
     "deprecated_or_removed": 2,
     "subset_or_derived": 37,
     "synthetic_or_non_waveform": 5
   },
+  "by_verification_status_canonical": {
+    "api_tree_verified": 639,
+    "paper_only_needs_portal_check": 5,
+    "primary_page_verified": 174
+  },
   "by_sync_evidence_level_canonical": {
     "L0_single_modality": 455,
     "L1_same_dataset_unlinked": 10,
-    "L2_same_subject_or_session_name": 110,
+    "L2_same_subject_or_session_name": 109,
     "L3_shared_container_or_hardware_clock": 244
   },
   "by_recording_type_canonical": {
-    "continuous": 559,
+    "continuous": 558,
     "epoched": 85,
     "mixed": 12,
     "short_snapshot": 51,
@@ -74,15 +144,16 @@
   },
   "by_raw_or_processed_canonical": {
     "derivative_declared": 23,
-    "mixed": 59,
+    "mixed": 58,
     "preprocessed_declared": 21,
     "raw_declared": 213,
     "unknown": 503
   },
   "by_diagnostic_text_location_canonical": {
-    "bundled_or_same_repo_table": 10,
-    "linked_external_clinical_db": 3,
-    "none_declared": 806
+    "bundled_and_linked_external": 1,
+    "bundled_or_same_repo_table": 8,
+    "linked_external_clinical_db": 2,
+    "none_declared": 807
   },
   "by_track_all_rows": {
     "openneuro-eeg": 488,
@@ -154,22 +225,22 @@
       "n_recordings_reported_n": 33,
       "total_hours_declared": 1096.82,
       "hours_reported_n": 8,
-      "storage_gb_or_gib_declared": 2056.49,
-      "storage_reported_n": 31,
+      "storage_gb_or_gib_declared": 2056.81,
+      "storage_reported_n": 32,
       "multimodal_datasets": 29,
       "has_diagnostic_text_datasets": 0
     },
     "multimodal-psg-eog": {
-      "datasets": 94,
-      "n_subjects_sum_declared": 35066,
-      "n_subjects_reported_n": 74,
+      "datasets": 93,
+      "n_subjects_sum_declared": 35035,
+      "n_subjects_reported_n": 73,
       "n_recordings_sum_declared": 40485,
       "n_recordings_reported_n": 52,
       "total_hours_declared": 2281.36,
       "hours_reported_n": 5,
-      "storage_gb_or_gib_declared": 947.86,
-      "storage_reported_n": 48,
-      "multimodal_datasets": 89,
+      "storage_gb_or_gib_declared": 947.3,
+      "storage_reported_n": 47,
+      "multimodal_datasets": 88,
       "has_diagnostic_text_datasets": 1
     },
     "other-biosignals": {
@@ -221,8 +292,8 @@
       "n_recordings_reported_n": 33,
       "total_hours_declared": 1096.82,
       "hours_reported_n": 8,
-      "storage_gb_or_gib_declared": 2056.49,
-      "storage_reported_n": 31,
+      "storage_gb_or_gib_declared": 2056.81,
+      "storage_reported_n": 32,
       "multimodal_datasets": 29,
       "has_diagnostic_text_datasets": 0
     },
@@ -253,16 +324,16 @@
       "has_diagnostic_text_datasets": 0
     },
     "Multimodal_Autonomic": {
-      "datasets": 33,
-      "n_subjects_sum_declared": 2054,
-      "n_subjects_reported_n": 27,
+      "datasets": 32,
+      "n_subjects_sum_declared": 2023,
+      "n_subjects_reported_n": 26,
       "n_recordings_sum_declared": 6144,
       "n_recordings_reported_n": 15,
       "total_hours_declared": 2281.36,
       "hours_reported_n": 5,
-      "storage_gb_or_gib_declared": 325.33,
-      "storage_reported_n": 25,
-      "multimodal_datasets": 33,
+      "storage_gb_or_gib_declared": 324.77,
+      "storage_reported_n": 24,
+      "multimodal_datasets": 32,
       "has_diagnostic_text_datasets": 0
     },
     "PCG": {
@@ -346,16 +417,16 @@
   },
   "by_access_tier_canonical": {
     "open_direct": {
-      "datasets": 729,
-      "n_subjects_sum_declared": 371750,
-      "n_subjects_reported_n": 687,
+      "datasets": 728,
+      "n_subjects_sum_declared": 371719,
+      "n_subjects_reported_n": 686,
       "n_recordings_sum_declared": 2039902,
       "n_recordings_reported_n": 664,
       "total_hours_declared": 3691631.47,
       "hours_reported_n": 390,
-      "storage_gb_or_gib_declared": 45811.39,
-      "storage_reported_n": 693,
-      "multimodal_datasets": 292,
+      "storage_gb_or_gib_declared": 45810.83,
+      "storage_reported_n": 692,
+      "multimodal_datasets": 291,
       "has_diagnostic_text_datasets": 6
     },
     "open_registration": {
@@ -366,8 +437,8 @@
       "n_recordings_reported_n": 11,
       "total_hours_declared": 731.06,
       "hours_reported_n": 5,
-      "storage_gb_or_gib_declared": 1113.94,
-      "storage_reported_n": 3,
+      "storage_gb_or_gib_declared": 1114.26,
+      "storage_reported_n": 4,
       "multimodal_datasets": 12,
       "has_diagnostic_text_datasets": 0
     },
@@ -400,16 +471,16 @@
   },
   "by_access_tier_excl_mimic3_3m": {
     "open_direct": {
-      "datasets": 728,
-      "n_subjects_sum_declared": 341750,
-      "n_subjects_reported_n": 686,
+      "datasets": 727,
+      "n_subjects_sum_declared": 341719,
+      "n_subjects_reported_n": 685,
       "n_recordings_sum_declared": 1972072,
       "n_recordings_reported_n": 663,
       "total_hours_declared": 691631.47,
       "hours_reported_n": 389,
-      "storage_gb_or_gib_declared": 39111.39,
-      "storage_reported_n": 692,
-      "multimodal_datasets": 291,
+      "storage_gb_or_gib_declared": 39110.83,
+      "storage_reported_n": 691,
+      "multimodal_datasets": 290,
       "has_diagnostic_text_datasets": 6
     },
     "open_registration": {
@@ -420,8 +491,8 @@
       "n_recordings_reported_n": 11,
       "total_hours_declared": 731.06,
       "hours_reported_n": 5,
-      "storage_gb_or_gib_declared": 1113.94,
-      "storage_reported_n": 3,
+      "storage_gb_or_gib_declared": 1114.26,
+      "storage_reported_n": 4,
       "multimodal_datasets": 12,
       "has_diagnostic_text_datasets": 0
     },
@@ -454,60 +525,286 @@
   },
   "by_access_tier_commercial_clear": {
     "open_direct": {
-      "datasets": 676,
-      "n_subjects_sum_declared": 353626,
-      "n_subjects_reported_n": 640,
-      "n_recordings_sum_declared": 1441550,
-      "n_recordings_reported_n": 625,
-      "total_hours_declared": 3052113.63,
-      "hours_reported_n": 376,
-      "storage_gb_or_gib_declared": 42966.41,
-      "storage_reported_n": 661,
-      "multimodal_datasets": 263,
-      "has_diagnostic_text_datasets": 5
+      "datasets": 673,
+      "n_subjects_sum_declared": 351592,
+      "n_subjects_reported_n": 637,
+      "n_recordings_sum_declared": 1439565,
+      "n_recordings_reported_n": 624,
+      "total_hours_declared": 3049457.63,
+      "hours_reported_n": 375,
+      "storage_gb_or_gib_declared": 42699.25,
+      "storage_reported_n": 659,
+      "multimodal_datasets": 261,
+      "has_diagnostic_text_datasets": 6
     },
     "open_registration": {
-      "datasets": 18,
-      "n_subjects_sum_declared": 20188,
-      "n_subjects_reported_n": 15,
+      "datasets": 19,
+      "n_subjects_sum_declared": 20207,
+      "n_subjects_reported_n": 16,
       "n_recordings_sum_declared": 129550,
       "n_recordings_reported_n": 10,
       "total_hours_declared": 731.06,
       "hours_reported_n": 5,
-      "storage_gb_or_gib_declared": 1113.94,
-      "storage_reported_n": 3,
+      "storage_gb_or_gib_declared": 1114.26,
+      "storage_reported_n": 4,
       "multimodal_datasets": 10,
       "has_diagnostic_text_datasets": 0
     },
     "credentialed_dua": {
-      "datasets": 39,
-      "n_subjects_sum_declared": 2390360,
-      "n_subjects_reported_n": 33,
+      "datasets": 40,
+      "n_subjects_sum_declared": 2391860,
+      "n_subjects_reported_n": 34,
       "n_recordings_sum_declared": 12206143,
       "n_recordings_reported_n": 22,
       "total_hours_declared": 32322.05,
       "hours_reported_n": 4,
       "storage_gb_or_gib_declared": 4.52,
       "storage_reported_n": 1,
-      "multimodal_datasets": 36,
+      "multimodal_datasets": 37,
       "has_diagnostic_text_datasets": 3
     },
     "restricted_application": {
-      "datasets": 16,
-      "n_subjects_sum_declared": 96081,
-      "n_subjects_reported_n": 10,
+      "datasets": 13,
+      "n_subjects_sum_declared": 96054,
+      "n_subjects_reported_n": 9,
       "n_recordings_sum_declared": 111751,
       "n_recordings_reported_n": 6,
       "total_hours_declared": 304.11,
       "hours_reported_n": 1,
       "storage_gb_or_gib_declared": 167.21,
       "storage_reported_n": 1,
-      "multimodal_datasets": 15,
+      "multimodal_datasets": 12,
       "has_diagnostic_text_datasets": 1
     }
   },
-  "storage_unit_caveat": "Mixed decimal GB and binary GiB across upstream portals; treated conservatively as GB/GiB lower bounds.",
+  "by_access_tier_commercial_clear_excl_mimic3_3m": {
+    "open_direct": {
+      "datasets": 672,
+      "n_subjects_sum_declared": 321592,
+      "n_subjects_reported_n": 636,
+      "n_recordings_sum_declared": 1371735,
+      "n_recordings_reported_n": 623,
+      "total_hours_declared": 49457.63,
+      "hours_reported_n": 374,
+      "storage_gb_or_gib_declared": 35999.25,
+      "storage_reported_n": 658,
+      "multimodal_datasets": 260,
+      "has_diagnostic_text_datasets": 6
+    },
+    "open_registration": {
+      "datasets": 19,
+      "n_subjects_sum_declared": 20207,
+      "n_subjects_reported_n": 16,
+      "n_recordings_sum_declared": 129550,
+      "n_recordings_reported_n": 10,
+      "total_hours_declared": 731.06,
+      "hours_reported_n": 5,
+      "storage_gb_or_gib_declared": 1114.26,
+      "storage_reported_n": 4,
+      "multimodal_datasets": 10,
+      "has_diagnostic_text_datasets": 0
+    },
+    "credentialed_dua": {
+      "datasets": 40,
+      "n_subjects_sum_declared": 2391860,
+      "n_subjects_reported_n": 34,
+      "n_recordings_sum_declared": 12206143,
+      "n_recordings_reported_n": 22,
+      "total_hours_declared": 32322.05,
+      "hours_reported_n": 4,
+      "storage_gb_or_gib_declared": 4.52,
+      "storage_reported_n": 1,
+      "multimodal_datasets": 37,
+      "has_diagnostic_text_datasets": 3
+    },
+    "restricted_application": {
+      "datasets": 13,
+      "n_subjects_sum_declared": 96054,
+      "n_subjects_reported_n": 9,
+      "n_recordings_sum_declared": 111751,
+      "n_recordings_reported_n": 6,
+      "total_hours_declared": 304.11,
+      "hours_reported_n": 1,
+      "storage_gb_or_gib_declared": 167.21,
+      "storage_reported_n": 1,
+      "multimodal_datasets": 12,
+      "has_diagnostic_text_datasets": 1
+    }
+  },
+  "round2_enrichment_summary": {
+    "loaded": true,
+    "openneuro_companion_files": {
+      "datasets": 488,
+      "total_tree_paths": 938347,
+      "orig_cached_paths": 689275,
+      "recovered_paths": 249072,
+      "hidden_appledouble_junk": 739,
+      "dataset_counts": {
+        "has_participants_tsv": 456,
+        "has_participants_json": 386,
+        "has_dataset_description": 488,
+        "has_dataset_description_cached_in_src_ev": 25,
+        "has_license_root": 11,
+        "has_sessions_tsv": 25,
+        "has_scans_tsv": 153,
+        "has_phenotype_dir": 20,
+        "has_events_tsv": 433,
+        "has_events_json_only": 3,
+        "has_events_files": 436,
+        "has_stim_tables": 2,
+        "has_stimuli_dir": 106,
+        "has_beh_dir": 51,
+        "has_any_beh_subdir": 61,
+        "has_raw_beh_subdir": 52,
+        "has_electrodes_tsv": 216,
+        "has_coordsystem_json": 193,
+        "has_derivatives_dir": 135,
+        "has_sourcedata_dir": 71,
+        "has_code_dir": 163,
+        "has_special_dir": 6,
+        "has_hidden_junk": 33,
+        "docs_readable_datasets": 488,
+        "eeg_json_task_text_datasets": 433,
+        "master_has_diagnostic_text_true": 0
+      },
+      "flag_counts": {
+        "clinical_cohort_datasets": 37,
+        "animal_model_datasets": 1,
+        "experimental_intervention_healthy_datasets": 1,
+        "risk_factor_healthy_cohort_datasets": 1,
+        "clinical_scale_only_datasets": 67,
+        "language_text_paradigm_datasets": 44,
+        "questionnaire_datasets": 149,
+        "narrative_report_mention_datasets": 0,
+        "diagnostic_companion_type_dist": {
+          "readme_clinical_description": 14,
+          "none": 372,
+          "structured_clinical_or_phenotype": 23,
+          "scale_questionnaire_only": 79
+        }
+      },
+      "narrative_report_mention": 0
+    },
+    "signal_text_qa": {
+      "total_records": 76,
+      "by_text_source_authenticity": {
+        "human_clinical_authentic": 23,
+        "human_stimulus_or_transcript": 27,
+        "llm_synthesized": 9,
+        "mixed": 5,
+        "template_derived_from_clinical": 12
+      },
+      "by_text_modality_type": {
+        "health_log_or_questionnaire_text": 4,
+        "llm_or_template_qa_caption": 19,
+        "mixed_real_and_synthetic": 5,
+        "natural_language_stimulus_transcript": 18,
+        "real_clinical_report": 9,
+        "structured_clinical_codes_and_notes": 13,
+        "user_keystroke_or_speech_transcript": 8
+      },
+      "by_access_tier": {
+        "closed_not_public": 3,
+        "credentialed_dua": 17,
+        "open_direct": 48,
+        "open_registration": 7,
+        "restricted_application": 1
+      },
+      "n_has_diagnostic_text_true": 16,
+      "n_has_diagnostic_text_by_auth": {
+        "human_clinical_authentic": 12,
+        "mixed": 2,
+        "template_derived_from_clinical": 2
+      },
+      "n_linked_to_master_v1": 50,
+      "n_new_not_in_master_v1": 23,
+      "n_standalone_no_waveform": 3,
+      "n_license_not_reported": 20,
+      "closed_not_public_excluded_from_open_hours": [
+        "wearable-qa:health-llm",
+        "wearable-qa:ph-llm",
+        "wearable-qa:sensorlm"
+      ]
+    },
+    "companion_clinical_ehr": {
+      "total_records": 60,
+      "datasets_or_packs": 55,
+      "software_harnesses": 5,
+      "by_primary_modality": {
+        "Audio_Video_Stimulus": 8,
+        "Clinical_Annotations_Scoring": 8,
+        "EHR_Clinical_Tabular": 21,
+        "Eye_Tracking_Gaze": 6,
+        "Kinematics_Motion_Force": 4,
+        "Medical_Imaging_Linked": 13
+      },
+      "by_access_tier": {
+        "credentialed_dua": 21,
+        "open_direct": 23,
+        "open_registration": 5,
+        "restricted_application": 11
+      },
+      "standalone_ecosystem_count": 15,
+      "verifier_live_license_note": {
+        "dataset_id": "noddi_eeg_fmri",
+        "raw_track_license": "not_reported",
+        "live_osf_api_verified_license": "CC BY 4.0",
+        "verification_receipt": "_audit/verification_log_r2a.md (#78)"
+      }
+    },
+    "incremental_high_value_leads": {
+      "note": "Discovered in Round 2; intentionally NOT double-counted into the 937-row v1.0 waveform spine and NEVER includes closed_not_public models.",
+      "bdsp_neurotech_eeg": {
+        "dataset_id": "eeg-text:bdsp-neurotech-eeg",
+        "n_subjects": 4912,
+        "n_recordings": 23600,
+        "total_hours_declared": 212133.0,
+        "storage_gb_or_gib_declared": 10444.8,
+        "storage_unit_note": "10.2 TB (10,444.8 GiB = 10.2 x 1024)",
+        "n_text_items": 18402,
+        "access_tier": "credentialed_dua",
+        "license": "CC BY-NC 4.0"
+      },
+      "pulsewatch_2025": {
+        "name": "Pulsewatch2025 (hosted via Synapse syn23565056 wiki 608635, updated 2025-10-12)",
+        "est_storage_tb": 2.0,
+        "modalities": [
+          "PPG_Smartwatch",
+          "ECG_Reference"
+        ],
+        "doi": "10.1109/TBME.2025.3613471",
+        "access_policy": "Google Form + Google Drive request (Dong Han)"
+      },
+      "signal_text_qa_new_not_in_master_v1_ids": [
+        "ecg-qa:cardiobench-care",
+        "eeg-lang:armeni-meg-sherlock",
+        "eeg-lang:brennan-hale-alice",
+        "eeg-lang:broderick-natural-speech",
+        "eeg-lang:chineseeeg-2",
+        "eeg-lang:eeg-semantic-text-relevance",
+        "eeg-lang:gwilliams-meg-masc",
+        "eeg-qa:brainbench-eeg",
+        "eeg-qa:eeg-agent-benchmark",
+        "eeg-qa:thought2text",
+        "eeg-text:bdsp-grond-acns",
+        "eeg-text:bdsp-neurotech-eeg",
+        "emg-text:meta-gni",
+        "emg-text:multimodal-speech-biosignals",
+        "ieeg-lang:card-speech-bci-2024",
+        "ieeg-lang:podcast-ecog",
+        "ieeg-lang:willett-speech-bci-2023",
+        "wearable-qa:ph-llm",
+        "wearable-qa:pulselm",
+        "wearable-qa:sensorllm-sensorqa",
+        "wearable-qa:sensorlm",
+        "wearable-qa:time-mqa-tsqa",
+        "wearable-qa:wearableqa"
+      ]
+    }
+  },
+  "storage_unit_caveat": "Mixed decimal GB (openneuro-eeg/ppg/emg/multimodal-psg-eog) and binary GiB (ecg & eeg-other MB->GB, ~7.4% diff per unit); treated conservatively as GB/GiB lower bounds.",
   "subject_overlap_caveat": "Subject sums are deduplicated at dataset level, NOT cross-hospital individual patient linkage.",
-  "hours_lower_bound_caveat": "Many public repositories do not report total duration; declared sums are lower bounds, while MIMIC-III (3,000,000 h) is a rounded landing-page claim (\"over three million hours\").",
-  "commercial_filter_regex": "(?:\\bnc\\b|non[- ]?commercial|academic\\s+only|research\\s+only|conflict:|not_authorized|not an authorized|grace period|proprietary)"
+  "hours_lower_bound_caveat": "Many public repositories do not report total duration; declared sums are lower bounds, while MIMIC-III (3,000,000 h) is a rounded landing-page claim (\"over three million hours\"). closed_not_public models (e.g. SensorLM 59.7M h) are strictly excluded.",
+  "commercial_filter_regex": "(?:\\bnc\\b|non[- ]?commercial|academic\\s+only|academic\\s+eula|signed\\s+academic|academic\\s+application|research\\s+only|research\\s+and\\s+education|conflict:|discrepancy|not_authorized|not an authorized|grace period|proprietary)",
+  "commercial_filter_dual_allow_strip_regex": "non[- ]?commercial\\s+and\\s+commercial\\s+use(?:\\s+explicitly\\s+allowed)?"
 }

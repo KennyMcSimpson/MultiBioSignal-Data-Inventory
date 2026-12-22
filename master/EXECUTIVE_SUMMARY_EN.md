@@ -1,21 +1,21 @@
-# MultiBioSignal Public Biosignal Dataset Inventory — Executive Summary
+# MultiBioSignal Public Biosignal Dataset Inventory — Executive Summary (v2.0)
 
-Status: **FINAL — ALL 7 MODALITY TRACKS + 36 PRIOR FM BENCHMARKS + COMPUTE SIZING**
-Generated UTC: 2026-12-21T19:36:26+00:00
+Status: **FINAL v2.0 — 7 MODALITY TRACKS + 4 ROUND-2 AUDITED TRACKS + 36 PRIOR FMs + COMPUTE SIZING**
+Generated UTC: 2026-12-22T03:01:51+00:00 | Schema: **937 × 45** (37 v1.0 cols + 8 companion/text/EHR/OpenNeuro cols)
 
 ## Key Findings
 
-- **Deduplicated Scale**: Across 7 audited modality tracks (**937** total entries), deterministic rule + normalized-URL deduplication yields **819 canonical primary datasets** (zero unresolved canonical URL collisions; 74 cross-track duplicates, 37 subsets/derivatives, 2 deprecated/removed, 5 synthetic isolated).
-- **Declared Lower-Bound Volume (canonical primary)**: **3,348,449** dataset-level subjects (non-linked across hospitals), **15,532,120** recordings, **3,725,162.67 hours** (**725,162.67 hours** excluding MIMIC-III's rounded 'over three million hours' landing-page headline), and **47,467.08 GB/GiB** (mixed decimal/binary units).
-- **Brain–Heart & Multimodal Sync**: **244** canonical primary datasets achieve `L3_shared_container_or_hardware_clock` (metadata/container evidence only; **`L4_waveform_verified_sync = 0`** as no waveforms were downloaded), including **75** co-recording EEG/PSG with ECG/PPG/BVP.
-- **Commercial Licensing Reality**: Excluding non-commercial (`NC`), conflict-flagged, and unreported-license entries leaves **749/819** clearly commercially permissive canonical datasets by count (**3,085,470.85 h** incl. MIMIC-III ODbL share-alike), **but only 85,470.85 h (11.8%) of the 725,162.67 h non-MIMIC-III exact declared hours** because major high-volume corpora (`ICENTIA11K`, `emg2pose`/`emg2qwerty`, `NCHSDB`, `LT-AF wrist PPG`) carry NC terms.
-- **Clinical Reports & Diagnostic Text**: **11** canonical rows carry `has_diagnostic_text=True` (**10** bundled in the same repo: `HEEDB v5.0`, `MC-MED`, `NCHSDB`, etc., plus `ecg:mimic-iv-ecg` linked to MIMIC-IV Clinical); **2** additional canonical waveform repos (`ecg:mimic4wdb`, `ecg:mghdb`, plus subset `mimic3wdb-matched`) can link to separate credentialed clinical DBs (**10 + 3 = 13** total). TUH `TUEG v2.0.2` no longer distributes reports with the corpus.
-- **Prior FM Context & Compute Sizing**: Compared against 36 audited published biosignal foundation models (max public-only: `LaBraM at Scale` 79,910 h; max mixed/private: `SleepFM-2` 2M h, `Apple WBM` 2.5B h), verified `open_direct` non-MIMIC-III public resources alone reach **691,631 h (8.7×** `LaBraM at Scale`), while true cross-modal EEG+ECG+PPG+EMG+text pretraining remains open. Dense (non-sparse) BF16 GPU-hour bands (`H100=989`, `A100=312`, `RTX_5090=209.5`, `RTX_4090=165.2 TFLOPS`, MFU `0.25–0.45`) are archived in `full_compute_sizing_results.json`.
+- **Deduplicated Scale (`canonical_primary`)**: **818** unique primary datasets across **937** catalog rows (v1→v2 `-1` after merging `nsrr:sleepaccel` into `physionet:sleep-accel`; zero unresolved URL/DOI collisions; `L4_waveform_verified_sync = 0`).
+- **Declared Lower-Bound Volume**: **3,348,418** dataset-level subjects, **15,532,120** recordings, **3,725,162.67 h** (**725,162.67 h** excl. MIMIC-III rounded 3M h; `open_direct` **691,631.47 h**), **47,466.84 GB/GiB**.
+- **Brain–Heart `L3` Sync**: **244** `L3` datasets total; **75** strictly verified co-recording EEG/iEEG with ECG/PPG/BVP (net `0` vs v1.0, swapping **+4** true brain-heart `VitalDB`/`CHB-MIT`/`UCDDB`/`CAUEEG` in and **-4** HSAT/no-declared-EEG `bestair`/`heartbeat`/`numom2b`/`riccadsa` out; `riccadsa` OSA subgroup noted separately; HSAT `pvdomics` excluded).
+- **Stricter Commercial Licensing Reality**: After fixing `commercial_filter_regex` (1 FP `nsrr:stages` + 5 FNs incl. `challenge-2018` & `swec_ethz_longterm`), **745/818** canonical datasets are commercial-clear (**82,814.85 h = 11.42%** of non-MIMIC-III exact hours; `Tier A` 1× tokens excl. MIMIC-III 3M h = **3.06B** vs `24.66B` incl. MIMIC-III).
+- **Diagnostic Text & Round 2 Companion Ecosystem**: **11** canonical waveform repos carry diagnostic text (`8` bundled + `1` both bundled & linked [`mimic-iv-ecg`] + `2` linked external clinical DB; 3 v1.0 false positives removed). Round 2 adds **76** signal-text/QA datasets (incl. **`BDSP Neurotech EEG`**: `4,912` subj, `212,133 h`, `10.2 TB [10,444.8 GiB]`, `18,402` reports, `CC BY-NC 4.0`; `closed_not_public` models strictly excluded), **60** companion EHR/imaging/stimulus/harness records (`noddi_eeg_fmri` live OSF API `CC BY 4.0`), **488** full OpenNeuro trees (**938,347** paths, `249,072` recovered), and **`Pulsewatch2025`** (~2 TB, `10.1109/TBME.2025.3613471`).
+- **Portal Upgrades**: **7/12** v1.0 `paper_only_needs_portal_check` entries upgraded to `primary_page_verified` (remaining **5** genuinely blocked/redirected/TLS-broken).
 
 ## Deliverables
 
-- `master_datasets.{parquet,csv,tsv,jsonl}` — unified 37-column schema (30 standard + 7 dedup/compliance columns)
-- `dedup_map.json` — deterministic explicit + URL-based cross-track dedup registry
-- `master_summary_stats.json` — full reproducible breakdowns (all / excl. MIMIC-III 3M h / commercial-clear)
-- `full_compute_sizing_results.json` — 3 cumulative access tiers × 3 tokenizers × 5 model sizes × 4 GPUs
-- `MultiBioSignal_公开数据全量调研总报告.md` — full Chinese technical & executive report
+- `master_datasets.{parquet,csv,tsv,jsonl}` — unified 937 × 45 schema (UTF-8 no BOM)
+- `dedup_map.json` — explicit + URL dedup registry + OpenNeuro clone-cluster overcount quantification
+- `master_summary_stats.json` — v1→v2 delta, 4 licensing/sizing scenarios, Round 2 enrichment summaries
+- `full_compute_sizing_results.json` — 4 scenarios × 3 access tiers × 3 tokenizers × 5 model sizes × 4 GPUs
+- `MultiBioSignal_公开数据全量调研总报告.md` — full Chinese master report (v2.0)

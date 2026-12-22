@@ -1,0 +1,1096 @@
+{
+  "generated_utc": "2026-12-22T02:54:40+00:00",
+  "n_datasets": 488,
+  "tree_totals": {
+    "total_tree_paths": 938347,
+    "expected_tree_n_sum": 938347,
+    "orig_cached_paths": 689275,
+    "recovered_paths": 249072,
+    "orig_missing_from_full": 0,
+    "total_tree_bytes_known": 40971240825234
+  },
+  "category_file_counts": {
+    "eeg_primary_and_sidecars": 358491,
+    "events_and_stim_tables": 140046,
+    "stimuli_assets": 120626,
+    "derivatives": 102334,
+    "sourcedata": 60496,
+    "spatial_electrode_geometry": 48056,
+    "other_non_eeg_modalities": 44473,
+    "behavioral_logs": 30829,
+    "root_clinical_tables": 20216,
+    "code_and_scripts": 7710,
+    "documentation_governance": 1460,
+    "special_companion_dirs": 1425,
+    "repo_vcs_governance": 1164,
+    "hidden_appledouble_junk": 739,
+    "phenotype_batteries": 175,
+    "other_uncategorized": 107
+  },
+  "category_bytes": {
+    "eeg_primary_and_sidecars": 30137262476005,
+    "derivatives": 5122049237491,
+    "other_non_eeg_modalities": 3587413911087,
+    "sourcedata": 1841105956234,
+    "stimuli_assets": 112789046922,
+    "behavioral_logs": 78317004726,
+    "spatial_electrode_geometry": 69705075715,
+    "special_companion_dirs": 9284399332,
+    "code_and_scripts": 7973877512,
+    "events_and_stim_tables": 4882672214,
+    "other_uncategorized": 432051398,
+    "hidden_appledouble_junk": 15098632,
+    "root_clinical_tables": 6113474,
+    "documentation_governance": 2161795,
+    "phenotype_batteries": 1329640,
+    "repo_vcs_governance": 413057
+  },
+  "hidden_junk_subtypes": {
+    "__MACOSX": 252,
+    ".ds_store": 242,
+    "AppleDouble": 207,
+    "thumbs.db": 36,
+    ".rhistory": 1,
+    "desktop.ini": 1
+  },
+  "stimuli_subtypes": {
+    "image": 87718,
+    "video": 21633,
+    "binary_other": 8090,
+    "audio": 2041,
+    "text": 865,
+    "code_experiment": 279
+  },
+  "stimuli_subtype_bytes": {
+    "binary_other": 96558290047,
+    "audio": 7927087732,
+    "video": 4998843131,
+    "image": 3243680264,
+    "text": 43966616,
+    "code_experiment": 17179132
+  },
+  "non_eeg_modality_file_counts": {
+    "motion": 14241,
+    "func": 8685,
+    "ecg": 6178,
+    "emg": 5608,
+    "anat": 2624,
+    "fmap": 1774,
+    "nirs": 1726,
+    "video": 1004,
+    "meg": 881,
+    "eyetrack": 758,
+    "dwi": 512,
+    "biopac": 229,
+    "ieeg": 208,
+    "misc": 45
+  },
+  "non_eeg_modality_dataset_counts": {
+    "anat": 32,
+    "func": 25,
+    "fmap": 7,
+    "eyetrack": 7,
+    "motion": 6,
+    "nirs": 5,
+    "dwi": 4,
+    "ecg": 4,
+    "ieeg": 2,
+    "meg": 2,
+    "video": 2,
+    "misc": 1,
+    "biopac": 1,
+    "emg": 1
+  },
+  "full_ev_other_dir_dataset_counts": {
+    "beh": 44,
+    "mri": 33,
+    "eyetrack": 8,
+    "motion": 7,
+    "nirs": 5,
+    "video": 3,
+    "ieeg": 2,
+    "meg": 2,
+    "ecg": 2,
+    "biopac": 1,
+    "emg": 1
+  },
+  "dataset_counts": {
+    "has_participants_tsv": 456,
+    "has_participants_json": 386,
+    "has_dataset_description": 488,
+    "has_dataset_description_cached_in_src_ev": 25,
+    "has_license_root": 11,
+    "has_sessions_tsv": 25,
+    "has_scans_tsv": 153,
+    "has_phenotype_dir": 20,
+    "has_events_tsv": 433,
+    "has_events_json_only": 3,
+    "has_events_files": 436,
+    "has_stim_tables": 2,
+    "has_stimuli_dir": 106,
+    "has_beh_dir": 51,
+    "has_any_beh_subdir": 61,
+    "has_raw_beh_subdir": 52,
+    "has_electrodes_tsv": 216,
+    "has_coordsystem_json": 193,
+    "has_derivatives_dir": 135,
+    "has_sourcedata_dir": 71,
+    "has_code_dir": 163,
+    "has_special_dir": 6,
+    "has_hidden_junk": 33,
+    "docs_readable_datasets": 488,
+    "eeg_json_task_text_datasets": 433,
+    "master_has_diagnostic_text_true": 0
+  },
+  "participants_stats": {
+    "total_rows": 26717,
+    "datasets_with_clinical_cols": 157,
+    "top_columns": [
+      [
+        "participant_id",
+        458
+      ],
+      [
+        "age",
+        356
+      ],
+      [
+        "sex",
+        250
+      ],
+      [
+        "gender",
+        128
+      ],
+      [
+        "handedness",
+        96
+      ],
+      [
+        "group",
+        91
+      ],
+      [
+        "hand",
+        61
+      ],
+      [
+        "weight",
+        39
+      ],
+      [
+        "height",
+        38
+      ],
+      [
+        "original_id",
+        21
+      ],
+      [
+        "race",
+        16
+      ],
+      [
+        "ethnicity",
+        15
+      ],
+      [
+        "date",
+        15
+      ],
+      [
+        "id",
+        13
+      ],
+      [
+        "notes",
+        11
+      ],
+      [
+        "year_of_birth",
+        10
+      ],
+      [
+        "education",
+        10
+      ],
+      [
+        "release_number",
+        10
+      ],
+      [
+        "ehq_total",
+        10
+      ],
+      [
+        "commercial_use",
+        10
+      ],
+      [
+        "full_pheno",
+        10
+      ],
+      [
+        "p_factor",
+        10
+      ],
+      [
+        "attention",
+        10
+      ],
+      [
+        "internalizing",
+        10
+      ],
+      [
+        "externalizing",
+        10
+      ],
+      [
+        "restingstate",
+        10
+      ],
+      [
+        "despicableme",
+        10
+      ],
+      [
+        "funwithfractals",
+        10
+      ],
+      [
+        "thepresent",
+        10
+      ],
+      [
+        "diaryofawimpykid",
+        10
+      ],
+      [
+        "contrastchangedetection_1",
+        10
+      ],
+      [
+        "contrastchangedetection_2",
+        10
+      ],
+      [
+        "contrastchangedetection_3",
+        10
+      ],
+      [
+        "surroundsupp_1",
+        10
+      ],
+      [
+        "surroundsupp_2",
+        10
+      ],
+      [
+        "seqlearning6target",
+        10
+      ],
+      [
+        "seqlearning8target",
+        10
+      ],
+      [
+        "symbolsearch",
+        10
+      ],
+      [
+        "pre_id",
+        9
+      ],
+      [
+        "bdi",
+        8
+      ]
+    ]
+  },
+  "phenotype_stats": {
+    "total_files": 175
+  },
+  "events_stats": {
+    "events_files": 135674,
+    "events_tsv_files": 101817,
+    "events_json_only_datasets": [
+      "ds003810",
+      "ds004200",
+      "ds005079"
+    ],
+    "derivatives_events_tsv_datasets": 15,
+    "derivatives_events_tsv_dataset_ids": [
+      "ds002158",
+      "ds003555",
+      "ds003620",
+      "ds004347",
+      "ds004952",
+      "ds005307",
+      "ds005642",
+      "ds005811",
+      "ds006374",
+      "ds006386",
+      "ds006465",
+      "ds007353",
+      "ds008161",
+      "ds008968",
+      "ds009136"
+    ],
+    "stim_table_files": 4372
+  },
+  "spatial_stats": {
+    "electrodes_files": 25299
+  },
+  "flag_counts": {
+    "clinical_cohort_datasets": 37,
+    "animal_model_datasets": 1,
+    "experimental_intervention_healthy_datasets": 1,
+    "risk_factor_healthy_cohort_datasets": 1,
+    "clinical_scale_only_datasets": 67,
+    "language_text_paradigm_datasets": 44,
+    "questionnaire_datasets": 149,
+    "narrative_report_mention_datasets": 0,
+    "diagnostic_companion_type_dist": {
+      "readme_clinical_description": 14,
+      "none": 372,
+      "structured_clinical_or_phenotype": 23,
+      "scale_questionnaire_only": 79
+    }
+  },
+  "reclassified_non_patient_cohorts": {
+    "animal_model_experimental": [
+      "ds003380"
+    ],
+    "experimental_intervention_healthy": [
+      "ds005620"
+    ],
+    "risk_factor_healthy_cohort": [
+      "ds004796"
+    ]
+  },
+  "flag_datasets": {
+    "clinical_cohort": {
+      "adhd_autism_dev": [
+        "ds007629",
+        "ds009097"
+      ],
+      "alzheimer_dementia_mci": [
+        "ds003800",
+        "ds004504",
+        "ds005048",
+        "ds006036"
+      ],
+      "epilepsy_seizure": [
+        "ds001785",
+        "ds003555",
+        "ds004752",
+        "ds005873"
+      ],
+      "parkinson": [
+        "ds002778",
+        "ds003194",
+        "ds003195",
+        "ds003490",
+        "ds003506",
+        "ds003509",
+        "ds004574",
+        "ds004579",
+        "ds004580",
+        "ds004584",
+        "ds007020",
+        "ds007526",
+        "ds007864",
+        "ds007865",
+        "ds008875"
+      ],
+      "schizophrenia_psychosis": [
+        "ds003944",
+        "ds003947",
+        "ds004000",
+        "ds004367",
+        "ds004368"
+      ],
+      "stroke_tbi_coma_anesthesia": [
+        "ds003522",
+        "ds003523",
+        "ds005114",
+        "ds007314",
+        "ds007315",
+        "ds007801"
+      ],
+      "tinnitus_chronic_pain": [
+        "ds006921"
+      ]
+    },
+    "clinical_scale_only": {
+      "anxiety_stress_scale": [
+        "ds003474",
+        "ds003478",
+        "ds004840",
+        "ds004902",
+        "ds005095",
+        "ds005383",
+        "ds005410",
+        "ds007181",
+        "ds007216",
+        "ds007221",
+        "ds007605",
+        "ds007609",
+        "ds007647",
+        "ds007827",
+        "ds007968"
+      ],
+      "cognitive_neuropsych_scale": [
+        "ds002893",
+        "ds003690",
+        "ds003775",
+        "ds003838",
+        "ds004602",
+        "ds004718",
+        "ds005305",
+        "ds005946",
+        "ds006095",
+        "ds006848",
+        "ds007176",
+        "ds007605",
+        "ds008302"
+      ],
+      "depression_scale": [
+        "ds003474",
+        "ds003478",
+        "ds004315",
+        "ds004317",
+        "ds004515",
+        "ds004595",
+        "ds005907",
+        "ds006861",
+        "ds006866",
+        "ds007216",
+        "ds007615",
+        "ds007647",
+        "ds007827",
+        "ds007968"
+      ],
+      "pain_scale": [
+        "ds008037"
+      ],
+      "psychiatric_general_scale": [
+        "ds003478",
+        "ds005505",
+        "ds005506",
+        "ds005507",
+        "ds005508",
+        "ds005509",
+        "ds005510",
+        "ds005512",
+        "ds005514",
+        "ds005515",
+        "ds005516",
+        "ds005520",
+        "ds005795",
+        "ds005863",
+        "ds006018",
+        "ds007609",
+        "ds007615",
+        "ds007647",
+        "ds007968"
+      ],
+      "sleep_fatigue_scale": [
+        "ds004105",
+        "ds004106",
+        "ds004117",
+        "ds004118",
+        "ds004119",
+        "ds004120",
+        "ds004121",
+        "ds004122",
+        "ds004123",
+        "ds004148",
+        "ds004902",
+        "ds005296",
+        "ds005429",
+        "ds005692",
+        "ds006848",
+        "ds007554",
+        "ds007605",
+        "ds007964",
+        "ds008083",
+        "ds008711"
+      ]
+    },
+    "language_text_paradigm": {
+      "bilingual_multilingual_language": [
+        "ds003825",
+        "ds004718",
+        "ds004940",
+        "ds005383",
+        "ds006465",
+        "ds007629",
+        "ds007753",
+        "ds008968"
+      ],
+      "code_reading_programming_lang": [
+        "ds004771"
+      ],
+      "reading_sentence_word_text": [
+        "ds004771",
+        "ds005383",
+        "ds006260",
+        "ds007629",
+        "ds009147",
+        "ds009206"
+      ],
+      "semantic_n400_lexical": [
+        "ds003420",
+        "ds004306",
+        "ds004718",
+        "ds004860",
+        "ds004940",
+        "ds005383",
+        "ds006260",
+        "ds007955"
+      ],
+      "speech_listening_naturalistic": [
+        "ds004369",
+        "ds004408",
+        "ds004718",
+        "ds004952",
+        "ds005340",
+        "ds005345",
+        "ds005408",
+        "ds006434",
+        "ds006576",
+        "ds008065",
+        "ds008834"
+      ],
+      "speech_perception_phoneme_word": [
+        "ds004279",
+        "ds004306",
+        "ds004408",
+        "ds004940",
+        "ds005385",
+        "ds006104",
+        "ds006434",
+        "ds008014",
+        "ds008834",
+        "ds008968",
+        "ds009097"
+      ],
+      "speech_production_overt_covert_inner": [
+        "ds003626",
+        "ds004196",
+        "ds004279",
+        "ds005170",
+        "ds005262",
+        "ds005982",
+        "ds006033",
+        "ds006104",
+        "ds006317",
+        "ds006465",
+        "ds007591",
+        "ds008895",
+        "ds008968",
+        "ds009147"
+      ],
+      "subtitle_caption_story_narrative": [
+        "ds004408",
+        "ds004718",
+        "ds005345",
+        "ds006437",
+        "ds007058",
+        "ds007753",
+        "ds007968",
+        "ds008257",
+        "ds008834",
+        "ds008968"
+      ],
+      "text_stimulus_or_transcript_assets": [
+        "ds005170"
+      ]
+    },
+    "questionnaire": {
+      "cognitive_neuropsych_tests": [
+        "ds002778",
+        "ds002893",
+        "ds003690",
+        "ds003775",
+        "ds003800",
+        "ds003838",
+        "ds003944",
+        "ds003947",
+        "ds004350",
+        "ds004504",
+        "ds004574",
+        "ds004579",
+        "ds004580",
+        "ds004584",
+        "ds004602",
+        "ds004661",
+        "ds004718",
+        "ds004796",
+        "ds005048",
+        "ds005095",
+        "ds005305",
+        "ds005505",
+        "ds005506",
+        "ds005507",
+        "ds005508",
+        "ds005509",
+        "ds005510",
+        "ds005512",
+        "ds005514",
+        "ds005515",
+        "ds005516",
+        "ds005946",
+        "ds006036",
+        "ds006095",
+        "ds006848",
+        "ds007176",
+        "ds007222",
+        "ds007526",
+        "ds007554",
+        "ds007605",
+        "ds008302",
+        "ds009215"
+      ],
+      "medication_or_medical_history": [
+        "ds002778",
+        "ds003490",
+        "ds003506",
+        "ds003509",
+        "ds003620",
+        "ds003944",
+        "ds003947",
+        "ds003969",
+        "ds004621",
+        "ds004796",
+        "ds004840",
+        "ds004902",
+        "ds004952",
+        "ds005385",
+        "ds005555",
+        "ds005873",
+        "ds006036",
+        "ds007020",
+        "ds007172",
+        "ds007526",
+        "ds007615",
+        "ds007864",
+        "ds007865",
+        "ds008082",
+        "ds008836",
+        "ds009198"
+      ],
+      "neurological_clinical_rating_scales": [
+        "ds002778",
+        "ds003944",
+        "ds003947",
+        "ds004574",
+        "ds004579",
+        "ds004580",
+        "ds004584",
+        "ds006036",
+        "ds007020",
+        "ds007526",
+        "ds007823",
+        "ds007864",
+        "ds007865",
+        "ds008082",
+        "ds009198"
+      ],
+      "pain_sensory_scales": [
+        "ds005280",
+        "ds005284",
+        "ds005285",
+        "ds005286",
+        "ds005289",
+        "ds005291",
+        "ds005292",
+        "ds006921",
+        "ds008037",
+        "ds008349",
+        "ds009133"
+      ],
+      "personality_empathy_mindfulness_scales": [
+        "ds003944",
+        "ds003947",
+        "ds004796",
+        "ds005410",
+        "ds005662",
+        "ds005795",
+        "ds006647",
+        "ds006648",
+        "ds007609",
+        "ds008836"
+      ],
+      "phenotype_dir_battery": [
+        "ds003944",
+        "ds003947",
+        "ds005662",
+        "ds006921",
+        "ds007322",
+        "ds007537",
+        "ds007554",
+        "ds007609",
+        "ds007615",
+        "ds007647",
+        "ds007822",
+        "ds007823",
+        "ds007864",
+        "ds007865",
+        "ds007968",
+        "ds008082",
+        "ds008302",
+        "ds008322",
+        "ds008836",
+        "ds009198"
+      ],
+      "psychiatric_mood_anxiety_scales": [
+        "ds003474",
+        "ds003478",
+        "ds003944",
+        "ds003947",
+        "ds004148",
+        "ds004315",
+        "ds004317",
+        "ds004515",
+        "ds004595",
+        "ds004796",
+        "ds004840",
+        "ds004902",
+        "ds005383",
+        "ds005410",
+        "ds005505",
+        "ds005506",
+        "ds005507",
+        "ds005508",
+        "ds005509",
+        "ds005510",
+        "ds005512",
+        "ds005514",
+        "ds005515",
+        "ds005516",
+        "ds005520",
+        "ds005795",
+        "ds005907",
+        "ds006861",
+        "ds006866",
+        "ds007181",
+        "ds007216",
+        "ds007221",
+        "ds007322",
+        "ds007537",
+        "ds007605",
+        "ds007609",
+        "ds007615",
+        "ds007647",
+        "ds007827",
+        "ds007864",
+        "ds007865",
+        "ds007968",
+        "ds008836"
+      ],
+      "sleep_fatigue_scales": [
+        "ds004105",
+        "ds004106",
+        "ds004117",
+        "ds004118",
+        "ds004119",
+        "ds004120",
+        "ds004121",
+        "ds004122",
+        "ds004123",
+        "ds004148",
+        "ds004902",
+        "ds005296",
+        "ds005429",
+        "ds005692",
+        "ds006848",
+        "ds007554",
+        "ds007605",
+        "ds007964",
+        "ds008083",
+        "ds008711"
+      ],
+      "workload_affect_selfreport_scales": [
+        "ds003194",
+        "ds003195",
+        "ds003420",
+        "ds003421",
+        "ds003670",
+        "ds003838",
+        "ds004105",
+        "ds004106",
+        "ds004118",
+        "ds004119",
+        "ds004120",
+        "ds004121",
+        "ds004122",
+        "ds004123",
+        "ds004148",
+        "ds004295",
+        "ds004306",
+        "ds004505",
+        "ds004554",
+        "ds004587",
+        "ds004588",
+        "ds004621",
+        "ds004718",
+        "ds004796",
+        "ds004840",
+        "ds004902",
+        "ds005095",
+        "ds005185",
+        "ds005410",
+        "ds005505",
+        "ds005506",
+        "ds005507",
+        "ds005508",
+        "ds005509",
+        "ds005510",
+        "ds005512",
+        "ds005514",
+        "ds005515",
+        "ds005516",
+        "ds005628",
+        "ds005662",
+        "ds005863",
+        "ds005946",
+        "ds006018",
+        "ds006110",
+        "ds006142",
+        "ds006554",
+        "ds006647",
+        "ds006648",
+        "ds006735",
+        "ds006803",
+        "ds006861",
+        "ds006866",
+        "ds006921",
+        "ds007012",
+        "ds007216",
+        "ds007221",
+        "ds007347",
+        "ds007358",
+        "ds007406",
+        "ds007471",
+        "ds007554",
+        "ds007605",
+        "ds007609",
+        "ds007615",
+        "ds007647",
+        "ds007688",
+        "ds007788",
+        "ds007827",
+        "ds007968",
+        "ds008083",
+        "ds008302",
+        "ds008322",
+        "ds008701",
+        "ds008836",
+        "ds008867",
+        "ds008940",
+        "ds009033",
+        "ds009206"
+      ]
+    }
+  },
+  "negation_rejection_summary": {
+    "total_logged": 109,
+    "by_reason": {
+      "guided_imagery_not_language": 30,
+      "background_motivation": 18,
+      "json_dictionary_or_template": 51,
+      "reference_line": 3,
+      "negated_or_excluded": 5,
+      "exclusion_section": 1,
+      "interviewer_read_aloud": 1
+    },
+    "sample": [
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-01/eeg/sub-01_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-02/eeg/sub-02_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-03/eeg/sub-03_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-04/eeg/sub-04_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-05/eeg/sub-05_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-06/eeg/sub-06_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-07/eeg/sub-07_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-08/eeg/sub-08_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-09/eeg/sub-09_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-10/eeg/sub-10_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-11/eeg/sub-11_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-12/eeg/sub-12_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-13/eeg/sub-13_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-14/eeg/sub-14_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-15/eeg/sub-15_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-16/eeg/sub-16_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-17/eeg/sub-17_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-18/eeg/sub-18_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-19/eeg/sub-19_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-20/eeg/sub-20_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-21/eeg/sub-21_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-23/eeg/sub-23_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-24/eeg/sub-24_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-25/eeg/sub-25_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      },
+      {
+        "reason": "guided_imagery_not_language",
+        "flag": "subtitle_caption_story_narrative",
+        "source": "eeg_json:sub-26/eeg/sub-26_task-ImaginedEmotion_eeg.json",
+        "excerpt": "...o promote a relaxed, inwardly-focused state. A series of 15 guided imagery narratives, each describing a different emotion and potential scenario, were then pre..."
+      }
+    ]
+  },
+  "headers_summary": {
+    "checked_utc": "2026-12-22T02:41:04+00:00",
+    "max_bytes": 204800,
+    "datasets_total": 488,
+    "datasets_newly_written": 488,
+    "total_candidates": 929,
+    "candidates_by_kind": {
+      "participants_json": 386,
+      "participants_tsv": 456,
+      "phenotype_json": 87
+    },
+    "status_counts": {
+      "fetched": 929
+    },
+    "kind_status_counts": {
+      "participants_json:fetched": 386,
+      "participants_tsv:fetched": 456,
+      "phenotype_json:fetched": 87
+    },
+    "annex_datasets": 3,
+    "annex_urls_resolved": 7,
+    "annex_errors": {}
+  },
+  "text_cache_summary": {
+    "total_lines": 64980,
+    "docs:ok": 908,
+    "docs:fail": 25,
+    "physio:ok": 3024,
+    "channels:ok": 2218,
+    "channels:fail": 8,
+    "eeg:ok": 58793,
+    "eeg:fail": 4
+  }
+}

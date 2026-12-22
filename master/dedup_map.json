@@ -1,12 +1,13 @@
 {
+  "schema_version": "dedup_map_v2.0",
   "dedup_role_counts": {
-    "canonical_primary": 819,
-    "cross_track_duplicate": 74,
+    "canonical_primary": 818,
+    "cross_track_duplicate": 75,
     "deprecated_or_removed": 2,
     "subset_or_derived": 37,
     "synthetic_or_non_waveform": 5
   },
-  "explicit_rules_applied_count": 54,
+  "explicit_rules_applied_count": 55,
   "url_dedup_applied_count": 60,
   "unresolved_canonical_url_collisions": 0,
   "unresolved_canonical_doi_collisions": 0,
@@ -28,11 +29,69 @@
     "shared_complete_unit_signatures": 681,
     "pair_count": 41,
     "intra_dataset_count": 32,
-    "intra_duplicate_groups": 104
+    "intra_duplicate_groups": 104,
+    "clone_clusters_ge_90pct_count": 11,
+    "clone_clusters_ge_90pct": [
+      [
+        "ds002791",
+        "ds003420"
+      ],
+      [
+        "ds002833",
+        "ds003421"
+      ],
+      [
+        "ds004849",
+        "ds004850",
+        "ds004852",
+        "ds004853",
+        "ds004854",
+        "ds004855"
+      ],
+      [
+        "ds005872",
+        "ds007338"
+      ],
+      [
+        "ds005982",
+        "ds006033"
+      ],
+      [
+        "ds007314",
+        "ds007315"
+      ],
+      [
+        "ds007666",
+        "ds007667"
+      ],
+      [
+        "ds007823",
+        "ds008082",
+        "ds009198"
+      ],
+      [
+        "ds007895",
+        "ds007949"
+      ],
+      [
+        "ds008867",
+        "ds009033"
+      ],
+      [
+        "ds009167",
+        "ds009169"
+      ]
+    ],
+    "clone_overcount_extra_datasets": 16,
+    "clone_overcount_extra_subjects": 626,
+    "clone_overcount_extra_hours": 187.7,
+    "clone_overcount_extra_storage_gb": 146.8
   },
   "diagnostic_text_policy": {
-    "bundled_or_same_repo_table": "Text/reports distributed inside or directly alongside the dataset repo (e.g. heedb-bdsp, mc-med rads.csv, nchsdb).",
-    "linked_external_clinical_db": "Waveform repo itself does NOT embed text; text resides in a separate linked credentialed clinical DB (e.g. MIMIC-III/IV Clinical, MGH/MF linked reports)."
+    "bundled_or_same_repo_table": "Text/reports distributed inside or directly alongside the dataset repo (e.g. heedb-bdsp, mc-med rads.csv, nchsdb, ptb-xl, ptbdb, norwegian-athlete-ecg, ukb-ecg-20205, bdsp_heedb).",
+    "bundled_and_linked_external": "BOTH bundles machine/structured reports inside the repo AND links to an external credentialed clinical note DB (ecg:mimic-iv-ecg).",
+    "linked_external_clinical_db": "Waveform repo itself does NOT embed text; text resides in a separate linked credentialed clinical DB (ecg:mimic4wdb, ecg:mghdb, subset mimic3wdb-matched).",
+    "boolean_alignment_invariant": "has_diagnostic_text == (diagnostic_text_location != \"none_declared\") enforced on every row in v2.0."
   },
   "explicit_rules_applied": [
     {
@@ -250,6 +309,12 @@
       "role": "cross_track_duplicate",
       "parent": "ppg:figshare_case",
       "reason": "Same DOI 10.1038/s41597-019-0209-0 (CASE); ppg:figshare_case retains 30 rec / 20.0 h / raw_declared."
+    },
+    {
+      "global_id": "multimodal-psg-eog:nsrr:sleepaccel",
+      "role": "cross_track_duplicate",
+      "parent": "multimodal-psg-eog:physionet:sleep-accel",
+      "reason": "NSRR sleepaccel mirrors PhysioNet sleep-accel/1.0.0 (31 subj, ODC-By v1.0)."
     },
     {
       "global_id": "multimodal-psg-eog:openneuro:ds005555",
