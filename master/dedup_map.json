@@ -1,13 +1,15 @@
 {
-  "schema_version": "dedup_map_v2.0",
+  "schema_version": "dedup_map_v4.0",
   "dedup_role_counts": {
-    "canonical_primary": 818,
-    "cross_track_duplicate": 75,
-    "deprecated_or_removed": 2,
-    "subset_or_derived": 37,
-    "synthetic_or_non_waveform": 5
+    "canonical_primary": 1048,
+    "cross_track_duplicate": 113,
+    "deprecated_or_removed": 4,
+    "ml_ready_mirror": 91,
+    "subset_or_derived": 41,
+    "synthetic_or_non_waveform": 13
   },
   "explicit_rules_applied_count": 55,
+  "r4_cross_track_rules_applied_count": 10,
   "url_dedup_applied_count": 60,
   "unresolved_canonical_url_collisions": 0,
   "unresolved_canonical_doi_collisions": 0,
@@ -17,12 +19,115 @@
     "https://zenodo.org/records/15900394"
   ],
   "shared_doi_allowlist": [
+    "https://arxiv.org/abs/2603.25544",
     "https://bnci-horizon-2020.eu/database/data-sets",
     "https://doi.org/10.1038/s41597-025-04861-9",
     "https://doi.org/10.1038/sdata.2014.53",
     "https://doi.org/10.1109/tnsre.2020.3011181",
     "https://doi.org/10.1371/journal.pone.0186132"
   ],
+  "cross_track_abc_reconciliation": {
+    "a_to_b_duplicates_deduped": [
+      {
+        "duplicate_id": "openneuro-non-eeg:ds003374",
+        "canonical_id": "dandi-human-ephys:dandi_000576",
+        "relation": "cross_track_duplicate",
+        "verdict": "Same 9-patient Zurich amygdala study (NeuroImage 2020); DANDI NWB (2.04 GiB, spikes+iEEG) is canonical primary over OpenNeuro BIDS EDF (0.16 GiB)."
+      },
+      {
+        "duplicate_id": "openneuro-non-eeg:ds004624",
+        "canonical_id": "dandi-human-ephys:dandi_000571",
+        "relation": "cross_track_duplicate + non_human_canine_excluded",
+        "verdict": "Red-team forensic catch: ds004624 declares EthicsApprovals=IACUC A00001713 and subjects sub-c02..c04 (Canis lupus familiaris) — 100% canine subset of DANDI 000571 excluded animal arm; only DANDI 000571 human sub-IMG (1.04 GiB) is canonical human."
+      }
+    ],
+    "a_to_c_subsets_deduped": [
+      {
+        "subset_id": "openneuro-non-eeg:ds008101",
+        "canonical_id": "hf-biosignal-hub:hf:pnpl__libribrain",
+        "relation": "subset_or_derived",
+        "verdict": "OpenNeuro ds008101 (Sherlock 1 sample, 1.35 GiB, CC0) is a strict 1-session subset of HF pnpl/LibriBrain (Sherlock 1-7, 50 h, 552.17 GB, CC BY-NC 4.0)."
+      }
+    ],
+    "b_complementary_or_partial_overlap_kept_canonical": [
+      {
+        "primary_id": "dandi-human-ephys:dandi_000623",
+        "linked_id": "openneuro:ds004798",
+        "relation": "complementary_modality_paired_fmri",
+        "verdict": "ds004798 hosts paired fMRI only (not in biosignal catalog); dandi_000623 hosts intracranial single-neuron + iEEG + EyeTracking (L4 verified) — complementary, NOT duplicate."
+      },
+      {
+        "primary_id": "dandi-human-ephys:dandi_000574",
+        "linked_id": "openneuro-eeg:ds004752",
+        "relation": "partial_patient_overlap_distinct_releases",
+        "verdict": "Zurich USZ verbal WM lab: DANDI 000574 (9 pts, 99.95 GiB continuous NWB w/ single units) vs OpenNeuro ds004752 (15 pts, 2.14 GB epoched BIDS w/o units). Both canonical; cross-linked with patient-overlap warning."
+      }
+    ],
+    "track_a_v3_overlap_count": 18,
+    "track_a_sha256_clone_subsets": [
+      "openneuro-non-eeg:ds005545",
+      "openneuro-non-eeg:ds006234",
+      "openneuro-non-eeg:ds006233"
+    ],
+    "track_c_ml_ready_mirrors_count": 91,
+    "track_c_v3_and_stq_duplicates_count": 18,
+    "non_human_animal_datasets_isolated": [
+      {
+        "global_id": "openneuro-eeg:ds003380",
+        "dedup_role": "canonical_primary",
+        "species": "non_human_animal_model",
+        "note": "Round 2 OpenNeuro companion audit confirmed animal_model_experimental; excluded from human biosignal pools."
+      },
+      {
+        "global_id": "openneuro-eeg:ds004598",
+        "dedup_role": "canonical_primary",
+        "species": "non_human_rat",
+        "note": "Non-human rodent dataset (LFP in 6-month-old TgF344-AD rats); excluded from human biosignal pools."
+      },
+      {
+        "global_id": "openneuro-eeg:ds006269",
+        "dedup_role": "canonical_primary",
+        "species": "non_human_rat",
+        "note": "Track D verified non-human rat dataset (WT/Syngap1 HET rats, 32-ch OpenEphys); excluded from human biosignal pools."
+      },
+      {
+        "global_id": "openneuro-eeg:ds006366",
+        "dedup_role": "canonical_primary",
+        "species": "non_human_mouse",
+        "note": "Non-human rodent dataset (Mouse Sleep Staging Validation dataset MSSV); excluded from human biosignal pools."
+      },
+      {
+        "global_id": "openneuro-eeg:ds007028",
+        "dedup_role": "canonical_primary",
+        "species": "non_human_primate",
+        "note": "Non-human primate dataset (Auditory Cortex Macaque Monkey DISC Data); excluded from human biosignal pools."
+      },
+      {
+        "global_id": "openneuro-non-eeg:ds004127",
+        "dedup_role": "canonical_primary",
+        "species": "non_human_rat",
+        "note": "Track A verified non-human rat dataset (Somatosensory Cortex Rat DISC Data, 187.52 GiB); excluded from human pools."
+      },
+      {
+        "global_id": "openneuro-non-eeg:ds004624",
+        "dedup_role": "cross_track_duplicate",
+        "species": "non_human_canine",
+        "note": "Cross-Track A<->B forensic catch: EthicsApprovals=IACUC A00001713 + subjects sub-c02..c04 match canine half of DANDI 000571 (Canis lupus familiaris); 0 human subjects."
+      },
+      {
+        "global_id": "openneuro-non-eeg:ds006890",
+        "dedup_role": "canonical_primary",
+        "species": "non_human_primate",
+        "note": "Track A verified non-human primate dataset (Macaca fuscata ECoG, 41.17 GiB); excluded from human pools."
+      },
+      {
+        "global_id": "openneuro-non-eeg:ds008610",
+        "dedup_role": "canonical_primary",
+        "species": "non_human_primate",
+        "note": "Track A verified non-human primate dataset (NHP VPL electrophysiology, 5.07 GiB); excluded from human pools."
+      }
+    ]
+  },
   "openneuro_internal_cross_dataset_duplicates": {
     "dataset_count": 41,
     "shared_payload_objects": 1256,
@@ -88,10 +193,10 @@
     "clone_overcount_extra_storage_gb": 146.8
   },
   "diagnostic_text_policy": {
-    "bundled_or_same_repo_table": "Text/reports distributed inside or directly alongside the dataset repo (e.g. heedb-bdsp, mc-med rads.csv, nchsdb, ptb-xl, ptbdb, norwegian-athlete-ecg, ukb-ecg-20205, bdsp_heedb).",
+    "bundled_or_same_repo_table": "Text/reports distributed inside or directly alongside the dataset repo.",
     "bundled_and_linked_external": "BOTH bundles machine/structured reports inside the repo AND links to an external credentialed clinical note DB (ecg:mimic-iv-ecg).",
     "linked_external_clinical_db": "Waveform repo itself does NOT embed text; text resides in a separate linked credentialed clinical DB (ecg:mimic4wdb, ecg:mghdb, subset mimic3wdb-matched).",
-    "boolean_alignment_invariant": "has_diagnostic_text == (diagnostic_text_location != \"none_declared\") enforced on every row in v2.0."
+    "boolean_alignment_invariant": "has_diagnostic_text == (diagnostic_text_location != \"none_declared\") enforced on every row."
   },
   "explicit_rules_applied": [
     {
@@ -423,6 +528,68 @@
       "role": "subset_or_derived",
       "parent": "ppg:physionet_mimic3wdb",
       "reason": "Benchmark subset extracted from MIMIC-III."
+    }
+  ],
+  "r4_cross_track_rules_applied": [
+    {
+      "global_id": "hf-biosignal-hub:hf:eth-siplab__wildppg",
+      "role": "cross_track_duplicate",
+      "parent": "ppg:eth_wildppg",
+      "reason": "Track C HF native repo already canonicalized in Master v3.0 as ppg:eth_wildppg."
+    },
+    {
+      "global_id": "hf-biosignal-hub:hf:jehanyang__flexwear-hd",
+      "role": "cross_track_duplicate",
+      "parent": "emg:hf_flexwear_hd",
+      "reason": "Track C HF native repo already canonicalized in Master v3.0 as emg:hf_flexwear_hd."
+    },
+    {
+      "global_id": "openneuro-non-eeg:ds002885",
+      "role": "synthetic_or_non_waveform",
+      "parent": null,
+      "reason": "Track A non-human phantom calibration dataset (DBS Phantom Recordings, 20.06 GiB); isolated from canonical human pools."
+    },
+    {
+      "global_id": "openneuro-non-eeg:ds003374",
+      "role": "cross_track_duplicate",
+      "parent": "dandi-human-ephys:dandi_000576",
+      "reason": "Cross-Track A<->B dedup: OpenNeuro ds003374 (0.1634 GiB BIDS EDF) is the BIDS variant of DANDI 000576 (2.0411 GiB NWB w/ single-neuron spikes + iEEG, DOI 10.1016/j.neuroimage.2020.116705); canonicalized in dandi-human-ephys:dandi_000576."
+    },
+    {
+      "global_id": "openneuro-non-eeg:ds004624",
+      "role": "cross_track_duplicate",
+      "parent": "dandi-human-ephys:dandi_000571",
+      "reason": "Cross-Track A<->B forensic catch: OpenNeuro ds004624 (CorTec BrainInterchange, EthicsApprovals=IACUC A00001713, subjects sub-c02..c04) is 100% canine (Canis lupus familiaris) subset of DANDI 000571 excluded animal arm; only DANDI 000571 human sub-IMG (1.04 GiB) is canonical human."
+    },
+    {
+      "global_id": "openneuro-non-eeg:ds004738",
+      "role": "synthetic_or_non_waveform",
+      "parent": null,
+      "reason": "Track A non-human phantom calibration dataset (sfb_meg_phantom B04/C01, 6.13 GiB); isolated from canonical human pools."
+    },
+    {
+      "global_id": "openneuro-non-eeg:ds005545",
+      "role": "subset_or_derived",
+      "parent": "openneuro-non-eeg:ds006910",
+      "reason": "Track A SHA-256 bit-identical subset of ds006910 (Auditory Naming EC: 106 vs 121 subj, sha256=73b13a31c0ea)."
+    },
+    {
+      "global_id": "openneuro-non-eeg:ds006233",
+      "role": "subset_or_derived",
+      "parent": "openneuro-non-eeg:ds006914",
+      "reason": "Track A SHA-256 bit-identical subset of ds006914 (Visual Naming EC: 108 vs 110 subj, sha256=cc02a3a2a588 & 180cd9c11932)."
+    },
+    {
+      "global_id": "openneuro-non-eeg:ds006234",
+      "role": "subset_or_derived",
+      "parent": "openneuro-non-eeg:ds006910",
+      "reason": "Track A SHA-256 bit-identical subset of ds006910 (Auditory Naming EC: 119 vs 121 subj, sha256=73b13a31c0ea & 3f6b75562bed)."
+    },
+    {
+      "global_id": "openneuro-non-eeg:ds008101",
+      "role": "subset_or_derived",
+      "parent": "hf-biosignal-hub:hf:pnpl__libribrain",
+      "reason": "Cross-Track A<->C dedup: OpenNeuro ds008101 (\"LibriBrain: Sherlock 1 sample\", 1.35 GiB, 12 files, CC0) is a 1-session sample subset of full HF pnpl/LibriBrain (Sherlock 1-7, 50 h, 552.17 GB, CC BY-NC 4.0)."
     }
   ],
   "url_dedup_applied": [

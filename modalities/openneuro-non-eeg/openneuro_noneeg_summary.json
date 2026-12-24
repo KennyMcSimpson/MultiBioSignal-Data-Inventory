@@ -1,0 +1,1164 @@
+{
+  "schema_version": "openneuro_non_eeg_r4_v1.0",
+  "generated_utc": "2026-12-24T07:42:33Z",
+  "graphql_fetched_utc": "2026-12-24T03:37:11Z",
+  "catalog_conservation": {
+    "graphql_modality_counts_reported": {
+      "ieeg": 77,
+      "nirs": 33,
+      "meg": 69
+    },
+    "raw_modality_hits": 179,
+    "internal_cross_modality_overlaps": {},
+    "total_catalog_rows": 179,
+    "active_datasets": 177,
+    "deleted_duplicates": 2,
+    "deleted_duplicate_ids": [
+      "ds006528",
+      "ds005592"
+    ],
+    "already_in_master_v3": 18,
+    "already_in_openneuro_eeg": 7,
+    "already_in_other_biosignals": 11,
+    "net_new_active_datasets": 159,
+    "net_new_canonical_primary_datasets": 156,
+    "net_new_internal_clone_subsets": 3,
+    "net_new_internal_clone_subset_ids": [
+      "ds005545",
+      "ds006233",
+      "ds006234"
+    ],
+    "net_new_human_datasets": 154,
+    "net_new_non_human_or_phantom_datasets": 5,
+    "recovered_from_r1_ieeg_timeout": 19,
+    "recovered_r1_ids": [
+      "ds003078",
+      "ds003374",
+      "ds003844",
+      "ds003848",
+      "ds004100",
+      "ds004127",
+      "ds004457",
+      "ds004473",
+      "ds004703",
+      "ds004944",
+      "ds004977",
+      "ds005558",
+      "ds005574",
+      "ds005691",
+      "ds005931",
+      "ds006136",
+      "ds006234",
+      "ds006253",
+      "ds006254"
+    ],
+    "newly_published_since_r1_ids": [
+      "ds009262"
+    ],
+    "r1_baseline_reported_counts": {
+      "ieeg": 76,
+      "nirs": 33,
+      "meg": 69
+    }
+  },
+  "active_all_totals": {
+    "datasets": 177,
+    "subjects_sum": 6195,
+    "storage_gb_sum": 12654.26,
+    "total_files_sum": 242852,
+    "human_datasets": 172,
+    "human_storage_gb_sum": 12394.3,
+    "by_modality": {
+      "iEEG": {
+        "datasets": 76,
+        "human_datasets": 73,
+        "non_human_or_phantom_datasets": 3,
+        "subjects_sum": 2969,
+        "human_subjects_sum": 2957,
+        "storage_gb_sum": 3395.22,
+        "human_storage_gb_sum": 3161.46,
+        "total_files_sum": 99467,
+        "usable_datasets": 72,
+        "usable_rate_pct": 94.74,
+        "status_counts": {
+          "BLOCKED_NET_OR_PORTAL": 1,
+          "EMPTY_OR_NO_WAVEFORM": 3,
+          "PASS_READY": 45,
+          "PASS_WITH_CAVEATS": 27
+        },
+        "l4_verified_count": 15,
+        "l4_brain_heart_count": 15,
+        "bytes_downloaded_r4": 14681299725
+      },
+      "fNIRS": {
+        "datasets": 32,
+        "human_datasets": 32,
+        "non_human_or_phantom_datasets": 0,
+        "subjects_sum": 1467,
+        "human_subjects_sum": 1467,
+        "storage_gb_sum": 640.91,
+        "human_storage_gb_sum": 640.91,
+        "total_files_sum": 54444,
+        "usable_datasets": 30,
+        "usable_rate_pct": 93.75,
+        "status_counts": {
+          "BLOCKED_NET_OR_PORTAL": 1,
+          "FAIL_CORRUPT_OR_UNREADABLE": 1,
+          "PASS_READY": 21,
+          "PASS_WITH_CAVEATS": 9
+        },
+        "l4_verified_count": 3,
+        "l4_brain_heart_count": 1,
+        "bytes_downloaded_r4": 2806563693
+      },
+      "MEG": {
+        "datasets": 69,
+        "human_datasets": 67,
+        "non_human_or_phantom_datasets": 2,
+        "subjects_sum": 1759,
+        "human_subjects_sum": 1753,
+        "storage_gb_sum": 8618.14,
+        "human_storage_gb_sum": 8591.94,
+        "total_files_sum": 88941,
+        "usable_datasets": 66,
+        "usable_rate_pct": 95.65,
+        "status_counts": {
+          "EMPTY_OR_NO_WAVEFORM": 1,
+          "FAIL_CORRUPT_OR_UNREADABLE": 2,
+          "PASS_READY": 10,
+          "PASS_WITH_CAVEATS": 56
+        },
+        "l4_verified_count": 33,
+        "l4_brain_heart_count": 22,
+        "bytes_downloaded_r4": 28086184974
+      }
+    }
+  },
+  "net_new_round4_probe_totals": {
+    "probed_datasets": 159,
+    "usable_datasets": 150,
+    "usable_rate_pct": 94.34,
+    "status_counts": {
+      "BLOCKED_NET_OR_PORTAL": 2,
+      "EMPTY_OR_NO_WAVEFORM": 4,
+      "FAIL_CORRUPT_OR_UNREADABLE": 3,
+      "PASS_READY": 66,
+      "PASS_WITH_CAVEATS": 84
+    },
+    "qc_status_counts": {
+      "clean": 88,
+      "minor_warnings": 57,
+      "not_applicable": 7,
+      "severe_artifacts": 1,
+      "unusable_empty_or_corrupt": 6
+    },
+    "formats_decoded_counts": {
+      "FIFF": 43,
+      "EDF+": 27,
+      "SNIRF": 24,
+      "CTF_MEG4": 17,
+      "BrainVision": 15,
+      "EDF": 12,
+      "MEF3": 8,
+      "KIT_CON": 2,
+      "EEGLAB_SET_V5": 1,
+      "NWB": 1
+    },
+    "files_attempted": 1551,
+    "files_downloaded": 1528,
+    "bytes_downloaded": 45574048392,
+    "gib_downloaded": 42.4441,
+    "gb_downloaded_decimal": 45.574,
+    "tmp_cleanup_ok_count": 159,
+    "min_h_free_gb_after": 318.404,
+    "l4_verified_count": 45,
+    "l4_brain_heart_count": 34,
+    "l4_verified_ids": [
+      {
+        "dataset_id": "ds000117",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EEG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG063(bids:ECG)",
+          "EEG:EEG001(bids:EEG)",
+          "EEG:EEG002(bids:EEG)",
+          "EOG:EOG061(bids:EOG)",
+          "EOG:EOG062(bids:EOG)",
+          "MEG:MEG0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds000246",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EEG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG(bids:ECG)",
+          "EEG:Cz(bids:EEG)",
+          "EEG:Pz(bids:EEG)",
+          "EOG:VEOG(bids:VEOG)",
+          "EOG:HEOG(bids:HEOG)",
+          "MEG:BG1-4408(bids:MEGREFMAG)",
+          "MEG:BG2-4408(bids:MEGREFMAG)"
+        ]
+      },
+      {
+        "dataset_id": "ds000247",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG(bids:ECG)",
+          "EOG:VEOG(bids:VEOG)",
+          "EOG:HEOG(bids:HEOG)",
+          "MEG:BG1-4408(bids:MEGREFMAG)",
+          "MEG:BG2-4408(bids:MEGREFMAG)"
+        ]
+      },
+      {
+        "dataset_id": "ds000248",
+        "primary_modality": "MEG",
+        "modalities": [
+          "EEG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": false,
+        "evidence": [
+          "EEG:EEG 001(bids:EEG)",
+          "EEG:EEG 002(bids:EEG)",
+          "EOG:EOG 061(bids:EOG)",
+          "MEG:MEG 0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG 0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds002712",
+        "primary_modality": "MEG",
+        "modalities": [
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": false,
+        "evidence": [
+          "EOG:EOG061(bids:EOG)",
+          "EOG:EOG062(bids:EOG)",
+          "MEG:MEG0113(fiff_kind:1)",
+          "MEG:MEG0112(fiff_kind:1)"
+        ]
+      },
+      {
+        "dataset_id": "ds003392",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG063(bids:ECG)",
+          "EOG:EOG061(bids:EOG)",
+          "EOG:EOG062(bids:EOG)",
+          "MEG:MEG0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds003483",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG062(bids:ECG)",
+          "EOG:EOG061(bids:EOG)",
+          "MEG:MEG0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds003682",
+        "primary_modality": "MEG",
+        "modalities": [
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": false,
+        "evidence": [
+          "EOG:UADC001-2910(bids:EOG)",
+          "EOG:UADC002-2901(bids:EOG)",
+          "MEG:BG1-2910(bids:MEGREFMAG)",
+          "MEG:BG2-2910(bids:MEGREFMAG)"
+        ]
+      },
+      {
+        "dataset_id": "ds003703",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG063(bids:ECG)",
+          "EOG:EOG061(bids:EOG)",
+          "EOG:EOG062(bids:EOG)",
+          "MEG:MEG0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds003922",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG064(bids:ECG)",
+          "EOG:EOG062(bids:EOG)",
+          "EOG:EOG063(bids:EOG)",
+          "MEG:MEG0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds004012",
+        "primary_modality": "MEG",
+        "modalities": [
+          "EEG",
+          "EMG",
+          "MEG"
+        ],
+        "is_brain_heart": false,
+        "evidence": [
+          "EEG:EEG001(bids:EEG)",
+          "EEG:EEG002(bids:EEG)",
+          "EMG:EMG062(bids:EMG)",
+          "MEG:MEG0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds004107",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG 063(bids:ECG)",
+          "EOG:EOG 061(bids:EOG)",
+          "EOG:EOG 062(bids:EOG)",
+          "MEG:MEG 0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG 0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds004483",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EEG",
+          "EMG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG063(bids:ECG)",
+          "EEG:EEG001(bids:EEG)",
+          "EEG:EEG003(bids:EEG)",
+          "EMG:EMG064(bids:EMG)",
+          "EOG:EOG061(bids:EOG)",
+          "EOG:EOG062(bids:EOG)",
+          "MEG:MEG0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds004837",
+        "primary_modality": "MEG",
+        "modalities": [
+          "EEG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": false,
+        "evidence": [
+          "EEG:EEG001(fiff_kind:2)",
+          "EEG:EEG002(fiff_kind:2)",
+          "EOG:EOG062(fiff_kind:202)",
+          "MEG:MEG0113(fiff_kind:1)",
+          "MEG:MEG0112(fiff_kind:1)"
+        ]
+      },
+      {
+        "dataset_id": "ds004998",
+        "primary_modality": "MEG",
+        "modalities": [
+          "EEG",
+          "EMG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": false,
+        "evidence": [
+          "EEG:EEG001(bids:EEG)",
+          "EEG:EEG002(bids:EEG)",
+          "EMG:EMG061(bids:EMG)",
+          "EMG:EMG062(bids:EMG)",
+          "EOG:EOG127(bids:EOG)",
+          "EOG:EOG128(bids:EOG)",
+          "MEG:MEG0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds005261",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG(bids:ECG)",
+          "EOG:EEG061(bids:EOG)",
+          "EOG:EEG062(bids:EOG)",
+          "MEG:MLzA(bids:MEGREFMAG)",
+          "MEG:MLyA(bids:MEGREFMAG)"
+        ]
+      },
+      {
+        "dataset_id": "ds006012",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG063(bids:ECG)",
+          "EOG:EOG061(bids:EOG)",
+          "EOG:EOG062(bids:EOG)",
+          "MEG:MEG0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds006035",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EEG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG 063(bids:ECG)",
+          "EEG:EEG 001(bids:EEG)",
+          "EEG:EEG 002(bids:EEG)",
+          "EOG:EOG 061(bids:EOG)",
+          "EOG:EOG 062(bids:EOG)",
+          "MEG:MEG 0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG 0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds006468",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG003(bids:ECG)",
+          "EOG:EOG001(bids:EOG)",
+          "EOG:EOG002(bids:EOG)",
+          "MEG:MEG0111(bids:MEGMAG)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds006502",
+        "primary_modality": "MEG",
+        "modalities": [
+          "EMG",
+          "EYE_TRACK",
+          "MEG"
+        ],
+        "is_brain_heart": false,
+        "evidence": [
+          "EMG:EEG057(bids:EMG)",
+          "EYE_TRACK:UADC009(bids:EYEGAZE)",
+          "EYE_TRACK:UADC010(bids:EYEGAZE)",
+          "MEG:BG1(bids:MEGREFMAG)",
+          "MEG:BG2(bids:MEGREFMAG)"
+        ]
+      },
+      {
+        "dataset_id": "ds006629",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EEG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG(bids:ECG)",
+          "EEG:F1(bids:EEG)",
+          "EEG:O1(bids:EEG)",
+          "EOG:EOG(bids:EOG)",
+          "MEG:MLzA(bids:MEGREFMAG)",
+          "MEG:MLyA(bids:MEGREFMAG)"
+        ]
+      },
+      {
+        "dataset_id": "ds006720",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG063(bids:ECG)",
+          "EOG:EOG061(bids:EOG)",
+          "EOG:EOG062(bids:EOG)",
+          "MEG:MEG0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds007523",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG063(bids:ECG)",
+          "EOG:EOG061(bids:EOG)",
+          "EOG:EOG062(bids:EOG)",
+          "MEG:MEG0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds007524",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG063(bids:ECG)",
+          "EOG:EOG061(bids:EOG)",
+          "EOG:EOG062(bids:EOG)",
+          "MEG:MEG0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds007663",
+        "primary_modality": "MEG",
+        "modalities": [
+          "EYE_TRACK",
+          "MEG"
+        ],
+        "is_brain_heart": false,
+        "evidence": [
+          "EYE_TRACK:MISC001(bids:EYEGAZE)",
+          "EYE_TRACK:MISC002(bids:EYEGAZE)",
+          "MEG:MEG0111(bids:MEGMAG)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds008017",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG 001(bids:ECG)",
+          "EOG:VEOG(bids:EOG)",
+          "EOG:HEOG(bids:EOG)",
+          "MEG:MEG 001(bids:MEGMAG)",
+          "MEG:MEG 002(bids:MEGMAG)"
+        ]
+      },
+      {
+        "dataset_id": "ds008101",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EMG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG003(bids:ECG)",
+          "EMG:EMG004(bids:EMG)",
+          "EOG:EOG001(bids:EOG)",
+          "EOG:EOG002(bids:EOG)",
+          "MEG:MEG0111(bids:MEGMAG)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds008462",
+        "primary_modality": "MEG",
+        "modalities": [
+          "EEG",
+          "MEG"
+        ],
+        "is_brain_heart": false,
+        "evidence": [
+          "EEG:fp1(bids:EEG)",
+          "EEG:fp2(bids:EEG)",
+          "MEG:BG1(bids:MEGREFMAG)",
+          "MEG:BG2(bids:MEGREFMAG)"
+        ]
+      },
+      {
+        "dataset_id": "ds008725",
+        "primary_modality": "MEG",
+        "modalities": [
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": false,
+        "evidence": [
+          "EOG:EOG001(bids:EOG)",
+          "EOG:EOG002(bids:EOG)",
+          "MEG:MEG0111(bids:MEGMAG)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds008861",
+        "primary_modality": "MEG",
+        "modalities": [
+          "ECG",
+          "EEG",
+          "EMG",
+          "EOG",
+          "MEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG063(bids:ECG)",
+          "EEG:EEG001(bids:EEG)",
+          "EEG:EEG002(bids:EEG)",
+          "EMG:EMG062(bids:EMG)",
+          "EMG:EMG064(bids:EMG)",
+          "EOG:EOG061(bids:EOG)",
+          "MEG:MEG0113(bids:MEGGRADPLANAR)",
+          "MEG:MEG0112(bids:MEGGRADPLANAR)"
+        ]
+      },
+      {
+        "dataset_id": "ds007738",
+        "primary_modality": "fNIRS",
+        "modalities": [
+          "EYE_TRACK",
+          "FNIRS"
+        ],
+        "is_brain_heart": false,
+        "evidence": [
+          "EYE_TRACK:gaze2dX(bids_physio)",
+          "EYE_TRACK:gaze2dY(bids_physio)",
+          "FNIRS:S10_D87_wl1_FNIRS(snirf_optical)",
+          "FNIRS:S10_D94_wl1_FNIRS(snirf_optical)"
+        ]
+      },
+      {
+        "dataset_id": "ds003688",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG",
+          "EMG",
+          "EOG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:AH+(bids:ECG)",
+          "ECG:ECG+(bids:ECG)",
+          "EEG:TP01(bids:ECOG)",
+          "EEG:TP02(bids:ECOG)",
+          "EMG:emg1+(bids:EMG)",
+          "EMG:emg2+(bids:EMG)",
+          "EOG:orb+(bids:EOG)"
+        ]
+      },
+      {
+        "dataset_id": "ds003708",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:EKG(bids:ECG)",
+          "EEG:LAD1(bids:SEEG)",
+          "EEG:LAS2(bids:ECOG)"
+        ]
+      },
+      {
+        "dataset_id": "ds003844",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG(bids:ECG)",
+          "EEG:Gr16(bids:ECOG)",
+          "EEG:Gr17(bids:ECOG)"
+        ]
+      },
+      {
+        "dataset_id": "ds003848",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG",
+          "EMG",
+          "EOG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG+(bids:ECG)",
+          "EEG:C01(bids:ECOG)",
+          "EEG:C02(bids:ECOG)",
+          "EMG:emg1+(bids:EMG)",
+          "EMG:emg2+(bids:EMG)",
+          "EOG:orb+(bids:EOG)"
+        ]
+      },
+      {
+        "dataset_id": "ds004194",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG",
+          "EMG",
+          "EOG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG+(bids:ECG)",
+          "EEG:OT01(bids:ECOG)",
+          "EEG:OT02(bids:ECOG)",
+          "EMG:emg1+(bids:EMG)",
+          "EMG:emg2+(bids:EMG)",
+          "EOG:ORB+(bids:EOG)"
+        ]
+      },
+      {
+        "dataset_id": "ds004370",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG",
+          "EMG",
+          "EOG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG+(bids:ECG)",
+          "EEG:T01(bids:ECOG)",
+          "EEG:T02(bids:ECOG)",
+          "EMG:emg1+(bids:EMG)",
+          "EOG:orb+(bids:EOG)"
+        ]
+      },
+      {
+        "dataset_id": "ds004457",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:EKG(bids:ECG)",
+          "EEG:LC12(bids:SEEG)",
+          "EEG:LO9(bids:SEEG)"
+        ]
+      },
+      {
+        "dataset_id": "ds004696",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:EKG(bids:ECG)",
+          "EEG:C3(bids:EEG)",
+          "EEG:LB9(bids:SEEG)"
+        ]
+      },
+      {
+        "dataset_id": "ds004703",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:EKG2(bids:ECG)",
+          "ECG:EKG4(bids:ECG)",
+          "EEG:RD21(bids:SEEG)",
+          "EEG:RD22(bids:SEEG)"
+        ]
+      },
+      {
+        "dataset_id": "ds004774",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:EKG(bids:ECG)",
+          "EEG:LG13(bids:ECOG)",
+          "EEG:LG9(bids:ECOG)"
+        ]
+      },
+      {
+        "dataset_id": "ds005448",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG",
+          "EMG",
+          "EOG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG+(bids:ECG)",
+          "EEG:MIL1(bids:SEEG)",
+          "EEG:MIL2(bids:SEEG)",
+          "EMG:EMG+(bids:EMG)",
+          "EOG:ORB+(bids:EOG)"
+        ]
+      },
+      {
+        "dataset_id": "ds005574",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:EKGR(bids:ECG)",
+          "ECG:EKGL(bids:ECG)",
+          "EEG:G2(bids:ECOG)",
+          "EEG:G3(bids:ECOG)"
+        ]
+      },
+      {
+        "dataset_id": "ds006392",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:ECG(explicit_aux_name)",
+          "EEG:C3(ieeg_contact)",
+          "EEG:RB14(ieeg_contact)"
+        ]
+      },
+      {
+        "dataset_id": "ds007703",
+        "primary_modality": "iEEG",
+        "modalities": [
+          "ECG",
+          "EEG"
+        ],
+        "is_brain_heart": true,
+        "evidence": [
+          "ECG:EKG(bids:ECG)",
+          "EEG:LD11(bids:SEEG)",
+          "EEG:LO6(bids:SEEG)"
+        ]
+      }
+    ],
+    "by_modality": {
+      "iEEG": {
+        "datasets": 69,
+        "human_datasets": 66,
+        "non_human_or_phantom_datasets": 3,
+        "subjects_sum": 2037,
+        "human_subjects_sum": 2025,
+        "storage_gb_sum": 1635.54,
+        "human_storage_gb_sum": 1401.78,
+        "total_files_sum": 78308,
+        "usable_datasets": 65,
+        "usable_rate_pct": 94.2,
+        "status_counts": {
+          "BLOCKED_NET_OR_PORTAL": 1,
+          "EMPTY_OR_NO_WAVEFORM": 3,
+          "PASS_READY": 39,
+          "PASS_WITH_CAVEATS": 26
+        },
+        "l4_verified_count": 14,
+        "l4_brain_heart_count": 14,
+        "bytes_downloaded_r4": 14681299725
+      },
+      "fNIRS": {
+        "datasets": 26,
+        "human_datasets": 26,
+        "non_human_or_phantom_datasets": 0,
+        "subjects_sum": 891,
+        "human_subjects_sum": 891,
+        "storage_gb_sum": 230.44,
+        "human_storage_gb_sum": 230.44,
+        "total_files_sum": 20846,
+        "usable_datasets": 24,
+        "usable_rate_pct": 92.31,
+        "status_counts": {
+          "BLOCKED_NET_OR_PORTAL": 1,
+          "FAIL_CORRUPT_OR_UNREADABLE": 1,
+          "PASS_READY": 19,
+          "PASS_WITH_CAVEATS": 5
+        },
+        "l4_verified_count": 1,
+        "l4_brain_heart_count": 0,
+        "bytes_downloaded_r4": 2806563693
+      },
+      "MEG": {
+        "datasets": 64,
+        "human_datasets": 62,
+        "non_human_or_phantom_datasets": 2,
+        "subjects_sum": 1360,
+        "human_subjects_sum": 1354,
+        "storage_gb_sum": 6882.52,
+        "human_storage_gb_sum": 6856.32,
+        "total_files_sum": 67213,
+        "usable_datasets": 61,
+        "usable_rate_pct": 95.31,
+        "status_counts": {
+          "EMPTY_OR_NO_WAVEFORM": 1,
+          "FAIL_CORRUPT_OR_UNREADABLE": 2,
+          "PASS_READY": 8,
+          "PASS_WITH_CAVEATS": 53
+        },
+        "l4_verified_count": 30,
+        "l4_brain_heart_count": 20,
+        "bytes_downloaded_r4": 28086184974
+      }
+    }
+  },
+  "non_human_and_phantom_datasets": [
+    {
+      "dataset_id": "ds002885",
+      "primary_modality": "MEG",
+      "population_species": "phantom_calibration",
+      "storage_gb_declared": 20.0636,
+      "n_subjects": 2,
+      "name": "DBS Phantom Recordings"
+    },
+    {
+      "dataset_id": "ds004738",
+      "primary_modality": "MEG",
+      "population_species": "phantom_calibration",
+      "storage_gb_declared": 6.1347,
+      "n_subjects": 4,
+      "name": "sfb_meg_phantom (B04/C01)"
+    },
+    {
+      "dataset_id": "ds004127",
+      "primary_modality": "iEEG",
+      "population_species": "non_human_rat",
+      "storage_gb_declared": 187.5249,
+      "n_subjects": 8,
+      "name": "Somatosensory Cortex Rat DISC Data"
+    },
+    {
+      "dataset_id": "ds004819",
+      "primary_modality": "iEEG",
+      "population_species": "mixed_human_and_animal",
+      "storage_gb_declared": 0.6725,
+      "n_subjects": 1,
+      "name": "Flexible, Scalable, High Channel Count Stereo-Electrode for Recording in the Human Brain"
+    },
+    {
+      "dataset_id": "ds006890",
+      "primary_modality": "iEEG",
+      "population_species": "non_human_primate",
+      "storage_gb_declared": 41.171,
+      "n_subjects": 2,
+      "name": "Longitudinal Multitask Wireless ECoG Data from Two Fully Implanted Macaca fuscata"
+    },
+    {
+      "dataset_id": "ds008610",
+      "primary_modality": "iEEG",
+      "population_species": "non_human_primate",
+      "storage_gb_declared": 5.0671,
+      "n_subjects": 2,
+      "name": "FUS and Tactile Neuromodulation in NHP VPL - Electrophysiology"
+    }
+  ],
+  "license_conflicts_and_notes": [
+    {
+      "dataset_id": "ds008101",
+      "primary_modality": "MEG",
+      "license": "CC0",
+      "noncommercial_or_conflict_flag": true,
+      "license_conflict_notes": "OpenNeuro excerpt is CC0, but README notes full external dataset (e.g. Hugging Face) is CC BY-NC 4.0 (non-commercial)"
+    },
+    {
+      "dataset_id": "ds003029",
+      "primary_modality": "iEEG",
+      "license": "CC0",
+      "noncommercial_or_conflict_flag": false,
+      "license_conflict_notes": "README notes additional DUA required for withheld/external site subset (OpenNeuro subset itself is open)"
+    },
+    {
+      "dataset_id": "ds006890",
+      "primary_modality": "iEEG",
+      "license": "CC0",
+      "noncommercial_or_conflict_flag": false,
+      "license_conflict_notes": "Declared CC0 vs README 'License: CC BY 4.0'"
+    }
+  ],
+  "non_usable_or_defective_datasets": [
+    {
+      "dataset_id": "ds003104",
+      "primary_modality": "MEG",
+      "live_download_status": "EMPTY_OR_NO_WAVEFORM",
+      "storage_gb_declared": 0.3259,
+      "live_notes": "no_raw_waveform_files_found_on_s3"
+    },
+    {
+      "dataset_id": "ds004398",
+      "primary_modality": "MEG",
+      "live_download_status": "FAIL_CORRUPT_OR_UNREADABLE",
+      "storage_gb_declared": 1.2788,
+      "live_notes": "sub-231_task-loc_run-01_meg.meg4: CTF meg4 payload bytes (1035094943) invalid/not divisible by 4"
+    },
+    {
+      "dataset_id": "ds005065",
+      "primary_modality": "MEG",
+      "live_download_status": "FAIL_CORRUPT_OR_UNREADABLE",
+      "storage_gb_declared": 425.7574,
+      "live_notes": "sub-S011_task-RiskyDecision_run-12_meg.meg4: Unable to determine CTF meg4 dimensions (payload=399747068, res4_magic='MEG42RS')"
+    },
+    {
+      "dataset_id": "ds007477",
+      "primary_modality": "fNIRS",
+      "live_download_status": "FAIL_CORRUPT_OR_UNREADABLE",
+      "storage_gb_declared": 0.0,
+      "live_notes": "sub-01_ses-01_task-ort_run-01_nirs.snirf: Not a valid HDF5 file: sub-01_ses-01_task-ort_run-01_nirs.snirf"
+    },
+    {
+      "dataset_id": "ds009226",
+      "primary_modality": "fNIRS",
+      "live_download_status": "BLOCKED_NET_OR_PORTAL",
+      "storage_gb_declared": 1.4564,
+      "live_notes": "dl_errors_sample:['sub-019/ses-followup/nirs/sub-019_ses-followup_task-taste_acq-premeal_nirs.snirf:HTTP 403', 'task-taste_nirs.json:HTTP 403', 'sub-019/ses-followup/nirs/sub-019_ses-followup_task-taste_channels.tsv:HTTP 403']; sub-019_ses-followup_task-taste_acq-premeal_nirs.snirf: download_failed:HTTP 403"
+    },
+    {
+      "dataset_id": "ds002799",
+      "primary_modality": "iEEG",
+      "live_download_status": "EMPTY_OR_NO_WAVEFORM",
+      "storage_gb_declared": 18.5708,
+      "live_notes": "no_raw_waveform_files_found_on_s3"
+    },
+    {
+      "dataset_id": "ds005083",
+      "primary_modality": "iEEG",
+      "live_download_status": "EMPTY_OR_NO_WAVEFORM",
+      "storage_gb_declared": 0.0003,
+      "live_notes": "no_raw_waveform_files_found_on_s3"
+    },
+    {
+      "dataset_id": "ds005612",
+      "primary_modality": "iEEG",
+      "live_download_status": "BLOCKED_NET_OR_PORTAL",
+      "storage_gb_declared": 27.3515,
+      "live_notes": "dl_errors_sample:['sub-CCEPERSPUMCU08/ses-1/ieeg/sub-CCEPERSPUMCU08_ses-1_task-SPESclin_run-021057_ieeg.vhdr:HTTP 403', 'sub-CCEPERSPUMCU08/ses-1/ieeg/sub-CCEPERSPUMCU08_ses-1_task-SPESclin_run-021057_ieeg.eeg:HTTP 403', 'sub-CCEPERSPUMCU08/ses-1/ieeg/sub-CCEPERSPUMCU08_ses-1_task-SPESclin_run-021057_ieeg.vmrk:HTTP 403']; sub-CCEPERSPUMCU08_ses-1_task-SPESclin_run-021057_ieeg.vhdr: download_failed:HTTP 403"
+    },
+    {
+      "dataset_id": "ds006253",
+      "primary_modality": "iEEG",
+      "live_download_status": "EMPTY_OR_NO_WAVEFORM",
+      "storage_gb_declared": 0.0006,
+      "live_notes": "no_raw_waveform_files_found_on_s3"
+    }
+  ],
+  "sha256_undeclared_clone_clusters": [
+    {
+      "canonical_superset": "ds006914",
+      "subsets": [
+        "ds006233"
+      ],
+      "modality": "iEEG",
+      "proof": "Exact SHA-256 match cc02a3a2a588 (sub-011) & 180cd9c11932 (sub-012); Picture naming (108 subj, 17.30 GiB) subset of Visual Naming EC (110 subj, 17.55 GiB)"
+    },
+    {
+      "canonical_superset": "ds006910",
+      "subsets": [
+        "ds005545",
+        "ds006234"
+      ],
+      "modality": "iEEG",
+      "proof": "Exact SHA-256 match 73b13a31c0ea (sub-001 across all 3) & 3f6b75562bed (sub-004 across ds006234/ds006910); Auditory naming (106/119 subj) subsets of Auditory Naming EC (121 subj, 44.60 GiB)"
+    }
+  ]
+}

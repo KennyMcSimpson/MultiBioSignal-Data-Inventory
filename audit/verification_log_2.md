@@ -100,7 +100,7 @@
   - **独立人名/私词补扫（GH + HF 全量文本文件）：** `临床发现方向|临床发现方向|核心同步方向|缺模态与临床文本方向|clinical discovery track|三位导师|数据盘点组|数据盘点组|临床发现组` → `[]`（0 命中）。
   - **核心完整性与合规核实：**
     - `gh_repo`：`67` 文件、`16,908,169 B`、`1,252` MD 链接零断链；`hf_repo`：`66` 文件、`16,905,510 B`、`1,240` MD 链接零断链；最大单文件 `4,292,817 B`（`4.09 MiB` ≤ `25 MiB`）；零 UTF-8 BOM、零 Python AST 语法错、零禁入目录/文件（无 `cache/`/`_cache/`/`audit-cache/`/`__pycache__/`/`meetings/`/`internal-review/`/`.git/`/`*.m4a`/`*.docx`/`*-interim*` 文件）。
-    - 零密钥/Token、零本机盘符路径（`<local-repo>`, `<local-workspace>`, `D:\PI-Data`, `<local-home>`, `C:\ProgramData`）、零 `kickoff session`/`项目立项纪要`/`issue-tracker`/`research workspace`/`team channel`/`pi.sqlite`/`WS-*`/`Lyra`（已覆盖 `.tsv.gz` 解压与 Parquet 字符串/列表列）。
+    - 零密钥/Token、零本机盘符路径（`<local-repo>`, `<local-workspace>`, `<LOCAL_WORKSPACE_DIR>/PI-Data`, `<local-home>`, `C:\ProgramData`）、零 `kickoff session`/`项目立项纪要`/`issue-tracker`/`research workspace`/`team channel`/`pi.sqlite`/`WS-*`/`Lyra`（已覆盖 `.tsv.gz` 解压与 Parquet 字符串/列表列）。
     - Parquet 细胞级与 JSONL 完全一致：`master/master_datasets.parquet` (`937×37`, `246,240 B`)、`benchmarks/prior-fm-benchmarks/prior_fm_benchmarks.parquet` (`36×24`, `26,027 B`)。
     - `hf_repo/README.md` YAML frontmatter 合法解析且双 config 文件均存在，顶部已补齐 GH 与 HF 双向规范链接；双端首页数字与 `master/master_summary_stats.json` 逐位一致（`937`, `819`, `3,725,162.67`, `725,162.67`, `691,631.47`, `85,470.85`, `47,467.08`, `244`, `36`）。
 - **结论：** 允许进入 maintainer 确认后的远端创建/发布步骤（本审计未执行任何远端操作）。

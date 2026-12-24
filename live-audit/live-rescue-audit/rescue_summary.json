@@ -1,0 +1,399 @@
+{
+  "generated_utc": "2026-12-24T09:11:17Z",
+  "total_unique_datasets_audited": 102,
+  "mission_counts": {
+    "m1a_openneuro_corrupt": 30,
+    "m1b_openneuro_s3_404": 5,
+    "m1b_openneuro_s3_403": 5,
+    "m1b_openneuro_s3_blocked_total": 10,
+    "m2_unpromoted_l3": 67,
+    "m3_large_external_archives": 4
+  },
+  "m1a_verdict_counts": {
+    "CONFIRMED_DATASET_WIDE_CORRUPT": 4,
+    "RESCUED_PARTIAL_HEALTHY": 26
+  },
+  "m1a_root_cause_counts": {
+    "dataset_wide_missing_eeglab_fdt_companions": 2,
+    "v3_smallest_file_selection_hit_truncated_or_bad_subject_outlier": 24,
+    "dataset_wide_corrupt_edf_bdf_header": 1,
+    "v3_sampled_corrupt_subject_alternates_healthy": 2,
+    "dataset_wide_unreadable_eeglab_set": 1
+  },
+  "m1b_404_verdict_counts": {
+    "RESCUED_VIA_S3_ALT_PATH_OR_VERSION": 3,
+    "RESCUED_VIA_OPENNEURO_CRN_GRAPHQL": 2
+  },
+  "m1b_403_verdict_counts": {
+    "CONFIRMED_S3_403_PUBLIC_ACL_BLOCKED": 5
+  },
+  "m2_verdict_counts": {
+    "CONFIRMED_L3_NOT_L4": 45,
+    "RESCUED_TO_L4": 22
+  },
+  "m2_by_source_track": {
+    "ecg": {
+      "CONFIRMED_L3_NOT_L4": 4,
+      "RESCUED_TO_L4": 1
+    },
+    "eeg-other": {
+      "CONFIRMED_L3_NOT_L4": 4,
+      "RESCUED_TO_L4": 4
+    },
+    "emg": {
+      "CONFIRMED_L3_NOT_L4": 18
+    },
+    "multimodal-psg-eog": {
+      "CONFIRMED_L3_NOT_L4": 1,
+      "RESCUED_TO_L4": 3
+    },
+    "openneuro-eeg": {
+      "RESCUED_TO_L4": 10,
+      "CONFIRMED_L3_NOT_L4": 12
+    },
+    "other-biosignals": {
+      "CONFIRMED_L3_NOT_L4": 2
+    },
+    "ppg": {
+      "RESCUED_TO_L4": 4,
+      "CONFIRMED_L3_NOT_L4": 4
+    }
+  },
+  "m2_confirmed_not_l4_root_causes": {
+    "same_modality_subtype_only": 2,
+    "separate_files_no_shared_clock_header": 6,
+    "unlabeled_mat_channels_no_embedded_ch_names": 3,
+    "declared_aux_absent_from_raw_recordings": 2,
+    "kinematics_or_force_non_physiological_2nd_stream": 12,
+    "no_embedded_clock_or_fs_in_mat_container": 4,
+    "blocked_portal_or_s3_403": 3,
+    "unlabeled_aux_channels_no_channels_tsv": 5,
+    "dataset_wide_corrupt_no_decodable_waveform": 1,
+    "separate_proprietary_eyelink_and_eeg_only_vhdr": 1,
+    "non_human_rat_and_unlabeled_channels": 1,
+    "readme_license_conflict_skipped": 1,
+    "single_modality_resp_plus_eit_non_standard": 1,
+    "l4_criteria_not_met": 1,
+    "separate_devices_offline_sync_keep_l2": 1,
+    "unlabeled_multivariate_ts_mirror_no_fs_or_ch_labels": 1
+  },
+  "m2_rescued_to_l4_list": [
+    {
+      "global_id": "ecg:ninfea",
+      "source_track": "ecg",
+      "verified_modalities": [
+        "ECG",
+        "RESP"
+      ],
+      "overlap_sec": 28.071289,
+      "evidence_file": "wfdb_format_ecg_and_respiration/1.hea",
+      "root_cause_code": "physionet_verified_l4:ninfea"
+    },
+    {
+      "global_id": "eeg-other:bnci_2026_003",
+      "source_track": "eeg-other",
+      "verified_modalities": [
+        "EEG",
+        "EOG"
+      ],
+      "overlap_sec": 2525.52,
+      "evidence_file": "p01.mat",
+      "root_cause_code": "external_multistream_verified_l4:bnci_2026_003"
+    },
+    {
+      "global_id": "eeg-other:physionet_chbmit",
+      "source_track": "eeg-other",
+      "verified_modalities": [
+        "ECG",
+        "EEG"
+      ],
+      "overlap_sec": 7496.0,
+      "evidence_file": "chb04/chb04_07.edf",
+      "root_cause_code": "physionet_verified_l4:chbmit"
+    },
+    {
+      "global_id": "eeg-other:physionet_earh",
+      "source_track": "eeg-other",
+      "verified_modalities": [
+        "AUDIO",
+        "EEG"
+      ],
+      "overlap_sec": 42.128,
+      "evidence_file": "h1/h1_l_1kHz_100_1.hea",
+      "root_cause_code": "physionet_verified_l4:earh"
+    },
+    {
+      "global_id": "eeg-other:physionet_earndb",
+      "source_track": "eeg-other",
+      "verified_modalities": [
+        "AUDIO",
+        "EEG"
+      ],
+      "overlap_sec": 0.041708,
+      "evidence_file": "average/N1_evoked_ave100_F1_R1.hea",
+      "root_cause_code": "physionet_verified_l4:earndb"
+    },
+    {
+      "global_id": "multimodal-psg-eog:figshare:c.988376",
+      "source_track": "multimodal-psg-eog",
+      "verified_modalities": [
+        "EEG",
+        "EMG"
+      ],
+      "overlap_sec": 223.89,
+      "evidence_file": "HS_P3_S9.mat",
+      "root_cause_code": "external_multistream_verified_l4:figshare:c.988376"
+    },
+    {
+      "global_id": "multimodal-psg-eog:physionet:wearable-device-dataset",
+      "source_track": "multimodal-psg-eog",
+      "verified_modalities": [
+        "ACC_IMU",
+        "GSR_EDA",
+        "PPG",
+        "TEMP"
+      ],
+      "overlap_sec": 2040.15625,
+      "evidence_file": "Wearable_Dataset/AEROBIC/S01/{BVP,EDA,TEMP,ACC}.csv",
+      "root_cause_code": "physionet_verified_l4:wearable-device-dataset"
+    },
+    {
+      "global_id": "multimodal-psg-eog:zenodo:4002038",
+      "source_track": "multimodal-psg-eog",
+      "verified_modalities": [
+        "EEG",
+        "EOG"
+      ],
+      "overlap_sec": 790.78,
+      "evidence_file": "P11/V01/D01/Feedback/p11d1b5fb2.vhdr",
+      "root_cause_code": "rar_unpacked_and_verified_l4"
+    },
+    {
+      "global_id": "openneuro-eeg:ds002814",
+      "source_track": "openneuro-eeg",
+      "verified_modalities": [
+        "EEG",
+        "EOG"
+      ],
+      "overlap_sec": 375.07,
+      "evidence_file": "sub-09/ses-eeg/eeg/sub-09_ses-eeg_task-categorySelectivity_run-7_eeg.set",
+      "root_cause_code": "rescued_by_exact_length_positional_bids_channels_tsv"
+    },
+    {
+      "global_id": "openneuro-eeg:ds003944",
+      "source_track": "openneuro-eeg",
+      "verified_modalities": [
+        "ECG",
+        "EEG",
+        "EOG"
+      ],
+      "overlap_sec": 300.0,
+      "evidence_file": "sub-2072/eeg/sub-2072_task-Rest_eeg.vhdr",
+      "root_cause_code": "rescued_by_exact_length_positional_bids_channels_tsv"
+    },
+    {
+      "global_id": "openneuro-eeg:ds004120",
+      "source_track": "openneuro-eeg",
+      "verified_modalities": [
+        "EEG",
+        "EOG"
+      ],
+      "overlap_sec": 425.0,
+      "evidence_file": "sub-105/ses-01/eeg/sub-105_ses-01_task-DriveWithSpeedChange_run-1_eeg.set",
+      "root_cause_code": "rescued_by_alternate_active_subject_recording"
+    },
+    {
+      "global_id": "openneuro-eeg:ds004347",
+      "source_track": "openneuro-eeg",
+      "verified_modalities": [
+        "EEG",
+        "EOG"
+      ],
+      "overlap_sec": 851.0,
+      "evidence_file": "sub-007/eeg/sub-007_task-jacobsen_eeg.bdf",
+      "root_cause_code": "rescued_by_quote_stripped_bids_channels_tsv"
+    },
+    {
+      "global_id": "openneuro-eeg:ds005178",
+      "source_track": "openneuro-eeg",
+      "verified_modalities": [
+        "EEG",
+        "EMG",
+        "EOG"
+      ],
+      "overlap_sec": 18836.4,
+      "evidence_file": "sub-003/ses-001/eeg/sub-003_ses-001_task-sleep_acq-PSG_eeg.set",
+      "root_cause_code": "rescued_by_targeting_intact_acq_psg_recording"
+    },
+    {
+      "global_id": "openneuro-eeg:ds005692",
+      "source_track": "openneuro-eeg",
+      "verified_modalities": [
+        "ECG",
+        "EEG"
+      ],
+      "overlap_sec": 5711.6,
+      "evidence_file": "sub-08/ses-1/eeg/sub-08_ses-1_task-countingDeviants_eeg.vhdr",
+      "root_cause_code": "rescued_healthy_recording_verified_l4:sub-08/ses-1/eeg/sub-08_ses-1_task-countingDeviants_eeg.vhdr"
+    },
+    {
+      "global_id": "openneuro-eeg:ds005863",
+      "source_track": "openneuro-eeg",
+      "verified_modalities": [
+        "EEG",
+        "EOG"
+      ],
+      "overlap_sec": 215.86,
+      "evidence_file": "sub-100/eeg/sub-100_task-auditoryoddball_eeg.vhdr",
+      "root_cause_code": "rescued_by_readme_verified_eog_labels_HEL_HER_VER"
+    },
+    {
+      "global_id": "openneuro-eeg:ds006018",
+      "source_track": "openneuro-eeg",
+      "verified_modalities": [
+        "EEG",
+        "EOG"
+      ],
+      "overlap_sec": 215.86,
+      "evidence_file": "sub-100/eeg/sub-100_task-auditoryoddball_eeg.vhdr",
+      "root_cause_code": "rescued_by_readme_verified_eog_labels_HEL_HER_VER"
+    },
+    {
+      "global_id": "openneuro-eeg:ds006576",
+      "source_track": "openneuro-eeg",
+      "verified_modalities": [
+        "ECG",
+        "EEG",
+        "EMG",
+        "EOG"
+      ],
+      "overlap_sec": 5590.0,
+      "evidence_file": "sub-160/eeg/sub-160_task-rest_eeg.vhdr",
+      "root_cause_code": "rescued_healthy_recording_verified_l4:sub-160/eeg/sub-160_task-rest_eeg.vhdr"
+    },
+    {
+      "global_id": "openneuro-eeg:ds007181",
+      "source_track": "openneuro-eeg",
+      "verified_modalities": [
+        "EEG",
+        "EMG",
+        "EOG"
+      ],
+      "overlap_sec": 25380.0,
+      "evidence_file": "sub-19/eeg/sub-19_task-sleep_acq-PSG_eeg.edf",
+      "root_cause_code": "rescued_healthy_recording_verified_l4:sub-19/eeg/sub-19_task-sleep_acq-PSG_eeg.edf"
+    },
+    {
+      "global_id": "ppg:borealis_capnobase_tbme",
+      "source_track": "ppg",
+      "verified_modalities": [
+        "ECG",
+        "PPG",
+        "RESP"
+      ],
+      "overlap_sec": 480.003333,
+      "evidence_file": "0023_8min.mat",
+      "root_cause_code": "external_multistream_verified_l4:borealis_capnobase_tbme"
+    },
+    {
+      "global_id": "ppg:figshare_case",
+      "source_track": "ppg",
+      "verified_modalities": [
+        "ECG",
+        "EMG",
+        "GSR_EDA",
+        "PPG",
+        "RESP",
+        "TEMP"
+      ],
+      "overlap_sec": 2451.584,
+      "evidence_file": "CASE_full/data/non-interpolated/physiological/sub_1.csv",
+      "root_cause_code": "external_multistream_verified_l4:figshare_case"
+    },
+    {
+      "global_id": "ppg:physionet_heartcycle",
+      "source_track": "ppg",
+      "verified_modalities": [
+        "ECG",
+        "PPG",
+        "SPO2"
+      ],
+      "overlap_sec": 8.104,
+      "evidence_file": "59146237/measure/CH07_59146237_s0000029.h5",
+      "root_cause_code": "physionet_verified_l4:heartcycle"
+    },
+    {
+      "global_id": "ppg:zenodo_stuba_ppg_bgl",
+      "source_track": "ppg",
+      "verified_modalities": [
+        "ACC_IMU",
+        "PPG"
+      ],
+      "overlap_sec": 30.0,
+      "evidence_file": "data000051.hea",
+      "root_cause_code": "external_multistream_verified_l4:zenodo_stuba_ppg_bgl"
+    }
+  ],
+  "m3_verdict_counts": {
+    "RESCUED_FULL_UNPACK_DECODED": 4
+  },
+  "m3_details": [
+    {
+      "global_id": "emg:dryad_age_leg_emg",
+      "mission_3_status": "RESCUED_FULL_UNPACK_DECODED",
+      "mission_2_status": "N/A",
+      "sync_level_after": "L0_single_modality",
+      "bytes_downloaded": 3534996801,
+      "peak_tmp_bytes": 3535129190,
+      "root_cause_code": "split_zip_5parts_pure_python_extracted_and_decoded"
+    },
+    {
+      "global_id": "emg:figshare_malesevic_65g",
+      "mission_3_status": "RESCUED_FULL_UNPACK_DECODED",
+      "mission_2_status": "CONFIRMED_L3_NOT_L4",
+      "sync_level_after": "L3_shared_container_or_hardware_clock",
+      "bytes_downloaded": 7011912710,
+      "peak_tmp_bytes": 7011912710,
+      "root_cause_code": "kinematics_or_force_non_physiological_2nd_stream"
+    },
+    {
+      "global_id": "multimodal-psg-eog:zenodo:4002038",
+      "mission_3_status": "RESCUED_FULL_UNPACK_DECODED",
+      "mission_2_status": "RESCUED_TO_L4",
+      "sync_level_after": "L4_waveform_verified_sync",
+      "bytes_downloaded": 3323863044,
+      "peak_tmp_bytes": 3355159934,
+      "root_cause_code": "rar_unpacked_and_verified_l4"
+    },
+    {
+      "global_id": "ppg:uci_ppg_dalia",
+      "mission_3_status": "RESCUED_FULL_UNPACK_DECODED",
+      "mission_2_status": "CONFIRMED_L3_NOT_L4",
+      "sync_level_after": "L2_same_subject_or_session_name",
+      "bytes_downloaded": 2865111320,
+      "peak_tmp_bytes": 5729449103,
+      "root_cause_code": "separate_devices_offline_sync_keep_l2"
+    }
+  ],
+  "overall_verdict_counts": {
+    "CONFIRMED_L3_NOT_L4": 40,
+    "RESCUED_TO_L4": 18,
+    "RESCUED_FULL_UNPACK_DECODED": 1,
+    "RESCUED_FULL_UNPACK_DECODED_AND_CONFIRMED_L3_NOT_L4": 2,
+    "RESCUED_FULL_UNPACK_DECODED_AND_RESCUED_TO_L4": 1,
+    "CONFIRMED_DATASET_WIDE_CORRUPT": 4,
+    "RESCUED_PARTIAL_HEALTHY": 23,
+    "RESCUED_VIA_S3_ALT_PATH_OR_VERSION": 3,
+    "RESCUED_PARTIAL_HEALTHY_AND_L4": 3,
+    "RESCUED_VIA_OPENNEURO_CRN_GRAPHQL": 2,
+    "CONFIRMED_S3_403_PUBLIC_ACL_BLOCKED": 5
+  },
+  "storage_and_cleanup": {
+    "total_bytes_downloaded": 57182663543,
+    "total_gb_downloaded": 53.256,
+    "max_peak_tmp_bytes": 7677072580,
+    "tmp_cleanup_ok_count": 102,
+    "tmp_cleanup_fail_count": 0,
+    "min_h_free_gb_after": 319.029
+  }
+}

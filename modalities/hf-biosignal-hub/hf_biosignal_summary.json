@@ -1,0 +1,124 @@
+{
+  "generated_utc": "2026-12-24T06:59:55Z",
+  "track": "Round 4 Track C — Hugging Face Hub Biosignal Waveform Audit",
+  "discovery_funnel": {
+    "raw_api_candidates_deduped": 2101,
+    "regex_biosignal_enriched_api_ok": 847,
+    "curated_genuine_hf_biosignal_repos": 167,
+    "live_probed_open_repos": 140,
+    "gated_metadata_only_repos": 22,
+    "dua_conflict_ethically_skipped_repos": 5
+  },
+  "total_datasets": 167,
+  "by_classification": {
+    "net_new_original_corpus": 53,
+    "ml_ready_rehost_of_known_corpus": 93,
+    "already_in_signal_text_qa": 16,
+    "synthetic_or_derivative_corpus": 5
+  },
+  "by_dedup_role": {
+    "canonical_primary": 53,
+    "ml_ready_mirror": 91,
+    "already_in_master_v3": 2,
+    "cross_track_duplicate": 16,
+    "synthetic_or_non_waveform": 5
+  },
+  "by_access_tier": {
+    "open_direct": 145,
+    "open_registration": 12,
+    "credentialed_dua": 10
+  },
+  "by_live_download_status": {
+    "PASS_READY": 90,
+    "NEEDS_CREDENTIAL_NOT_PROBED": 22,
+    "EMPTY_OR_NO_WAVEFORM": 6,
+    "FAIL_CORRUPT_OR_UNREADABLE": 7,
+    "PASS_WITH_CAVEATS": 35,
+    "SKIPPED_LICENSE_OR_README_CONFLICT": 5,
+    "BLOCKED_NET_OR_PORTAL": 2
+  },
+  "by_primary_modality": {
+    "PSG_Multimodal": 11,
+    "MEG": 6,
+    "PPG": 11,
+    "EMG": 18,
+    "EEG": 50,
+    "Multimodal_Autonomic": 8,
+    "ECG": 46,
+    "RESP_EDA_Other": 1,
+    "iEEG": 8,
+    "fNIRS": 4,
+    "PCG": 4
+  },
+  "by_ml_ready_format": {
+    "raw_edf_bdf_fif_wfdb": 21,
+    "hdf5_nwb": 13,
+    "numpy_mat_tensor": 24,
+    "parquet_native": 67,
+    "other": 2,
+    "csv_tsv_jsonl": 13,
+    "archive_tar_zip": 18,
+    "zarr_braindecode": 8,
+    "arrow_native": 1
+  },
+  "by_signal_qc_status": {
+    "minor_warnings": 15,
+    "clean": 95,
+    "not_probed_gated": 22,
+    "tabular_or_text_only": 20,
+    "unusable_empty_or_corrupt": 7,
+    "skipped_dua_conflict": 5,
+    "severe_artifacts": 3
+  },
+  "net_new_breakdown": {
+    "total": 53,
+    "open_direct": 41,
+    "open_registration_auto_gated": 7,
+    "credentialed_dua_manual_gated": 5,
+    "pass_ready_or_caveats": 38,
+    "total_storage_gb": 4289.52,
+    "by_modality": {
+      "PSG_Multimodal": 3,
+      "MEG": 2,
+      "PPG": 3,
+      "EMG": 10,
+      "EEG": 23,
+      "Multimodal_Autonomic": 3,
+      "ECG": 4,
+      "RESP_EDA_Other": 1,
+      "iEEG": 2,
+      "fNIRS": 2
+    }
+  },
+  "mirrors_breakdown": {
+    "total": 93,
+    "already_in_master_v3": 2,
+    "ml_ready_mirror": 91,
+    "parquet_or_arrow_or_lance_mirrors": 49,
+    "zarr_braindecode_mirrors": 6,
+    "dua_conflict_flagged": 5,
+    "total_storage_gb": 18265.91
+  },
+  "signal_text_qa_xref_count": 16,
+  "synthetic_waveform_count": 5,
+  "live_probe_totals": {
+    "total_files_downloaded": 219,
+    "total_bytes_downloaded": 7255328525,
+    "total_gb_downloaded": 7.2553,
+    "total_decoded_ok_files": 198,
+    "pass_ready_count": 90,
+    "pass_with_caveats_count": 35,
+    "l4_waveform_verified_sync_count": 8,
+    "l4_verified_repos": [
+      "Samuelsantos777/psg-audio-v3-unofficial-mirror",
+      "pnpl/LibriBrain",
+      "fabricioslv/omnimind-neuro-henry-obleser-meg-amfm",
+      "pnpl/MegNIST",
+      "maia-grupo25/sleep-edfx-data",
+      "EEGDash/eeg-mi-datasets",
+      "dust-systems/psg-audio",
+      "atgarcia/EMGSoundFull"
+    ],
+    "tmp_cleanup_ok_rate_pct": 100.0
+  }
+}

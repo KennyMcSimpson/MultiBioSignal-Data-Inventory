@@ -1,0 +1,152 @@
+{
+  "schema_version": "dandi_human_ephys_v4.0",
+  "generated_utc": "2026-12-24T04:54:39Z",
+  "dandi_archive_catalog_snapshot": {
+    "total_public_dandisets_paginated": 987,
+    "api_default_count": 987,
+    "api_published_nonempty_count": 491,
+    "api_draft_nonempty_count": 700,
+    "filtering_funnel": {
+      "empty_zero_assets": 287,
+      "empty_human_ephys_placeholders_subset": 34,
+      "non_human_animal_or_benchtop": 622,
+      "human_non_ephys_imaging_or_cells": 19,
+      "human_ex_vivo_patch_clamp_or_patchseq": 25,
+      "human_in_vitro_organoid_or_slice_mea": 7,
+      "included_human_invivo_ephys_biosignal": 27,
+      "funnel_sum_check": 987
+    },
+    "excluded_human_ex_vivo_patch_ids": [
+      "000012",
+      "000023",
+      "000043",
+      "000109",
+      "000142",
+      "000209",
+      "000228",
+      "000288",
+      "000293",
+      "000297",
+      "000337",
+      "000341",
+      "000570",
+      "000630",
+      "000636",
+      "000769",
+      "000933",
+      "001281",
+      "001359",
+      "001464",
+      "001475",
+      "001625",
+      "001855",
+      "002018",
+      "002184"
+    ],
+    "excluded_human_in_vitro_organoid_slice_ids": [
+      "001132",
+      "001336",
+      "001603",
+      "001850",
+      "001872",
+      "001939",
+      "001940"
+    ],
+    "excluded_human_non_ephys_ids": [
+      "000026",
+      "000051",
+      "000108",
+      "000143",
+      "000243",
+      "000537",
+      "000538",
+      "000559",
+      "000674",
+      "000722",
+      "000874",
+      "000938",
+      "000988",
+      "001048",
+      "001278",
+      "001513",
+      "001769",
+      "001882",
+      "002048"
+    ],
+    "missing_species_recovered_human_ids": [
+      "000122",
+      "000571",
+      "001613"
+    ],
+    "title_spoofed_non_human_rat_ids_excluded": [
+      "000465",
+      "000554"
+    ]
+  },
+  "audited_human_catalog": {
+    "total_datasets": 27,
+    "canonical_primary_count": 26,
+    "synthetic_or_non_waveform_count": 1,
+    "already_in_master_v3_count": 0,
+    "net_new_vs_master_v3_count": 27,
+    "cross_repo_variant_or_related_count": 6,
+    "published_count": 21,
+    "draft_count": 6,
+    "total_subjects_sum_raw": 342,
+    "total_subjects_real_usable": 337,
+    "total_recordings_human_nwb_and_mef3": 946,
+    "total_recordings_real_usable": 894,
+    "total_storage_gb_human_scope": 1126.6261,
+    "total_storage_gb_real_usable": 1121.1288,
+    "non_human_assets_excluded_from_mixed_dandisets": 172850,
+    "by_primary_modality": {
+      "EEG": 1,
+      "Multimodal_Autonomic": 1,
+      "fNIRS": 1,
+      "iEEG": 24
+    },
+    "by_dedup_role": {
+      "canonical_primary": 26,
+      "synthetic_or_non_waveform": 1
+    }
+  },
+  "live_probe_summary": {
+    "by_live_status": {
+      "EMPTY_OR_NO_WAVEFORM": 1,
+      "PASS_READY": 10,
+      "PASS_WITH_CAVEATS": 16
+    },
+    "usable_count": 26,
+    "real_human_usable_count": 25,
+    "by_signal_qc_status": {
+      "clean": 15,
+      "minor_warnings": 1,
+      "not_applicable": 11
+    },
+    "total_files_attempted": 50,
+    "total_files_downloaded": 50,
+    "total_bytes_downloaded": 7412016746,
+    "total_gib_downloaded": 6.903,
+    "total_decoded_ok": 50,
+    "total_decoded_fail": 0,
+    "l4_verified_count": 1,
+    "l4_verified_ids": [
+      "dandi_000623"
+    ],
+    "l4_details": [
+      {
+        "dataset_id": "dandi_000623",
+        "dandiset_id": "000623",
+        "name": "Data for: Multimodal single-neuron, intracranial EEG, and fMRI brain responses during movie watching in human patients",
+        "verified_modalities": [
+          "EEG",
+          "EYE_TRACK"
+        ],
+        "timing_delta_sec": 0.000166,
+        "overlap_sec": 722.302
+      }
+    ],
+    "tmp_cleanup_ok_count": 27,
+    "min_h_free_gb_after": 319.442
+  }
+}

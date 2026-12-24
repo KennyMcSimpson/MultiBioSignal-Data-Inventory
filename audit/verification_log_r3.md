@@ -124,4 +124,26 @@
     - Canonical `sync_evidence_level_v3` verified: **`L4=212`** (`81` Brain-Heart L4), `L3=110`, `L2=96`, `L1=8`, `L0=392` (`sum=818`).
     - `master_summary_stats.json` (`master_v3.0`) & `full_compute_sizing_results.json` (`compute_sizing_v3.0`) verified; zero UTF-8 BOM, zero local drive path leaks, zero broken relative MD links across both `master-synthesis/` and `reports/` ZH/EN v3.0 reports.
 
-*(Gate 3C Release v3.0 bundles pending submission)*
+### 3C. `release-bundles-v3` Staged GH + HF Bundles (`probe-companions`, board #178) — **VERIFIED PASS (0 P0/P1; ready for maintainer-authorized push)**
+- **Commands & Unpiped Exit Codes (`python -B`)**:
+  - `prepare_release.py --self-test` → exit **`0`** (`GH+HF clean pass + 28/28 negative controls caught`).
+  - `test_prepare_release.py` → exit **`0`** (`Ran 14 tests in 2.061s — OK`).
+  - `prepare_release.py --verify-release <gh_repo>` → exit **`0`** (`0 issues`).
+  - `prepare_release.py --verify-release <hf_repo>` → exit **`0`** (`0 issues`).
+  - Independent hostile `_audit/r3_gate3c_release_v3_audit.py` + 6-Parquet full string-column leak scan:
+    - **`gh_repo`**: **`106`** files (`28,365,739 B` / `27.05 MiB`, max file `4.09 MiB` ≤ 25 MiB), `71` relative MD links (`0` broken), `.git` HEAD preserved at **`b15a218`** (zero unauthorized commits or remote pushes).
+    - **`hf_repo`**: **`105`** files (`28,362,778 B` / `27.05 MiB`), `54` relative MD links (`0` broken), `104/104` shared non-README files **100% SHA-256 identical** (`only_gh=[]`, `only_hf=[]`, `sha_diff=[]`).
+    - **All 6 Hugging Face YAML Interactive Parquet Configs Verified on Disk (`yaml.safe_load` valid, `0` privacy/path hits across every string column!)**:
+      1. `master_catalog`: `master/master_datasets.parquet` → **`(937, 53)`** (`264,243 B`)
+      2. `live_download_audit`: `live-audit/live_download_audit.parquet` → **`(889, 57)`** (`175,489 B`)
+      3. `signal_text_qa`: `companions/signal-text-qa/signal_text_datasets.parquet` → **`(76, 36)`** (`51,561 B`)
+      4. `companion_clinical_ehr`: `companions/companion-clinical-ehr/companion_ehr_datasets.parquet` → **`(60, 36)`** (`50,254 B`)
+      5. `openneuro_companions`: `companions/openneuro-companion-files/openneuro_companion_inventory.parquet` → **`(488, 78)`** (`145,141 B`)
+      6. `prior_fm_benchmarks`: `benchmarks/prior-fm-benchmarks/prior_fm_benchmarks.parquet` → **`(41, 24)`** (`31,602 B`)
+    - **Hygiene, AST & Privacy**: `0` forbidden dirs (`_cache`/`cache`/`audit-cache`/`__pycache__`/`manifests`/`receipts`/`meetings`/`internal-review`/`secrets`), `0` UTF-8 BOM, `0` Python AST syntax errors across all staged `.py` files after `<LOCAL_TEMP_DIR>/` sanitization, `0` real secrets/tokens/private names/local drive path leaks (`81` raw scanner hits manually audited: public HF handle `KennySimpson`, generic `file:///` link-checker code, regex `\s` escape, standard WinRAR path `C:\Program Files\WinRAR\UnRAR.exe`, third-party public dataset contact emails on OpenNeuro/Synapse, and legacy v1/v2 audit notes — zero real leaks!).
+    - **H: Cleanup Final Check**: `<LOCAL_TEMP_DIR>/mbs_verify_tmp` leftovers = `[]`, pre-existing `<LOCAL_TEMP_DIR>/` folders untouched.
+- **Non-blocking P2 Notes**: GH & HF READMEs report the 4-track `745/799` usable total + per-track table (`141+82+456=679`) without explicitly repeating the literal `679` master-only sum; `verification_log_r3.md` was updated locally with this final 3C entry post-staging (no repack needed).
+
+---
+
+**`verifier-r3` All Gates Complete**: Gate 1 (`manifest-planner` + `decoder-architect` R2 [3×P1 caught & fixed]) → Gate 2 (Track 4 + Track 2 + Track 3 + Track 1 R2 [5×P1 caught & fixed]) → Gate 3A (`live-download-audit`) → Gate 3B (`master-synthesis` v3.0) → Gate 3C (`release-bundles-v3`) — **100% VERIFIED PASS!**
