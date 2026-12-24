@@ -1,6 +1,6 @@
 {
-  "schema_version": "master_v2.0",
-  "generated_utc": "2026-12-22T03:01:51+00:00",
+  "schema_version": "master_v3.0",
+  "generated_utc": "2026-12-24T02:03:47+00:00",
   "is_full_all_7_tracks": true,
   "tracks_loaded": [
     "openneuro-eeg",
@@ -12,7 +12,7 @@
     "other-biosignals"
   ],
   "total_rows_all": 937,
-  "total_columns": 45,
+  "total_columns": 53,
   "canonical_primary_totals": {
     "datasets": 818,
     "n_subjects_sum_declared": 3348418,
@@ -134,6 +134,39 @@
     "L1_same_dataset_unlinked": 10,
     "L2_same_subject_or_session_name": 109,
     "L3_shared_container_or_hardware_clock": 244
+  },
+  "by_sync_evidence_level_v3_canonical": {
+    "L0_single_modality": 392,
+    "L1_same_dataset_unlinked": 8,
+    "L2_same_subject_or_session_name": 96,
+    "L3_shared_container_or_hardware_clock": 110,
+    "L4_waveform_verified_sync": 212
+  },
+  "by_live_download_status_all": {
+    "BLOCKED_NET_OR_PORTAL": 13,
+    "EMPTY_OR_NO_WAVEFORM": 4,
+    "FAIL_CORRUPT_OR_UNREADABLE": 30,
+    "NEEDS_CREDENTIAL_NOT_PROBED": 90,
+    "NOT_CANONICAL_PRIMARY": 119,
+    "PASS_READY": 436,
+    "PASS_WITH_CAVEATS": 243,
+    "SKIPPED_LICENSE_OR_README_CONFLICT": 2
+  },
+  "by_live_download_status_canonical": {
+    "BLOCKED_NET_OR_PORTAL": 13,
+    "EMPTY_OR_NO_WAVEFORM": 4,
+    "FAIL_CORRUPT_OR_UNREADABLE": 30,
+    "NEEDS_CREDENTIAL_NOT_PROBED": 90,
+    "PASS_READY": 436,
+    "PASS_WITH_CAVEATS": 243,
+    "SKIPPED_LICENSE_OR_README_CONFLICT": 2
+  },
+  "by_live_signal_qc_status_canonical": {
+    "clean": 503,
+    "minor_warnings": 130,
+    "not_applicable": 155,
+    "severe_artifacts": 23,
+    "unusable_empty_or_corrupt": 7
   },
   "by_recording_type_canonical": {
     "continuous": 558,
@@ -800,6 +833,462 @@
         "wearable-qa:time-mqa-tsqa",
         "wearable-qa:wearableqa"
       ]
+    }
+  },
+  "live_probe_summary": {
+    "loaded": true,
+    "audit_schema_version": "3.0",
+    "audit_generated_utc": "2026-12-24T01:57:01Z",
+    "ledger_totals": {
+      "total_audit_rows": 889,
+      "probed_total": 799,
+      "master_open_direct_probed": 728,
+      "companion_text_open_probed": 71,
+      "credential_gated_not_probed": 90,
+      "total_files_attempted": 5609,
+      "total_files_downloaded": 5512,
+      "total_bytes_downloaded": 171171816499,
+      "total_gb_downloaded": 171.1718,
+      "total_gib_downloaded": 159.4162,
+      "master_open_direct_bytes_downloaded": 169963187858,
+      "total_decoded_files": 2037,
+      "total_decoded_ok": 1920,
+      "total_decoded_fail": 117,
+      "tmp_cleanup_ok_count": 799,
+      "tmp_cleanup_fail_count": 0,
+      "min_h_free_gb_after": 320.792,
+      "max_peak_tmp_bytes": 4019131338,
+      "h_drive_zero_residual_verified": true
+    },
+    "by_live_status_probed_799": {
+      "BLOCKED_NET_OR_PORTAL": 17,
+      "EMPTY_OR_NO_WAVEFORM": 5,
+      "FAIL_CORRUPT_OR_UNREADABLE": 30,
+      "PASS_READY": 486,
+      "PASS_WITH_CAVEATS": 259,
+      "SKIPPED_LICENSE_OR_README_CONFLICT": 2
+    },
+    "by_live_status_master_open_direct_728": {
+      "BLOCKED_NET_OR_PORTAL": 13,
+      "EMPTY_OR_NO_WAVEFORM": 4,
+      "FAIL_CORRUPT_OR_UNREADABLE": 30,
+      "PASS_READY": 436,
+      "PASS_WITH_CAVEATS": 243,
+      "SKIPPED_LICENSE_OR_README_CONFLICT": 2
+    },
+    "by_manifest_track": {
+      "track1_physionet": {
+        "count": 143,
+        "files_attempted": 1388,
+        "files_downloaded": 1370,
+        "bytes_downloaded": 7162832438,
+        "gb_downloaded": 7.1628,
+        "gib_downloaded": 6.6709,
+        "decoded_ok_count": 793,
+        "decoded_fail_count": 30,
+        "l4_verified_count": 36,
+        "brain_heart_l4_count": 7,
+        "min_h_free_gb_after": 320.792,
+        "by_live_status": {
+          "EMPTY_OR_NO_WAVEFORM": 2,
+          "PASS_READY": 81,
+          "PASS_WITH_CAVEATS": 60
+        }
+      },
+      "track2_external": {
+        "count": 87,
+        "files_attempted": 151,
+        "files_downloaded": 179,
+        "bytes_downloaded": 12645105546,
+        "gb_downloaded": 12.6451,
+        "gib_downloaded": 11.7767,
+        "decoded_ok_count": 222,
+        "decoded_fail_count": 13,
+        "l4_verified_count": 9,
+        "brain_heart_l4_count": 3,
+        "min_h_free_gb_after": 323.237,
+        "by_live_status": {
+          "BLOCKED_NET_OR_PORTAL": 3,
+          "EMPTY_OR_NO_WAVEFORM": 2,
+          "PASS_READY": 66,
+          "PASS_WITH_CAVEATS": 16
+        }
+      },
+      "track3_openneuro": {
+        "count": 498,
+        "files_attempted": 3880,
+        "files_downloaded": 3785,
+        "bytes_downloaded": 150155249874,
+        "gb_downloaded": 150.1552,
+        "gib_downloaded": 139.843,
+        "decoded_ok_count": 725,
+        "decoded_fail_count": 74,
+        "l4_verified_count": 167,
+        "brain_heart_l4_count": 71,
+        "min_h_free_gb_after": 322.165,
+        "by_live_status": {
+          "BLOCKED_NET_OR_PORTAL": 10,
+          "FAIL_CORRUPT_OR_UNREADABLE": 30,
+          "PASS_READY": 289,
+          "PASS_WITH_CAVEATS": 167,
+          "SKIPPED_LICENSE_OR_README_CONFLICT": 2
+        }
+      },
+      "track4_companions": {
+        "count": 71,
+        "files_attempted": 190,
+        "files_downloaded": 178,
+        "bytes_downloaded": 1208628641,
+        "gb_downloaded": 1.2086,
+        "gib_downloaded": 1.1256,
+        "decoded_ok_count": 180,
+        "decoded_fail_count": 0,
+        "l4_verified_count": 0,
+        "brain_heart_l4_count": 0,
+        "min_h_free_gb_after": 323.683,
+        "by_live_status": {
+          "BLOCKED_NET_OR_PORTAL": 4,
+          "EMPTY_OR_NO_WAVEFORM": 1,
+          "PASS_READY": 50,
+          "PASS_WITH_CAVEATS": 16
+        }
+      },
+      "non_open_direct_90": {
+        "count": 90,
+        "files_attempted": 0,
+        "files_downloaded": 0,
+        "bytes_downloaded": 0,
+        "gb_downloaded": 0.0,
+        "gib_downloaded": 0.0,
+        "decoded_ok_count": 0,
+        "decoded_fail_count": 0,
+        "l4_verified_count": 0,
+        "brain_heart_l4_count": 0,
+        "min_h_free_gb_after": null,
+        "by_live_status": {
+          "NEEDS_CREDENTIAL_NOT_PROBED": 90
+        }
+      }
+    },
+    "probed_799_pass_count": 745,
+    "probed_799_pass_rate_pct": 93.24,
+    "usable_open_direct_canonical": {
+      "datasets": 679,
+      "n_subjects_sum_declared": 366285,
+      "n_subjects_reported_n": 639,
+      "n_recordings_sum_declared": 2023348,
+      "n_recordings_reported_n": 616,
+      "total_hours_declared": 3689660.23,
+      "hours_reported_n": 364,
+      "storage_gb_or_gib_declared": 42187.69,
+      "storage_reported_n": 646,
+      "multimodal_datasets": 278,
+      "has_diagnostic_text_datasets": 6,
+      "pass_ready_count": 436,
+      "pass_with_caveats_count": 243,
+      "pass_rate_pct_of_728": 93.27,
+      "excl_mimic3_3m": {
+        "datasets": 678,
+        "n_subjects_sum_declared": 336285,
+        "n_subjects_reported_n": 638,
+        "n_recordings_sum_declared": 1955518,
+        "n_recordings_reported_n": 615,
+        "total_hours_declared": 689660.23,
+        "hours_reported_n": 363,
+        "storage_gb_or_gib_declared": 35487.69,
+        "storage_reported_n": 645,
+        "multimodal_datasets": 277,
+        "has_diagnostic_text_datasets": 6
+      },
+      "commercial_clear": {
+        "datasets": 628,
+        "n_subjects_sum_declared": 346904,
+        "n_subjects_reported_n": 593,
+        "n_recordings_sum_declared": 1426414,
+        "n_recordings_reported_n": 579,
+        "total_hours_declared": 3047719.05,
+        "hours_reported_n": 351,
+        "storage_gb_or_gib_declared": 39175.04,
+        "storage_reported_n": 616,
+        "multimodal_datasets": 249,
+        "has_diagnostic_text_datasets": 6
+      },
+      "commercial_clear_excl_mimic3_3m": {
+        "datasets": 627,
+        "n_subjects_sum_declared": 316904,
+        "n_subjects_reported_n": 592,
+        "n_recordings_sum_declared": 1358584,
+        "n_recordings_reported_n": 578,
+        "total_hours_declared": 47719.05,
+        "hours_reported_n": 350,
+        "storage_gb_or_gib_declared": 32475.04,
+        "storage_reported_n": 615,
+        "multimodal_datasets": 248,
+        "has_diagnostic_text_datasets": 6
+      }
+    },
+    "l4_waveform_verified_sync": {
+      "l4_verified_total": 212,
+      "l4_brain_heart_total": 81,
+      "l4_by_track": {
+        "track1_physionet": 36,
+        "track2_external": 9,
+        "track3_openneuro": 167
+      },
+      "l4_brain_heart_by_track": {
+        "track1_physionet": 7,
+        "track2_external": 3,
+        "track3_openneuro": 71
+      },
+      "l4_v2_to_v3_transitions": {
+        "L0_single_modality->L4_waveform_verified_sync": 63,
+        "L1_same_dataset_unlinked->L4_waveform_verified_sync": 2,
+        "L2_same_subject_or_session_name->L4_waveform_verified_sync": 13,
+        "L3_shared_container_or_hardware_clock->L4_waveform_verified_sync": 134
+      },
+      "l3_declared_probed_total": 201,
+      "l3_upgraded_to_l4_count": 134,
+      "l3_not_upgraded_count": 67,
+      "l3_not_upgraded_reasons": {
+        "no_single_container_with_2_active_physiological_modalities": 56,
+        "no_ok_decoded_items": 10,
+        "l4_not_evaluated": 1
+      },
+      "brain_heart_l4_global_ids": [
+        "eeg-other:physionet_eegmat",
+        "eeg-other:physionet_siena_scalp_eeg",
+        "eeg-other:zenodo_helsinki_neonatal",
+        "multimodal-psg-eog:physionet:capslpdb",
+        "multimodal-psg-eog:physionet:challenge-2018",
+        "multimodal-psg-eog:physionet:hmc-sleep-staging",
+        "multimodal-psg-eog:physionet:psg-ipa",
+        "multimodal-psg-eog:physionet:slpdb",
+        "multimodal-psg-eog:zenodo:15900394:dod-h",
+        "multimodal-psg-eog:zenodo:15900394:dod-o",
+        "openneuro-eeg:ds001787",
+        "openneuro-eeg:ds002158",
+        "openneuro-eeg:ds002336",
+        "openneuro-eeg:ds002338",
+        "openneuro-eeg:ds002718",
+        "openneuro-eeg:ds002722",
+        "openneuro-eeg:ds002723",
+        "openneuro-eeg:ds002724",
+        "openneuro-eeg:ds002725",
+        "openneuro-eeg:ds003194",
+        "openneuro-eeg:ds003458",
+        "openneuro-eeg:ds003474",
+        "openneuro-eeg:ds003522",
+        "openneuro-eeg:ds003523",
+        "openneuro-eeg:ds003602",
+        "openneuro-eeg:ds003645",
+        "openneuro-eeg:ds003690",
+        "openneuro-eeg:ds003768",
+        "openneuro-eeg:ds003822",
+        "openneuro-eeg:ds004019",
+        "openneuro-eeg:ds004024",
+        "openneuro-eeg:ds004279",
+        "openneuro-eeg:ds004315",
+        "openneuro-eeg:ds004317",
+        "openneuro-eeg:ds004324",
+        "openneuro-eeg:ds004367",
+        "openneuro-eeg:ds004515",
+        "openneuro-eeg:ds004541",
+        "openneuro-eeg:ds004572",
+        "openneuro-eeg:ds004595",
+        "openneuro-eeg:ds004626",
+        "openneuro-eeg:ds004840",
+        "openneuro-eeg:ds005079",
+        "openneuro-eeg:ds005114",
+        "openneuro-eeg:ds005127",
+        "openneuro-eeg:ds005170",
+        "openneuro-eeg:ds005207",
+        "openneuro-eeg:ds005280",
+        "openneuro-eeg:ds005307",
+        "openneuro-eeg:ds005982",
+        "openneuro-eeg:ds006033",
+        "openneuro-eeg:ds006040",
+        "openneuro-eeg:ds006110",
+        "openneuro-eeg:ds006374",
+        "openneuro-eeg:ds006547",
+        "openneuro-eeg:ds006848",
+        "openneuro-eeg:ds006861",
+        "openneuro-eeg:ds006866",
+        "openneuro-eeg:ds006945",
+        "openneuro-eeg:ds007169",
+        "openneuro-eeg:ds007216",
+        "openneuro-eeg:ds007262",
+        "openneuro-eeg:ds007347",
+        "openneuro-eeg:ds007454",
+        "openneuro-eeg:ds007537",
+        "openneuro-eeg:ds007558",
+        "openneuro-eeg:ds007666",
+        "openneuro-eeg:ds007667",
+        "openneuro-eeg:ds007688",
+        "openneuro-eeg:ds007823",
+        "openneuro-eeg:ds007864",
+        "openneuro-eeg:ds007895",
+        "openneuro-eeg:ds007949",
+        "openneuro-eeg:ds008082",
+        "openneuro-eeg:ds008302",
+        "openneuro-eeg:ds008349",
+        "openneuro-eeg:ds008834",
+        "openneuro-eeg:ds008836",
+        "openneuro-eeg:ds009198",
+        "other-biosignals:openneuro_ds004080",
+        "other-biosignals:openneuro_ds005356"
+      ]
+    },
+    "defects_and_blockers": {
+      "by_worst_qc_status_probed": {
+        "clean": 503,
+        "minor_warnings": 130,
+        "none_or_tabular": 136,
+        "severe_artifacts": 23,
+        "unusable_empty_or_corrupt": 7
+      },
+      "by_defect_category": {
+        "flatline_channels": 96,
+        "metadata_parity_mismatch": 73,
+        "corrupt_or_unreadable": 30,
+        "qc_severe_artifacts": 23,
+        "portal_or_net_blocked": 17,
+        "high_clipping": 12,
+        "qc_unusable_empty_or_corrupt": 7,
+        "high_nan_inf": 6,
+        "empty_no_waveform": 5,
+        "int24_min_sentinel": 3,
+        "readme_license_conflict": 2
+      },
+      "metadata_mismatch_dataset_count": 73,
+      "metadata_mismatch_by_type": {
+        "ch_count_mismatch": 31,
+        "dur_mismatch": 21,
+        "vhdr_pointer_mismatch": 12,
+        "fdt_pointer_mismatch": 11,
+        "fs_mismatch": 3
+      },
+      "s3_fallback_latest_used_count": 6,
+      "sha256_mismatch_count": 0,
+      "int24_sentinel_ids": [
+        "eeg-other:physionet_earh",
+        "eeg-other:physionet_earndb",
+        "openneuro-eeg:ds003645"
+      ],
+      "openneuro_corrupt_30_count": 30,
+      "openneuro_corrupt_30_ids": [
+        "openneuro-eeg:ds002181",
+        "openneuro-eeg:ds002833",
+        "openneuro-eeg:ds003039",
+        "openneuro-eeg:ds003343",
+        "openneuro-eeg:ds003421",
+        "openneuro-eeg:ds003570",
+        "openneuro-eeg:ds003574",
+        "openneuro-eeg:ds003751",
+        "openneuro-eeg:ds004148",
+        "openneuro-eeg:ds004166",
+        "openneuro-eeg:ds004306",
+        "openneuro-eeg:ds004388",
+        "openneuro-eeg:ds004389",
+        "openneuro-eeg:ds004502",
+        "openneuro-eeg:ds004563",
+        "openneuro-eeg:ds004718",
+        "openneuro-eeg:ds004902",
+        "openneuro-eeg:ds004952",
+        "openneuro-eeg:ds005273",
+        "openneuro-eeg:ds005363",
+        "openneuro-eeg:ds005692",
+        "openneuro-eeg:ds005697",
+        "openneuro-eeg:ds005841",
+        "openneuro-eeg:ds006554",
+        "openneuro-eeg:ds006576",
+        "openneuro-eeg:ds006735",
+        "openneuro-eeg:ds007175",
+        "openneuro-eeg:ds007181",
+        "openneuro-eeg:ds007521",
+        "openneuro-eeg:ds009134"
+      ],
+      "openneuro_s3_blocked_10_count": 10,
+      "openneuro_s3_blocked_10_ids": [
+        "openneuro-eeg:ds003505",
+        "openneuro-eeg:ds005516",
+        "openneuro-eeg:ds006159",
+        "openneuro-eeg:ds007994",
+        "openneuro-eeg:ds008095",
+        "openneuro-eeg:ds008427",
+        "openneuro-eeg:ds008858",
+        "openneuro-eeg:ds009133",
+        "openneuro-eeg:ds009206",
+        "openneuro-eeg:ds009215"
+      ],
+      "external_blocked_3_ids": [
+        "eeg-other:nmt_scalp_eeg",
+        "emg:ninapro_db10_meganepro",
+        "multimodal-psg-eog:ext:isruc-sleep"
+      ],
+      "empty_no_waveform_master_4_ids": [
+        "ecg:crisdb",
+        "ecg:mvtdb",
+        "eeg-other:upf_bonn_eeg",
+        "ppg:uci_ppg_dalia"
+      ],
+      "skipped_readme_conflict_2_ids": [
+        "openneuro-eeg:ds005385",
+        "openneuro-eeg:ds008878"
+      ]
+    },
+    "companions_track4_summary": {
+      "total_rows": 71,
+      "by_source_catalog": {
+        "companion-clinical-ehr": 23,
+        "signal-text-qa": 48
+      },
+      "by_portal_adapter": {
+        "figshare_api": 2,
+        "generic_http": 7,
+        "github_repo": 19,
+        "hf_dataset_api": 13,
+        "ninapro_http": 1,
+        "openneuro_s3": 10,
+        "osf_api": 10,
+        "physionet_files": 7,
+        "zenodo_api": 2
+      },
+      "by_live_status": {
+        "BLOCKED_NET_OR_PORTAL": 4,
+        "EMPTY_OR_NO_WAVEFORM": 1,
+        "PASS_READY": 50,
+        "PASS_WITH_CAVEATS": 16
+      },
+      "by_text_source_authenticity": {
+        "human_clinical_authentic": 4,
+        "human_stimulus_or_transcript": 23,
+        "llm_synthesized": 6,
+        "mixed": 4,
+        "template_derived_from_clinical": 11,
+        "unspecified": 23
+      },
+      "by_empirical_text_class": {
+        "authentic_clinical_or_device_report": 1,
+        "llm_synthesized_or_cot_qa": 3,
+        "machine_ecg_statement_table": 2,
+        "natural_language_stimulus_or_tabular_text": 41,
+        "no_text_strings_found": 18,
+        "qa_instruction_corpus": 4,
+        "template_or_structured_qa": 2
+      },
+      "total_bytes_downloaded": 1208628641,
+      "total_rows_parsed": 4870838
+    },
+    "v2_to_v3_delta": {
+      "columns_v2": 45,
+      "columns_v3": 53,
+      "l4_waveform_verified_sync_v2": 0,
+      "l4_waveform_verified_sync_v3": 212,
+      "brain_heart_l4_v2": 0,
+      "brain_heart_l4_v3": 81,
+      "open_direct_declared_datasets": 728,
+      "open_direct_live_usable_datasets": 679,
+      "open_direct_non_usable_datasets": 49
     }
   },
   "storage_unit_caveat": "Mixed decimal GB (openneuro-eeg/ppg/emg/multimodal-psg-eog) and binary GiB (ecg & eeg-other MB->GB, ~7.4% diff per unit); treated conservatively as GB/GiB lower bounds.",

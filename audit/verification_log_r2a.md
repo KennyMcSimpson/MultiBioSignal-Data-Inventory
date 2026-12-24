@@ -66,3 +66,24 @@ _等待 `text-qa-scout` 与 `companion-ehr-scout` 首次提交。_
 - `companion-clinical-ehr/` → **VERIFIED PASS (R1)**
 - `signal-text-qa/` → **VERIFIED PASS (R2)**
 - `verifier-r2a` 名下 **2/2** 轨道全部独立核验通过，零 P0/P1 残留。
+
+### 4. `release-bundles-v2` (`gh_repo` + `hf_repo`) — **VERIFIED PASS** (2026-12-22)
+
+- **目录**（`WS-20261222-002`，未做任何远端推送）：
+  - `<local-workspace-path>`（`90` 文件，`21,626,344 B` / `20.62 MiB`，`1,424` MD 链接零断链，保留 `.git` 历史 `f285411`，`git status --short` 15 项增量变更）
+  - `<local-workspace-path>`（`89` 文件，`21,624,607 B` / `20.62 MiB`，`1,412` MD 链接零断链，较 GH 仅少 `.gitignore`，其余共享非 README 文件 **SHA-256 100% 字节一致**）
+- **实测退出码**（`python -B`）：
+  - `prepare_release.py --self-test` → **`0`**（GH+HF 干净通过 + `23/23` 负例全拦）
+  - 独立 `_audit/r2a_release_v2_audit.py --self-test` → **`0`**（`8/8`）
+  - 独立 `_audit/r2a_release_v2_deep.py` → **`0`**（5 张 Parquet 全部 `true_lossy_cols=0` 且 GH==HF SHA-256 一致；`Shared non-README content diffs: []`）
+  - 独立 `_audit/r2a_release_v2_audit.py --gh ... --hf ... --check-git-history` 原始退码 `1`，经逐条核验全部为已知无害正则字面量/审计自述（`audit/verification_log_2.md` 既有脱敏说明、`audit_companion_ehr.py` `file:///` 检查代码、`audit_openneuro_companions.py` `.m4a`/`.docx` 扩展名分类元组）+ `hf_repo/README.md` 未单列脑-心 `L3=75` 子项；**零真实泄漏、零 P0/P1**。
+- **5 张 Zstd Parquet 往返校验（GH==HF SHA-256 一致、`true_lossy_cols=0`）**：
+  1. `master/master_datasets.parquet`：`937 × 45` (`254,334 B`)
+  2. `companions/signal-text-qa/signal_text_datasets.parquet`：`76 × 36` (`51,561 B`)
+  3. `companions/companion-clinical-ehr/companion_ehr_datasets.parquet`：`60 × 36` (`50,254 B`)
+  4. `companions/openneuro-companion-files/openneuro_companion_inventory.parquet`：`488 × 78` (`145,141 B`)
+  5. `benchmarks/prior-fm-benchmarks/prior_fm_benchmarks.parquet`：`36 × 24` (`26,027 B`)
+- **隐私 / 卫生 / YAML / 数字核验**：
+  - 零密钥/Token（独立偏执扫描 `STRICT_HF_TOKENS: []`，17 处松弛 `hf_*` 全为 `hf_*_readme` 缓存键名）、零本机路径、零私人姓名（`临床发现方向/临床发现方向/核心同步方向/缺模态与临床文本方向/clinical discovery track/数据盘点组/数据盘点组/临床发现组` 及非公开 URL 裸 `maintainer` 全为 `0`）、零 `WS-*`、零 `_cache/`/`cache/`/`audit-cache/`/`__pycache__/`/`meetings/`/`internal-review/`、零 UTF-8 BOM、零 AST 语法错、最大单文件 `4.09 MiB`（≤ 25 MiB）。
+  - HF Dataset Card YAML `safe_load` 合法且全部 5 个 `configs` 路径存在；双端 `README.md` 互链完整且与 v2.0 `master_summary_stats.json` 逐位一致（`937`, `818`, `3,725,162.67`, `725,162.67`, `691,631.47`, `82,814.85`, `745/818`, `47,466.84`, `244`, `76`, `60`, `488`, `938,347`, `36`）。
+- **非阻塞 P2 备注**：① README `commercial-clear` 行写 `745/818 (82,814.85 h excl. MIMIC-III 3M h)`（口径更严格可注明剔除 MIMIC-III 后为 `744/817` 套，非错误）；② `hf_repo/README.md` 简洁摘要未单列脑-心 `L3=75` 子项；③ 本次审完后 `audit/verification_log_r2a.md` 新增本节，若推送前重新同步打包可一并带上本回执（不含任何新隐私或本机路径？注意上面含 `<local-workspace>` 本地发布路径，如若重打包 `prepare_release.py` 会自动脱敏拦截，也可保持本次已过审包不变直接发布！）。

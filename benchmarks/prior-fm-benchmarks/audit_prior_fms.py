@@ -53,7 +53,14 @@ FIELDS = [
     "evidence_excerpt",
 ]
 
-ALLOWED_FAMILIES = {"EEG", "ECG", "PPG_Wearable", "EMG", "PSG_Multimodal"}
+ALLOWED_FAMILIES = {
+    "EEG",
+    "ECG",
+    "PPG_Wearable",
+    "EMG",
+    "PSG_Multimodal",
+    "Method_Theory_Audit_Benchmark",
+}
 ALLOWED_ACCESS = {
     "public_only",
     "mixed_public_private",
@@ -61,6 +68,7 @@ ALLOWED_ACCESS = {
     "restricted_clinical_cohort",
 }
 VERIFIED_UTC = "2026-12-21T19:16:00Z"  # fetched live on 2026-12-22 CST / 2026-12-21 UTC
+VERIFIED_UTC_V21 = "2026-12-23T20:12:00Z"  # v2.1 live arXiv API + HTML fetch for 5 2026 benchmarks
 
 # Each entry includes `_cache_file` and `_must_appear` (stripped before export)
 # so the validator proves every core claim is verbatim-grounded in _cache/.
@@ -1078,6 +1086,147 @@ RAW_RECORDS = [
         "_cache_file": "html_txt/sleepfm_2.txt",
         "_must_appear": ["235,865", "2.57M", "0.96M", "48", "BioSerenity", "proprietary clinical data"],
     },
+    # ==================== v2.1 M-D2 Additions: 3 Multimodal/EEG FMs + 2 Theory/Audit Benchmarks (5) ====================
+    {
+        "model_id": "physiowave_t",
+        "model_name": "PhysioWave-T",
+        "venue_year": "arXiv Nov 2026",
+        "modality_family": "PSG_Multimodal",
+        "modalities_pretrained": ["EEG", "ECG", "sEMG"],
+        "pretraining_objective": "Dynamic scale-folding learnable wavelet decomposition + 70% masked spectral reconstruction; Reliability-Aware Latent Fusion (RALF) for multimodal fusion",
+        "data_access_mix": "public_only",
+        "pretraining_datasets": "20 public routes across 3 modalities (Table I): EEG (15.4M 4s windows: TUEG, HBN, FACED, TDBRAIN, M3CV, PhysioNet MI, HGD); ECG (7.6M 10s windows: PulseDB, Icentia11k, MIMIC-IV-ECG, CODE-15%, SPH, MedalCare-XL [synthetic], Georgia); sEMG (5.1M 1s windows: emg2qwerty, emg2pose, CEMHSEY 8x8/5x13, Hyser, putEMG)",
+        "n_subjects_declared": "not_reported (reports processed window counts per corpus in Table I)",
+        "n_recordings_or_segments_declared": "28.1M windows total (15.4M 4s EEG + 7.6M 10s ECG + 5.1M 1s sEMG)",
+        "total_hours_declared": None,
+        "hours_basis": "not_reported in hours (Table I reports processed window counts: 15.4M 4s EEG + 7.6M 10s ECG + 5.1M 1s sEMG; not converted to hours because window stride/overlap is not guaranteed non-overlapping)",
+        "raw_storage_declared": "not_reported",
+        "param_count_declared": "30M (EEG) / 30M (ECG) / 12M (sEMG)",
+        "token_patch_scheme": "Dynamic scale folding compresses (J+1)CS wavelet subbands -> CS fixed-duration channel-major patches + learned channel-name embeddings; 70% mask ratio",
+        "resample_hz": "multi-rate routes (EEG 256/512, ECG 250/500, sEMG 2000)",
+        "gpu_type_declared": "NVIDIA A100",
+        "gpu_count_declared": None,
+        "gpu_hours_declared": None,
+        "open_weights_or_code": "code+weights_open (ForeverBlue816/PhysioWave; HF collection ForeverBlue/physiowave-t)",
+        "license": "MIT (GitHub); CC-BY-4.0 (arXiv)",
+        "primary_url": "https://arxiv.org/abs/2611.08969v2",
+        "verified_utc": VERIFIED_UTC_V21,
+        "evidence_excerpt": "we pre-train a 30M-parameter EEG foundation model on over 15M windows spanning 19 to 128 channels, alongside ECG (30M) and sEMG (12M) encoders. ... EEG pre-training uses 15.4 M four-second windows ... ECG pre-training uses 7.6 M ten-second windows ... The sEMG encoder uses 5.1 M one-second windows ... EEG and ECG encoders are trained for 60 epochs and the sEMG encoder for 40 epochs on NVIDIA A100 GPUs. ... On SeizeIT2 at 11 false alarms/h, event sensitivity is 61.4 % for EEG alone, 74.4 % for RALF, and 78.9 % for weighted-logit fusion.",
+        "_cache_file": "html_txt/physiowave_t.txt",
+        "_must_appear": ["30M-parameter EEG foundation model", "ECG (30M) and sEMG (12M)", "15.4", "7.6", "5.1", "NVIDIA A100 GPUs", "74.4", "78.9", "ForeverBlue816/PhysioWave"],
+    },
+    {
+        "model_id": "panluna",
+        "model_name": "PanLUNA",
+        "venue_year": "arXiv Apr 2026",
+        "modality_family": "PSG_Multimodal",
+        "modalities_pretrained": ["EEG", "ECG", "PPG"],
+        "pretraining_objective": "Masked patch reconstruction with single shared query-unified encoder (LUNA Channel-Unification + sensor-type embeddings)",
+        "data_access_mix": "public_only",
+        "pretraining_datasets": "5 public datasets (Table I): TUEG (EEG, 14,987 subj), Siena (EEG, 14 subj), MIMIC-IV (ECG, 161,352 subj), CODE-15% (ECG, 233,700 subj), PulseDB (ECG+PPG, 5,361 subj)",
+        "n_subjects_declared": "14,987 (TUEG) + 14 (Siena) + 161,352 (MIMIC-IV) + 233,700 (CODE-15%) + 5,361 (PulseDB) [Table I per-corpus]",
+        "n_recordings_or_segments_declared": "not_reported",
+        "total_hours_declared": 40000.0,
+        "hours_basis": "paper states '~40,000 hours of heterogeneous biosignal data' across 5 publicly available datasets (Table I)",
+        "raw_storage_declared": "not_reported",
+        "param_count_declared": "5.4M",
+        "token_patch_scheme": "Non-overlapping 5s windows, 32-sample patches (125 ms @ 256 Hz) + channel-wise z-score + sensor-type embeddings + cross-attention query unification + RoPE temporal Transformer",
+        "resample_hz": "256",
+        "gpu_type_declared": "not_reported (edge inference deployed on GAP9 9-core RISC-V MCU @ 370 MHz: 325.6 ms / 18.8 mJ ECG, 1.206 s / 68.65 mJ HMC)",
+        "gpu_count_declared": None,
+        "gpu_hours_declared": None,
+        "open_weights_or_code": "not_reported",
+        "license": "arXiv perpetual non-exclusive license",
+        "primary_url": "https://arxiv.org/abs/2604.04297v1",
+        "verified_utc": VERIFIED_UTC_V21,
+        "evidence_excerpt": "PanLUNA, a compact 5.4M-parameter pan-modal FM that jointly processes EEG, ECG, and PPG within a single shared encoder ... pretrained on ~40,000 hours of heterogeneous biosignal data ... We resample to a common frequency of 256 Hz, and apply channel-wise z-score normalization ... non-overlapping 5-second windows with a patch size of 32 samples ... 81.21% balanced accuracy on TUAB ... 0.7416 balanced accuracy on HMC.",
+        "_cache_file": "html_txt/panluna.txt",
+        "_must_appear": ["5.4M-parameter", "40,000 hours", "256", "32 samples", "81.21%", "0.7416", "GAP9", "PulseDB"],
+    },
+    {
+        "model_id": "scalebrain",
+        "model_name": "ScaleBrain",
+        "venue_year": "arXiv Nov 2026 / v3 Dec 2026",
+        "modality_family": "EEG",
+        "modalities_pretrained": ["EEG"],
+        "pretraining_objective": "Scale-consistent multi-scale EEG tokenization + 50% span masking + scale-specific STFT reconstruction + Axial Spatio-Temporal Transformer",
+        "data_access_mix": "public_only",
+        "pretraining_datasets": "TUEG (full-TUEG protocol retaining TUAB and TUEV recordings; 19 channels, 0.3–75 Hz bandpass + 60 Hz notch)",
+        "n_subjects_declared": "not_reported (TUEG corpus)",
+        "n_recordings_or_segments_declared": "1,175,693 30s samples",
+        "total_hours_declared": 9797.0,
+        "hours_basis": "paper states '1,175,693 samples, corresponding to approximately 9,797 hours of EEG data' (full-TUEG 30s non-overlapping windows)",
+        "raw_storage_declared": "not_reported",
+        "param_count_declared": "5.0M (8L, d=192, 6H, ff=512)",
+        "token_patch_scheme": "N=3 analysis windows (s1=200, s2=100, s3=40 samples) with shared temporal anchors & hop h=20 @ 200 Hz; 50% span mask (l=10); objective weights 0.5/1.0/2.0",
+        "resample_hz": "200",
+        "gpu_type_declared": "NVIDIA RTX 3090 (24GB)",
+        "gpu_count_declared": 4,
+        "gpu_hours_declared": None,
+        "open_weights_or_code": "not_reported",
+        "license": "arXiv perpetual non-exclusive license",
+        "primary_url": "https://arxiv.org/abs/2611.14035v3",
+        "verified_utc": VERIFIED_UTC_V21,
+        "evidence_excerpt": "This preprocessing yields a total of 1,175,693 samples, corresponding to approximately 9,797 hours of EEG data ... full-TUEG pre-training protocol, in which recordings belonging to TUAB and TUEV datasets are retained ... N=3 scales, with s1=200, s2=100, and s3=40 ... shared hop size is set to h=20 ... four NVIDIA RTX 3090 GPUs, each with 24 GB VRAM ... only 5.0M parameters.",
+        "_cache_file": "html_txt/scalebrain.txt",
+        "_must_appear": ["1,175,693 samples", "9,797 hours", "5.0M parameters", "four NVIDIA RTX 3090 GPUs", "TUAB and TUEV"],
+    },
+    {
+        "model_id": "scalein",
+        "model_name": "ScaleIn [scale-normalization framework/theory benchmark]",
+        "venue_year": "ICLR 2027 (arXiv Oct 2026 / v3 Dec 2026)",
+        "modality_family": "Method_Theory_Audit_Benchmark",
+        "modalities_pretrained": ["General_Time_Series (scale-normalization framework/theory benchmark; non-physiological)"],
+        "pretraining_objective": "Scale-Invariant Training (ScaleIn): proves ReVIN inverse-scaling creates b^p gradient contamination (ScaleCon) and computes residual loss directly on scaled targets",
+        "data_access_mix": "public_only",
+        "pretraining_datasets": "Non-physiological TSFM benchmark corpus (73 datasets: GiftEvalPretrain + M1/M3/M4/Tourism/Favorita + 8 GluonTS scale-swap datasets; excluded from physiological pretraining hours)",
+        "n_subjects_declared": "not_applicable (non-physiological TSFM benchmark)",
+        "n_recordings_or_segments_declared": "73 datasets (500,000 updates/run × 4 seeds across 4 architectures)",
+        "total_hours_declared": None,
+        "hours_basis": "not_applicable — scale-normalization framework/theory benchmark on general TSFMs (strictly excluded from physiological pretraining hours)",
+        "raw_storage_declared": "not_reported",
+        "param_count_declared": "1.5M–49.6M (evaluated TSFMs: PatchTST 1.5M, Moirai-2.0 5.0M, Chronos2 27.9M, TimesFM2.5 49.6M)",
+        "token_patch_scheme": "Scale-equivariant affine scaling (e.g. ReVIN) with loss computed in scaled space (ScaleIn) vs denormalized space (ScaleCon); context 64–512, horizon 8–128",
+        "resample_hz": "not_applicable (multi-frequency general time series)",
+        "gpu_type_declared": "NVIDIA H200 / NVIDIA A6000 (general TSFM benchmark: ~35–50 GPU-h/run; ~1,380 GPU-h total Table 3)",
+        "gpu_count_declared": 1,
+        "gpu_hours_declared": None,
+        "open_weights_or_code": "not_reported (one-line loss-space change; surveys TSFM open-source codebases incl. MOMENT)",
+        "license": "CC-BY-4.0 (arXiv)",
+        "primary_url": "https://arxiv.org/abs/2610.07324v3",
+        "verified_utc": VERIFIED_UTC_V21,
+        "evidence_excerpt": "Affine scaling methods such as Reversible Instance Normalization (ReVIN) scale model inputs and reverse the transform before computing the loss. We show that this inversion multiplies each series' gradient by b^p relative to loss on scaled targets ... computing loss on scaled targets makes every mini-batch gradient and, consequently, the full optimization trajectory invariant to arbitrary independent rescaling ... lowers MASE in 23 of 24 architecture-benchmark comparisons, with average reductions across TSFMs of 10.4% on GIFT-Eval and 12.7% on the M-competitions.",
+        "_cache_file": "html_txt/scalein.txt",
+        "_must_appear": ["Reversible Instance Normalization (ReVIN)", "ScaleCon", "ScaleIn", "23 of 24", "10.4%", "12.7%", "1,380 GPU-hours", "49.6"],
+    },
+    {
+        "model_id": "zare_negcontrol_2026",
+        "model_name": "Zare et al. Negative-Control / V-vs-uV Audit [negative-control & unit-mismatch benchmark]",
+        "venue_year": "arXiv Jul 2026 / v4 Dec 2026",
+        "modality_family": "Method_Theory_Audit_Benchmark",
+        "modalities_pretrained": ["EEG (negative-control & unit-mismatch benchmark; zero new pretraining)"],
+        "pretraining_objective": "Negative-control & input-scale verification protocol auditing 5 frozen EEG FMs (LaBraM, EEGMamba, CBraMod, REVE, BIOT) vs classical features, random init, label permutation & dataset-identity probes",
+        "data_access_mix": "public_only",
+        "pretraining_datasets": "Evaluation-only audit (no new pretraining): CHB-MIT (23 subj), TUAB (253 subj), OpenNeuro ds004504 (88 subj) & ds003490 (50 subj), Sleep-EDF (14 subj), Korean CAUEEG (1,187 recordings)",
+        "n_subjects_declared": "23 (CHB-MIT) + 253 (TUAB) + 88 (ds004504) + 50 (ds003490) + 14 (Sleep-EDF) + 1,187 rec / 1,155 pts (CAUEEG) [eval cohorts only]",
+        "n_recordings_or_segments_declared": "1,187 CAUEEG recordings + benchmark epochs (eval audit only)",
+        "total_hours_declared": None,
+        "hours_basis": "not_applicable — negative-control & unit-mismatch benchmark with zero new pretraining hours (strictly excluded from physiological pretraining hours)",
+        "raw_storage_declared": "not_reported",
+        "param_count_declared": "not_applicable (audits 5 frozen pretrained encoders: LaBraM, EEGMamba, CBraMod, REVE, BIOT)",
+        "token_patch_scheme": "Frozen-probe audit on 200 Hz 4s non-overlapping epochs; documents Control 4 V-vs-uV/100 input-scale correction (v1 volts bug reversed CAUEEG ranking from 0.527–0.677 to 0.672–0.755 vs 0.734 classical)",
+        "resample_hz": "200",
+        "gpu_type_declared": "Apple Mac M3 laptop (16 GB unified memory, CPU/MPS; frozen-probe audit only)",
+        "gpu_count_declared": None,
+        "gpu_hours_declared": None,
+        "open_weights_or_code": "code_open_github (MarziehzZare/eeg-fm-negative-controls; audit code & numerical ledger)",
+        "license": "arXiv perpetual non-exclusive license; GitHub license not_reported (MarziehzZare/eeg-fm-negative-controls)",
+        "primary_url": "https://arxiv.org/abs/2607.24519v4",
+        "verified_utc": VERIFIED_UTC_V21,
+        "evidence_excerpt": "Version 1 passed CAUEEG to all five encoders in volts, which is not the input scale they expect, and reported that every encoder fell below classical features. That result was wrong. ... On CAUEEG normal/mild cognitive impairment (MCI)/dementia classification (N=1,187 recordings), correcting the input scale raised descriptive best-probe macro-AUROC from 0.527-0.677 to 0.672-0.755, against 0.734 for simple classical features. ... Dataset-membership AUROC remained 0.985-1.000 for all five encoders.",
+        "_cache_file": "html_txt/zare_negcontrol_2026.txt",
+        "_must_appear": ["Version 1 passed CAUEEG to all five encoders in volts", "0.527", "0.677", "0.672", "0.755", "0.734", "0.985", "MarziehzZare/eeg-fm-negative-controls"],
+    },
 ]
 
 
@@ -1092,11 +1241,12 @@ def strip_private(recs: list[dict]) -> list[dict]:
 def compute_stats(recs: list[dict]) -> dict:
     by_fam = Counter(r["modality_family"] for r in recs)
     by_acc = Counter(r["data_access_mix"] for r in recs)
-    hours_reported = [r for r in recs if r["total_hours_declared"] is not None]
+    physio_recs = [r for r in recs if r["modality_family"] != "Method_Theory_Audit_Benchmark"]
+    hours_reported = [r for r in physio_recs if r["total_hours_declared"] is not None]
     public_hours = [r["total_hours_declared"] for r in hours_reported if r["data_access_mix"] == "public_only"]
     mixed_hours = [r["total_hours_declared"] for r in hours_reported if r["data_access_mix"] == "mixed_public_private"]
     private_hours = [r["total_hours_declared"] for r in hours_reported if r["data_access_mix"] == "private_or_proprietary"]
-    gpu_h_reported = [r for r in recs if r["gpu_hours_declared"] is not None]
+    gpu_h_reported = [r for r in physio_recs if r["gpu_hours_declared"] is not None]
     open_lic_ok = sum(
         1 for r in recs
         if any(k in (r["license"] or "") for k in ("MIT", "Apache-2.0", "BSD-3-Clause"))
@@ -1107,6 +1257,8 @@ def compute_stats(recs: list[dict]) -> dict:
     )
     return {
         "total_models": len(recs),
+        "n_physiological_fms": len(physio_recs),
+        "n_method_theory_audit_benchmarks": len(recs) - len(physio_recs),
         "by_modality_family": dict(sorted(by_fam.items())),
         "by_data_access_mix": dict(sorted(by_acc.items())),
         "n_with_declared_hours": len(hours_reported),
@@ -1145,6 +1297,8 @@ def validate_records(recs: list[dict], raw_with_meta: list[dict] | None = None, 
             errs.append(f"{mid}: license must be non-empty string")
         if r.get("total_hours_declared") is not None and r["total_hours_declared"] <= 0:
             errs.append(f"{mid}: total_hours_declared must be >0 or None")
+        if r.get("modality_family") == "Method_Theory_Audit_Benchmark" and r.get("total_hours_declared") is not None:
+            errs.append(f"{mid}: Method_Theory_Audit_Benchmark must keep total_hours_declared=None to avoid mixing into physio pretraining hours")
         if r.get("gpu_hours_declared") is not None and r["gpu_hours_declared"] <= 0:
             errs.append(f"{mid}: gpu_hours_declared must be >0 or None")
     if check_cache and raw_with_meta is not None:
@@ -1172,12 +1326,13 @@ def render_markdown(recs: list[dict], stats: dict) -> str:
             return f"{v:,.0f} h" if v == int(v) else f"{v:,.1f} h"
         return f"{v:.1f} h"
 
+    bm = stats["by_modality_family"]
     lines = [
-        "# 已发表生理信号基础模型数据与算力规模对标｜MultiBioSignal",
+        "# 已发表生理信号基础模型数据与算力规模对标｜MultiBioSignal（v2.1 · 41 项）",
         "",
-        f"- **核验日期**：`{VERIFIED_UTC}`（全部数据均实时抓取自 arXiv HTML / arXiv Abs / PubMed PMC XML / medRxiv API / GitHub API / HuggingFace API，原始证据留存于 `_cache/`）",
-        "- **零幻觉原则**：凡缓存一手原文未直接给出的参数量、时长、卡型、卡时、许可或仓库链接，一律如实写 `null` / `not_reported`（表内显示「未披露」），绝不凭记忆补数或猜测。",
-        f"- **盘点范围**：**{stats['total_models']} 个代表性模型/迭代版本**（覆盖 EEG 15、ECG 6、PPG/可穿戴 6、EMG 3、PSG/多模态 6，时间跨度 2021–2026 年 11 月；含 `LaBraM→LaBraM at Scale`、`SleepFM v1→Nature Medicine→SleepFM-2`、`LSM→LSM-2→SensorLM` 等关键缩放演进线）。",
+        f"- **核验日期**：`{VERIFIED_UTC}`（初版 36 项） / `{VERIFIED_UTC_V21}`（v2.1 实时抓取 arXiv API + 官方全文 HTML 补齐 5 项 2026 核心竞品与理论/负控基准，原始证据留存于 `_cache/`）",
+        "- **零幻觉原则**：凡缓存一手原文未直接给出的参数量、时长、卡型、卡时、许可或仓库链接，一律如实写 `null` / `not_reported`（表内显示「未披露」），绝不凭记忆补数或猜测；**非生理预训练的理论/负控基准（`ScaleIn`、`Zare et al.`）单列为 `Method_Theory_Audit_Benchmark` 且 `total_hours_declared = null`，严禁混计入纯生理预训练小时**。",
+        f"- **盘点范围**：**{stats['total_models']} 项**（**{stats['n_physiological_fms']} 项生理信号基础模型/迭代版本** + **{stats['n_method_theory_audit_benchmarks']} 项方法论/负控审计基准**：EEG {bm.get('EEG', 0)}、ECG {bm.get('ECG', 0)}、PPG/可穿戴 {bm.get('PPG_Wearable', 0)}、EMG {bm.get('EMG', 0)}、PSG/多模态 {bm.get('PSG_Multimodal', 0)}、方法/负控基准 {bm.get('Method_Theory_Audit_Benchmark', 0)}，时间跨度 2021–2026 年 12 月）。",
         "",
         "```json SUMMARY_STATS_JSON",
         json.dumps(stats, ensure_ascii=False, indent=2),
@@ -1185,9 +1340,9 @@ def render_markdown(recs: list[dict], stats: dict) -> str:
         "",
         "## 1. 核心发现：公开 vs 私有数据格局（对标与可行性分析）",
         "",
-        "| 数据来源属性 | 模型数 | 最高已披露规模 | 代表模型（实测口径） |",
+        "| 数据来源属性 | 条目数 | 最高已披露生理时长 | 代表模型（实测口径） |",
         "| --- | ---: | ---: | --- |",
-        f"| `public_only`（纯公开库） | {stats['by_data_access_mix']['public_only']} | {fmt_h(stats['max_public_only_hours'])} | `LaBraM at Scale` Molecule (79,910 h EEG)、`REVE` (61,415 h EEG)、`PaPaGei` (57,641 h 临床 PPG)、`CBraMod` (>9,000 h)、`LUNA` (>21,900 h)、`FEMBA` (>21,000 h)、`NeuroLM` (~25,000 h)、`ECG-FM` (1.41M 条 ECG)、`PhysioOmni`、`NormWear` (**4,294 h 真实**→增强 14,943 h) |",
+        f"| `public_only`（纯公开库） | {stats['by_data_access_mix']['public_only']} | {fmt_h(stats['max_public_only_hours'])} | `LaBraM at Scale` Molecule (79,910 h EEG)、`REVE` (61,415 h EEG)、`PaPaGei` (57,641 h 临床 PPG)、`PanLUNA` (~40,000 h EEG+ECG+PPG)、`PhysioWave-T` (28.1M 窗 EEG+ECG+sEMG)、`NeuroLM` (~25,000 h)、`LUNA` (>21,900 h)、`FEMBA` (>21,000 h)、`ScaleBrain` (~9,797 h)、`CBraMod` (>9,000 h)、`NormWear` (**4,294 h 真实**→增强 14,943 h)；另含 2 项方法/负控基准（`ScaleIn`、`Zare et al.`，不计入生理小时） |",
         f"| `mixed_public_private`（公开+私有混合） | {stats['by_data_access_mix']['mixed_public_private']} | {fmt_h(stats['max_mixed_hours'])} | `SleepFM-2` (>2M h PSG，BioSerenity 占多数且不可共享)、`SleepFM` NatMed (585,000 h)、`HuBERT-ECG` (9.1M ECG)、`BrainWave` (40,000 h 颅内+头皮)、`Meta GNI` (162–6,627 人/任务)、`LaBraM` (2,534.78 h)、`BIOT` (SHHS+PREST) |",
         f"| `private_or_proprietary`（纯私有/院内单中心） | {stats['by_data_access_mix']['private_or_proprietary']} | {fmt_h(stats['max_private_hours'])} | `Apple WBM` (>2.5B h **小时级行为汇总**)、`SensorLM` (59.7M h)、`LSM`/`LSM-2` (40M h **分钟级衍生特征**)、`UNIPHY+` (2.6M h 单院 ICU PPG)、`Pulse-PPG` (55K h 私有可穿戴)、`SleepFM v1` (100K h SSC)、`Brant` (>500M 参数颅内) |",
         f"| `restricted_clinical_cohort`（受限大规模临床库） | {stats['by_data_access_mix']['restricted_clinical_cohort']} | 未报小时 | `ECGFounder` (HEEDB 10,771,552 条 ECG / 1,818,247 独立受试者，监督预训练) |",
@@ -1205,18 +1360,21 @@ def render_markdown(recs: list[dict], stats: dict) -> str:
         "| **ECG** | `ECG-FM` 1.41M 条（~10s）；`HeartLang` 800,035 条（~2,222 h）；`MERL` 771,693 条配报告（~2,144 h） | `ECGFounder` 10.77M 条；`HuBERT-ECG` 9.1M 条 | **短 10s 片段公开量足（百万级），但与长连续 Holter/ICU 波形不同量级。** 公开 10s 12 导联距 10M 仅 ~7x（可通过 PhysioNet 资质库 + ICENTIA11K/MIMIC 连续流补足长程时序！）。 |",
         "| **PPG / 可穿戴** | `PaPaGei` **57,641 h**（VitalDB+MIMIC-III+MESA，纯临床指夹 PPG） | `Pulse-PPG` 55K h（私有腕表）；`UNIPHY+` 2.6M h（单院 ICU）；`SensorLM` 59.7M h | **临床床旁 PPG 公开量已达数万–数十万小时（叠加 MIMIC-III/IV/VitalDB/NSRR），但「日常自由生活腕表 PPG」公开数据严重稀缺！** 从 57K h 到 2.6M h 差 **~45x**（只能靠资质 ICU 流或自采弥补）。 |",
         "| **sEMG** | `emg2pose` 370 h (193 人)；`emg2qwerty` 346 h (108 人) | `Meta GNI`（162–6,627 人/任务，私有全量未报小时） | **所有模态中公开数据最稀缺！** 与 EEG/PPG 差 **2–3 个数量级（~100x）**；不适合在单一联合预训练中按小时等权混入，必须单独做采样加权与领域适配。 |",
-        "| **PSG / 多模态** | `PhysioOmni`（未报总小时，仅 TUEG 子集+DEAP+Sleep-EDF）；`NormWear` 4,294 真实 h | `SleepFM-2` >2M h（BioSerenity 占多数）；`SleepFM` NatMed 585,000 h | **公开 NSRR（需 DUA）+ PhysioNet PSG 是真正能把多模态同步生理信号做到 10 万+小时级别的关键杠杆！** 公开 `PhysioOmni` 与 `SleepFM-2` 之间存在 **>100x** 鸿沟，恰恰是本项目最大科学空白点。 |",
+        "| **PSG / 多模态** | `PanLUNA` (~40,000 h, 5.4M, 含 TUEG/MIMIC-IV/CODE-15%/PulseDB)；`PhysioWave-T` (28.1M 窗独立编码器 + RALF)；`PhysioOmni`；`NormWear` (4,294 真实 h) | `SleepFM-2` >2M h（BioSerenity 占多数）；`SleepFM` NatMed 585,000 h | **公开 NSRR（需 DUA）+ PhysioNet PSG 与开放多器官语料是突破 10 万+小时高采样率多模态的核心杠杆！** `PhysioWave-T` 仍为三模态独立预训练编码器、`PanLUNA` 依赖通道级 z-score 抹除绝对电压，均未解决跨医院混单位脏标头（`V/mV/µV`）与脑-心事件恢复动力学空白。 |",
         "",
-        "## 3. 跨模态联合预训练空白点（MultiBioSignal 差异化机会）",
+        "## 3. 跨模态联合预训练空白点与 v2.1 新增 5 大 2026 核心竞品/理论壁垒",
         "",
-        "在全部 36 项对标工作中：",
-        "- **绝大多数基础模型仍是单模态**：15 个 EEG 模型仅看 EEG/iEEG（`NeuroLM` 接了文本 LLM）；6 个 ECG 模型仅看 ECG（`MERL` 接了报告文本）；6 个 PPG/可穿戴中仅 `LSM/LSM-2/SensorLM` 融合了低频分钟级多传感器；3 个 sEMG 模型全为单模态动作/打字解码。",
-        "- **真正覆盖多模态高采样率波形的仅有 `SleepFM` 系列（PSG）、`PhysioOmni`（EEG+ECG+EOG+EMG）、`NormWear`（4,294 h 真实多传感器）以及 `BIOT`（跨源分别运行）**。",
+        f"在全部 {stats['total_models']} 项对标条目（{stats['n_physiological_fms']} 生理基础模型 + {stats['n_method_theory_audit_benchmarks']} 理论/负控基准）中：",
+        f"- **绝大多数基础模型仍是单模态**：{bm.get('EEG', 0)} 个 EEG 模型仅看 EEG/iEEG（`NeuroLM` 接了文本 LLM，`ScaleBrain` 聚焦多尺度时间窗重建一致）；{bm.get('ECG', 0)} 个 ECG 模型仅看 ECG（`MERL` 接了报告文本）；{bm.get('PPG_Wearable', 0)} 个 PPG/可穿戴中仅 `LSM/LSM-2/SensorLM` 融合了低频分钟级多传感器；{bm.get('EMG', 0)} 个 sEMG 模型全为单模态动作/打字解码。",
+        "- **真正覆盖多模态高采样率波形的仅有 `SleepFM` 系列（PSG）、`PhysioWave-T`（30M EEG + 30M ECG + 12M sEMG + RALF）、`PanLUNA`（5.4M 统一 Query 编码器，~40k h EEG+ECG+PPG）、`PhysioOmni`、`NormWear`（4,294 h 真实多传感器）以及 `BIOT`（跨源分别运行）**。",
+        "- **v2.1 补齐的 2 项关键理论与负控壁垒（不计入生理预训练小时）**：",
+        "  - **`ScaleIn` (`arXiv:2610.07324v3`, ICLR 2027)**：从数学上证明 ReVIN 逆缩放计算损失会引入 $b^p$ 梯度放大污染（`ScaleCon`），跨 4 款 TSFM 在 23/24 对比中将损失改至缩放空间可降 MASE 10.4%–12.7%；直接警示多源生理信号混单位预训练必须显式治理尺度污染。",
+        "  - **`Zare et al.` (`arXiv:2607.24519v4`)**：临床 EEG 基础模型负控协议自曝 v1 因将 `CAUEEG` 以 Volt（而非 µV/100）输入 5 款编码器导致全线结论翻转（0.527–0.677 → 0.672–0.755 vs 经典 0.734），且 5 款编码器均以 0.985–1.000 AUROC 线性编码数据集身份！",
         "- **明确空白点**：",
         "  1. **尚无公开开源、权重可用、且总真实时长 >10 万小时的跨模态高采样率生理基础模型同时覆盖 `EEG + ECG + PPG + EOG + EMG`！**",
-        "  2. **缺乏针对「缺失模态鲁棒性」与「非同步/异质采样率」的统一规模化验证**（目前仅 `PhysioOmni` 做了小规模探索、`SleepFM` 做了 PSG 内 Leave-one-out 对比）。",
+        "  2. **跨医院混单位脏标头（`V/mV/µV`）与绝对电压临床特征保留两难尚未解决**：`PanLUNA` 等通道级 z-score / ReVIN 会抹除 ECG LVH 高压或 EEG 爆发压制低电压，`ScaleIn` 指出逆缩放的 $b^p$ 梯度污染，而 `PhysioWave-T` 在 `SeizeIT2` 上 `RALF` 事件灵敏度（74.4%）仍略低于加权 logit（78.9%）。",
         "  3. **「脑—心—外周」联合事件恢复动力学与临床报告/共病文本对齐几乎空白**（文本对齐目前几乎全集中在 `ECG`：`MERL` 与 `SensorLM`，尚无公开 EEG+ECG+PSG+临床文本三方联合大模型）。",
-        "  4. **参数量与数据量的反直觉教训**：`PaPaGei` 实证 5M 优于 35M/139M；`SleepFM-2` 编码器从 4.83M **缩到 2.57M** 反而全面提升（1s patch + 2M h）；`CBraMod` 仅 **4.0M**、`LaBraM at Scale` 最强 Full-FT 模型是 **46.3M**（`Atom-L*`），而 1.97B（`Quark-G`）仅领先 LP 且更吃算力！**切忌盲目堆参数到 7B 却不先做数据缩放与 Tokenization 优化！**",
+        "  4. **参数量与数据量的反直觉教训持续强化**：`PaPaGei` 实证 5M 优于 35M/139M；`SleepFM-2` 编码器缩至 **2.57M** 反升；`CBraMod` **4.0M**、`ScaleBrain` **5.0M**、`PanLUNA` **5.4M**、`PhysioWave-T` **12M–30M**、`LaBraM at Scale` 最强 Full-FT 模型是 **46.3M**（`Atom-L*`），而 1.97B（`Quark-G`）仅领先 LP 且更吃算力！**切忌盲目堆参数到 7B 却不先做数据缩放与 Tokenization 优化！**",
         "",
         "## 4. 已核验算力开销参考（全部摘自一手论文原文）",
         "",
@@ -1235,11 +1393,11 @@ def render_markdown(recs: list[dict], stats: dict) -> str:
         "> **对本项目算力申请的直接启示**：只要编码器控制在 5M–100M 并优化流式读取与 Tokenization，在 4–8× A100/H100 节点上做 **10 万小时级多模态预训练**的工程成本完全可控（百至千卡时量级），远小于盲目照搬 LLM 千亿训练预算。",
         "",
         "## 5. 开源权重与商用许可提醒",
-        f"- 宽松开源许可（`MIT` / `Apache-2.0` / `BSD-3-Clause` 代码仓库）：**{stats['n_permissive_code_license']} 项**（如 `LaBraM`、`BIOT`、`CBraMod`、`NeuroLM`、`FoME`、`FEMBA`、`LUNA`、`MERL`、`ECG-FM`、`ECGFounder`、`HeartLang`、`NormWear`、`PaPaGei`）。",
+        f"- 宽松开源许可（`MIT` / `Apache-2.0` / `BSD-3-Clause` 代码仓库）：**{stats['n_permissive_code_license']} 项**（如 `LaBraM`、`BIOT`、`CBraMod`、`NeuroLM`、`FoME`、`FEMBA`、`LUNA`、`PhysioWave-T`、`MERL`、`ECG-FM`、`ECGFounder`、`HeartLang`、`NormWear`、`PaPaGei`）。",
         f"- 含非商用/禁衍生限制（`NC` / `ND`）：**{stats['n_nc_or_nd_license_note']} 项**（如 `REVE` CC-BY-NC-ND-4.0、`ST-MEM` CC-BY-NC-4.0、`HuBERT-ECG` HF 卡 CC-BY-NC-4.0、`SleepFM` GitHub CC-BY-NC-4.0、`emg2pose`/`emg2qwerty` CC-BY-NC-SA-4.0、`Meta GNI` CC-BY-NC-4.0）。",
-        "- 闭源/未公开权重：`LSM`、`LSM-2`、`SensorLM`、`Apple WBM`、`UNIPHY+`；`SleepFM-2` 论文所列仓库 `zou-group/sleepfm-v2-public` 于 2026-12-22 实测 HTTP 404。",
+        "- 闭源/未公开权重：`LSM`、`LSM-2`、`SensorLM`、`Apple WBM`、`UNIPHY+`；`SleepFM-2` 论文所列仓库 `zou-group/sleepfm-v2-public` 于 2026-12-22 实测 HTTP 404；`PanLUNA`、`ScaleBrain` 原文未列代码仓链接。",
         "",
-        "## 6. 全部 36 项模型总表（附官方一手链接）",
+        f"## 6. 全部 {stats['total_models']} 项对标总表（39 生理基础模型 + 2 方法论/负控基准，附官方一手链接）",
         "",
         "| 模型 | 模态 | 发表/时间 | 数据权限 | 声明规模（受试者 / 记录 / 时长） | 参数量 | 采样率 | 算力 | 许可 |",
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",

@@ -1,15 +1,15 @@
-# MultiBioSignal 公开生理信号数据集全量调研总报告（v2.0）
+# MultiBioSignal 公开生理信号数据集全量调研总报告（v3.0）
 
-> **状态：Master Catalog v2.0 终稿 — 全 7 模态轨道 + Round 2 全部 4 条独立过审轨道（`retrospective-audit`、`signal-text-qa`、`companion-clinical-ehr`、`openneuro-companion-files`）+ `prior-fm-benchmarks`（36 模型）+ `compute-sizing` 统一合成。**
-> **生成时间**：`2026-12-22T03:01:51+00:00`（UTC）| **表结构**：**`937 × 45`**（无损保留 v1.0 原 37 列 + 新增 8 列伴随/文本/EHR/OpenNeuro 富集列）。**诚实边界**：未下载波形原文件，未实测跨设备时钟漂移（`L4_waveform_verified_sync = 0`）；所有规模为公开披露**下界**；`closed_not_public` 闭源模型（如 `SensorLM` `59.7M h`）**严格隔离于开源可下载总量之外**。
+> **状态：Master Catalog v3.0 终稿 — 全 7 模态轨道 + Round 2 四条伴随审计轨道 + Round 3 全量 `799` 项真实下载与二进制波形解码实操体检（`159.42 GiB / 171.17 GB` 实下解码并检完即删，零残留；严格升级 `L4_waveform_verified_sync = 212` 套、脑–心 L4 `81` 套）+ `prior-fm-benchmarks`（41 项：39 模型 + 2 理论/负控基准）+ `compute-sizing` + `D4-03-3D` 硬件偏斜预筛钩子统一合成。**
+> **生成时间**：`2026-12-24T02:03:47+00:00`（UTC）| **表结构**：**`937 × 53`**（无损保留 v2.0 原 45 列［含原 `sync_evidence_level` 追踪 v2→v3 跃迁］+ 新增 8 列 Round 3 实操下载/解码/质检/L4 验真列）。**诚实边界**：仅 `728` 套 `open_direct` 主库与 `71` 套开放伴随/QA 经真实文件下载与二进制解码验证；`90` 套需注册/DUA/审批主库诚实标为 `NEEDS_CREDENTIAL_NOT_PROBED`、`119` 行非主库标为 `NOT_CANONICAL_PRIMARY`；所有声明规模仍为上游公开披露**下界**；`closed_not_public` 闭源模型（如 `SensorLM` `59.7M h`）**严格隔离于开源可下载总量之外**。
 
-## 0. 开篇硬结论（v2.0 关键增量与修正）
+## 0. 开篇硬结论（v3.0 实操验真突破 + v2.0 纠偏基准）
 
-1. **去重后真实独立母库**：7 轨共 **937 行**，经补漏 `nsrr:sleepaccel ↔ physionet:sleep-accel` 跨仓镜像重复后，沉淀出 **`canonical_primary` = 818 套独立母库**（较 v1.0 `-1`；另 75 跨轨重复、37 子集/衍生、2 已下架、5 合成隔离；零未解 URL/DOI 碰撞）。
-2. **时间与体量双口径**：含 MIMIC-III 官网圆整声明（“over three million hours”）时为 **3,725,162.67 h** / **47,466.84 GB/GiB** / **3,348,418** 受试者人次；**剔除 MIMIC-III 3M h 圆整后**为 **725,162.67 h**（`open_direct` **691,631.47 h**）/ **40,766.84 GB/GiB**。
-3. **脑-心同步底座修复**：`L3_shared_container_or_hardware_clock` 共 **244 套**；修复 v1.0 匹配逻辑为**严格要求声明含 EEG/iEEG + ECG/PPG/BVP** 后，脑-心同步核心候选为 **`75 套`**（净变动 `0`：**补回 4 套**真脑-心 `VitalDB`/`CHB-MIT`/`UCDDB`/`CAUEEG`，**剔除 4 套**未在主表声明 EEG 的 HSAT/心肺队列 `bestair`/`heartbeat`/`numom2b`/`riccadsa`［注：`riccadsa` OSA 亚组另行 Embla A10 PSG］，并继续排除 HSAT `nsrr:pvdomics`）。
-4. **商用合规更严实证**：修复 `commercial_filter_regex`（1 假阳性 `nsrr:stages` + 5 假阴性 `challenge-2018`/`swec_ethz_longterm`/`mahnob_hci`/`ext:mped`/`ext:seed-vig`）后，严格可商用库数为 **745/818 套**（较 v1.0 `-4`），**剔除 MIMIC-III 3M h 后可商用精确时长降至 82,814.85 h（占 725,162.67 h 的 11.42%，较 v1.0 `-2,656.00 h`）**；`Tier A` 1× Tokens 亦显式并列含 MIMIC-III `24.66B` 与剔除后的 **`3.06B`**！
-5. **临床文本与 Round 2 超级增量库**：修正 3 处诊断文本假阳性并对齐布尔与位置字段后，波形主库 `has_diagnostic_text=True` 共 **11 套**（随库直带 **8** + 内外双带 `mimic-iv-ecg` **1** + 外部关联临床库 **2**，严守 `has_diagnostic_text == (loc != 'none_declared')`）。同时 Round 2 新盘出 **76 套信号配对文本/报告/QA**（含 **`BDSP Neurotech EEG` `212,133 h` / `10.2 TB [10,444.8 GiB]` / `18,402` 核心临床报告**，CC BY-NC 4.0）、**60 套关联 EHR/影像/刺激生态**、**OpenNeuro 488 套全树 `938,347` 路径伴随文件**，以及 **`Pulsewatch2025`（~2 TB PPG+ECG，DOI `10.1109/TBME.2025.3613471`）**！
+1. **去重后真实独立母库**：7 轨共 **937 行**，沉淀出 **`canonical_primary` = 818 套独立母库**（另 75 跨轨重复、37 子集/衍生、2 已下架、5 合成隔离；零未解 URL/DOI 碰撞）；其中 **`728` 套 `open_direct`** + **`90` 套凭据/审批门控** = `818` 全量覆盖。
+2. **Round 3 实操真下载与解码验真（`799/799` 覆盖）**：对全部 `728` 套开放主库与 `71` 套开放伴随/QA 实际下载 **`5,512/5,609`** 文件、**`159.42 GiB`（`171.17 GB`）** 并完成二进制波形解码与物理质检（H 盘检完即删 `tmp_cleanup_ok=799/799`，最低余量 `320.792 GB`）。全量 799 项实测通过 **`745/799`（93.24%）**；其中 **`open_direct` 主库实测可用 `679/728`（93.27%：`PASS_READY=436` + `PASS_WITH_CAVEATS=243`）**，对应可用声明时长 **`3,689,660.23 h`**（剔 MIMIC-III 3M h 为 **`689,660.23 h`**）/ **`42,187.69 GB/GiB`**；同时实盘排雷 **`30` 套 OpenNeuro 损坏不可读库**、**`10` 套 OpenNeuro S3 阻断**、**`3` 套外部站阻断** 与 **`73` 套二进制–元数据打架库**。
+3. **`L4_waveform_verified_sync` 正式破零（`0 → 212` 套，含脑–心 L4 `81` 套）**：在严苛波形级同容器/BIDS `physio` 同步判据下（须 ≥2 独立活跃生理模态、非平线、低缺失且实测时间重叠 >0），共有 **`212` 套**开放主库从元数据声称跃升为 **`L4_waveform_verified_sync`**（Track 1 PhysioNet `36` + Track 2 External `9` + Track 3 OpenNeuro `167`），其中**实测脑–心同步 L4 高达 `81` 套**（Track 1 `7` + Track 2 `3` + Track 3 `71`，大量 OpenNeuro 库在二进制中藏有未在摘要声明的真 ECG/PPG 辅通道！）；反面亦实证原 v2.0 声明 `L3` 的 `201` 套已测库中有 **`67` 套未能过 L4 闸门**。
+4. **全量时间与可商用双口径**：818 主库含 MIMIC-III 官网圆整声明（“over three million hours”）时为 **3,725,162.67 h** / **47,466.84 GB/GiB** / **3,348,418** 受试者人次；**剔除 MIMIC-III 3M h 圆整后**为 **725,162.67 h**（`open_direct` **691,631.47 h**）。严格可商用库数为 **745/818 套**，**剔除 MIMIC-III 3M h 后可商用精确时长为 82,814.85 h（占 725,162.67 h 的 11.42%）**；`Tier A` 1× Tokens 并列含 MIMIC-III `24.66B` 与剔除后的 **`3.06B`**。
+5. **临床文本与 Round 2 超级增量库**：波形主库 `has_diagnostic_text=True` 共 **11 套**（随库直带 **8** + 内外双带 `mimic-iv-ecg` **1** + 外部关联临床库 **2**，严守 `has_diagnostic_text == (loc != 'none_declared')`）。Round 2 伴随档案含 **76 套信号配对文本/报告/QA**（含 `BDSP Neurotech EEG` `212,133 h` / `10.2 TB [10,444.8 GiB]` / `18,402` 核心临床报告，CC BY-NC 4.0）、**60 套关联 EHR/影像/刺激生态**、**OpenNeuro 488 套全树 `938,347` 路径伴随文件**，以及 **`Pulsewatch2025`**（~2 TB PPG+ECG，DOI `10.1109/TBME.2025.3613471`）。
 
 ## 1. 全量 7 轨去重、权限分档与 v1.0 → v2.0 纠偏对照
 
@@ -31,20 +31,22 @@
 
 ### 1.2 按主模态统计（`canonical_primary`）
 
-| 主模态 | 套数 | 多模态 | 已报受试者 (有值套) | 已报小时 (有值套) | 已报容量 GB/GiB (有值套) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `ECG` | 88 | 25 | 3,027,790 (60) | 667,171.59 (43) | 1,643.38 (78) |
-| `EEG` | 534 | 179 | 164,942 (528) | 24,524.23 (320) | 30,861.86 (499) |
-| `EMG` | 47 | 29 | 3,020 (43) | 1,096.82 (8) | 2,056.81 (32) |
-| `EOG` | 13 | 10 | 74 (5) | 0.00 (0) | 224.07 (12) |
-| `MEG` | 6 | 5 | 1,843 (6) | 150.00 (1) | 2,455.34 (4) |
-| `Multimodal_Autonomic` | 32 | 32 | 2,023 (26) | 2,281.36 (5) | 324.77 (24) |
-| `PCG` | 5 | 2 | 3,034 (4) | 44.48 (3) | 2.79 (4) |
-| `PPG` | 27 | 26 | 111,046 (24) | 3,027,153.62 (17) | 7,333.61 (23) |
-| `PSG_Multimodal` | 48 | 46 | 32,938 (42) | 0.00 (0) | 398.46 (11) |
-| `RESP_EDA_Other` | 6 | 5 | 218 (6) | 82.00 (3) | 32.20 (3) |
-| `fNIRS` | 5 | 4 | 555 (5) | 2.57 (1) | 384.10 (4) |
-| `iEEG` | 7 | 0 | 935 (7) | 2,656.00 (1) | 1,749.45 (6) |
+| 主模态 | 套数 | 多模态 | 已报受试者 (有值套) | 已报记录 (有值套) | 已报小时 (有值套) | 已报容量 GB/GiB (有值套) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `ECG` | 88 | 25 | 3,027,790 (60) | 14,539,520 (83) | 667,171.59 (43) | 1,643.38 (78) |
+| `EEG` | 534 | 179 | 164,942 (528) | 490,048 (513) | 24,524.23 (320) | 30,861.86 (499) |
+| `EMG` | 47 | 29 | 3,020 (43) | 228,651 (33) | 1,096.82 (8) | 2,056.81 (32) |
+| `EOG` | 13 | 10 | 74 (5) | 472 (6) | N/A (0 reported) | 224.07 (12) |
+| `MEG` | 6 | 5 | 1,843 (6) | 3,733 (2) | 150.00 (1) | 2,455.34 (4) |
+| `Multimodal_Autonomic` | 32 | 32 | 2,023 (26) | 6,144 (15) | 2,281.36 (5) | 324.77 (24) |
+| `PCG` | 5 | 2 | 3,034 (4) | 9,409 (5) | 44.48 (3) | 2.79 (4) |
+| `PPG` | 27 | 26 | 111,046 (24) | 220,252 (22) | 3,027,153.62 (17) | 7,333.61 (23) |
+| `PSG_Multimodal` | 48 | 46 | 32,938 (42) | 33,869 (31) | N/A (0 reported) | 398.46 (11) |
+| `RESP_EDA_Other` | 6 | 5 | 218 (6) | 22 (1) | 82.00 (3) | 32.20 (3) |
+| `fNIRS` | 5 | 4 | 555 (5) | N/A (0 reported) | 2.57 (1) | 384.10 (4) |
+| `iEEG` | 7 | 0 | 935 (7) | N/A (0 reported) | 2,656.00 (1) | 1,749.45 (6) |
+
+> **零上报口径说明（v2.1 显式防误读）**：凡该模态下 `0` 套母库在上游页面披露该字段（`EOG` / `PSG_Multimodal` 未上报总小时数；`fNIRS` / `iEEG` 未上报总记录数），一律显式渲染为 `N/A (0 reported)` 而非 `0.00 (0)`，避免误读为“零小时”或“零记录”。
 
 ### 1.3 按访问权限分档（四口径并列：全量 / 剔 MIMIC-III 3M / 可商用含 MIMIC-III / 可商用剔 MIMIC-III）
 
@@ -58,10 +60,11 @@
 > **许可与单位透明度**：`canonical_primary` 命中 NC/学术限定/冲突/DISCREPANCY 共 **37** 套，未披露许可 (`not_reported`) 共 **36** 套（较 v1.0 `-1`，因 `kaggle_fors_emg` 实测补齐 `ODbL 1.0`）。另 Mixed decimal GB (openneuro-eeg/ppg/emg/multimodal-psg-eog) and binary GiB (ecg & eeg-other MB->GB, ~7.4% diff per unit); treated conservatively as GB/GiB lower bounds.
 > **伴随属性覆盖率（818 主库，新 8 列）**：含临床/结构化表 **`200`** 套 · 含刺激/转写/自评 **`149`** 套 · 含关联医学影像 **`51`** 套 · 关联 `signal-text-qa` **`32`** 套 · 关联 `companion-clinical-ehr` **`91`** 套。
 
-## 2. 脑-心同步 `L3` 候选专题（严格重算 `75` 套：`+4` 真脑-心 / `-4` 未声明 EEG；`L4 = 0`）
+## 2. 脑-心同步 `L3` 声明候选（`75` 套）与 v3.0 实测 `L4` 跃迁（`212` 套全量 / `81` 套脑-心 L4）
 
-- 同步证据分布（`canonical_primary`）：`{'L0_single_modality': 455, 'L1_same_dataset_unlinked': 10, 'L2_same_subject_or_session_name': 109, 'L3_shared_container_or_hardware_clock': 244}`。
-- 全部 `L3` 主库 **244 套**；严格要求声明共采 **EEG/iEEG + ECG/PPG/BVP** 的脑-心同步候选 **75 套**（补回 `VitalDB`、`CHB-MIT`、`UCDDB`、`CAUEEG`；剔除未声明 EEG 的 `bestair`/`heartbeat`/`numom2b`/`riccadsa`［OSA 亚组另有 Embla A10］及 HSAT `nsrr:pvdomics`）。精选前 25 套（按容量/人数排序）：
+- 同步证据分布（v2.0 声明 `sync_evidence_level`）：`{'L0_single_modality': 455, 'L1_same_dataset_unlinked': 10, 'L2_same_subject_or_session_name': 109, 'L3_shared_container_or_hardware_clock': 244}`。
+- 同步证据分布（**v3.0 实操升格 `sync_evidence_level_v3`**）：`{'L0_single_modality': 392, 'L1_same_dataset_unlinked': 8, 'L2_same_subject_or_session_name': 96, 'L3_shared_container_or_hardware_clock': 110, 'L4_waveform_verified_sync': 212}`（完整 L4 实证榜单与未升格原因见 **§11.2**）。
+- 全部 v2.0 `L3` 主库 **244 套**；严格要求声明共采 **EEG/iEEG + ECG/PPG/BVP** 的脑-心同步候选 **75 套**（补回 `VitalDB`、`CHB-MIT`、`UCDDB`、`CAUEEG`；剔除未声明 EEG 的 `bestair`/`heartbeat`/`numom2b`/`riccadsa`［OSA 亚组另有 Embla A10］及 HSAT `nsrr:pvdomics`）。精选前 25 套（按容量/人数排序）：
 
 | 全局 ID | 主模态 | 涵盖模态 | 权限档 | 受试者 | 记录 | 已报小时 | 容量 (GB/GiB) |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -145,8 +148,8 @@
 > 完整档案见 [openneuro-companion-files/OpenNeuro_488套伴随非信号文件全量盘点.md](../companions/openneuro-companion-files/OpenNeuro_488套伴随非信号文件全量盘点.md)（独立红队 `#79 VERIFIED PASS`）。
 
 - **目录树对账**：全树 **`938,347`** 路径 = 昨日缓存 `689,275` + 本轮补回 **`249,072`**（`hidden_appledouble_junk=739` 单列分离；`0` 缺失）。
-- **核心伴随文件覆盖（/488）**：`dataset_description.json=0` · `participants.tsv=0` · `participants.json=0` · `phenotype/=0` · `events.tsv=0`（另有 `events.json`-only `0`） · `stimuli/=0` · `beh/=61`（原始 `raw_beh=52`） · `derivatives/=0` · `sourcedata/=0` · `code/=0` · `electrodes.tsv=0`。
-- **严格去伪后临床/语言旗标**：`clinical_cohort=0`（剔除动物 `ds003380`、健康麻醉 `ds005620`、风险健康 `ds004796`） · `symptom_scale_only=0` · `language_text_paradigm=0` · `questionnaire=0` · **`narrative_report_mention=0`**（OpenNeuro 无自由文本临床 EEG 报告，均为结构化表/量表/范式说明）。
+- **核心伴随文件覆盖（/488）**：`dataset_description.json=488` · `participants.tsv=456` · `participants.json=386` · `phenotype/=20` · `events.tsv=433`（另有 `events.json`-only `3`） · `stimuli/=106` · `beh/=61`（原始 `raw_beh=52`） · `derivatives/=135` · `sourcedata/=71` · `code/=163` · `electrodes.tsv=216`。
+- **严格去伪后临床/语言旗标**：`clinical_cohort=37`（剔除动物 `ds003380`、健康麻醉 `ds005620`、风险健康 `ds004796`） · `symptom_scale_only=67` · `language_text_paradigm=44` · `questionnaire=149` · **`narrative_report_mention=0`**（OpenNeuro 无自由文本临床 EEG 报告，均为结构化表/量表/范式说明）。
 
 ## 8. v2.0 超级增量候选库（未并入 937 波形主表防双计）
 
@@ -156,13 +159,14 @@
 | **`Pulsewatch2025`** | **~`2.0 TB`**（待正式建表测精） | `PPG_Smartwatch, ECG_Reference`（DOI `10.1109/TBME.2025.3613471`） | `Google Form + Google Drive request (Dong Han)` | `retrospective-audit` P1-05 (`syn23565056`) |
 | **其余 22 套文本新库** | 详见 `signal-text-qa` | 含 `Meta GNI` (`281.9 h`, CC-BY-NC-4.0) 等 | 逐条见 `signal_text_datasets.jsonl` | `signal-text-qa` |
 
-## 9. 对标 36 个已发表生理信号基础模型数据规模（`prior-fm-benchmarks`）
+## 9. 对标 41 项已发表生理信号基础模型与核心理论/负控基准（`prior-fm-benchmarks`）
 
-- 样本总量：**36 个**模型；模态分布 `{'ECG': 6, 'EEG': 15, 'EMG': 3, 'PPG_Wearable': 6, 'PSG_Multimodal': 6}`；数据可及性 `{'mixed_public_private': 8, 'private_or_proprietary': 8, 'public_only': 19, 'restricted_clinical_cohort': 1}`。
-- **公开 vs 私有鸿沟**：纯公开代表上限 `LaBraM at Scale`（**79,910 h**）、`REVE`（61,415 h）、`PaPaGei`（57,641 h）；私有/混合上限 `SleepFM-2`（2.0M h）、`UniPhy+`（2.6M h）、`LSM/LSM-2`（40M h）、`SensorLM`（59.7M h）、`Apple WBM`（2.5B h）。
-- **v2.0 定位**：我们 818 主库的 **`open_direct` 非圆整口径达 691,631 h**（已是 `LaBraM at Scale` 的 **8.7×**；若另叠加 Round 2 新发现的 `BDSP Neurotech EEG` `212,133 h` [`credentialed_dua`]，公开可申请非圆整语料将再跃升至 `~937k h`！）。
+- 样本总量：**41 项**（**39** 项生理基础模型 + **2** 项非生理预训练理论/负控审计基准：`ScaleIn` 与 `Zare et al.`，**绝不混计入纯生理预训练小时**）；模态分布 `{'ECG': 6, 'EEG': 16, 'EMG': 3, 'Method_Theory_Audit_Benchmark': 2, 'PPG_Wearable': 6, 'PSG_Multimodal': 8}`；数据可及性 `{'mixed_public_private': 8, 'private_or_proprietary': 8, 'public_only': 24, 'restricted_clinical_cohort': 1}`。
+- **公开 vs 私有鸿沟**：纯公开代表上限 `LaBraM at Scale`（**79,910 h**）、`REVE`（61,415 h）、`PaPaGei`（57,641 h）、`PanLUNA`（~40,000 h EEG+ECG+PPG，5.4M）、`ScaleBrain`（~9,797 h EEG，5.0M）与 `PhysioWave-T`（28.1M 窗 EEG/ECG/sEMG + `RALF`）；私有/混合上限 `SleepFM-2`（2.0M h）、`UniPhy+`（2.6M h）、`LSM/LSM-2`（40M h）、`SensorLM`（59.7M h）、`Apple WBM`（2.5B h）。
+- **v2.1 新增 2 大方法论/负控壁垒**：`ScaleIn` (`arXiv:2610.07324v3`, ICLR 2027) 证明 ReVIN 逆缩放引发 $b^p$ 梯度污染；`Zare et al.` (`arXiv:2607.24519v4`) 实证 `CAUEEG` V-vs-µV 单位错位翻转 5 款 EEG FM 结论且 5 款编码器均以 `0.985–1.000` AUROC 编码数据集身份。
+- **v2.1 定位**：我们 818 主库的 **`open_direct` 非圆整口径达 691,631 h**（已是 `LaBraM at Scale` 的 **8.7×**；若另叠加 Round 2 新发现的 `BDSP Neurotech EEG` `212,133 h` [`credentialed_dua`]，公开可申请非圆整语料将再跃升至 `~937k h`！）。
 
-| 模型 | 模态家族 | 数据属性 | 声明时长 (h) | 参数量 | 卡型 / GPU-hours | 许可/开源 |
+| 模型 / 基准 | 模态家族 | 数据属性 | 声明时长 (h) | 参数量 | 卡型 / GPU-hours | 许可/开源 |
 | --- | --- | --- | ---: | --- | --- | --- |
 | `Apple Wearable Behavior Model (WBM)` (ICML 2025 (arXiv Jun 2025)) | `PPG_Wearable` | `private_or_proprietary` | 2,500,000,000.0 | not_reported in cached snippet | NVIDIA A100 / 128.0 | proprietary |
 | `Google SensorLM` (arXiv Jun 2025) | `PPG_Wearable` | `private_or_proprietary` | 59,700,000.0 | 3M / 114M / 404M / 1.27B (S/B/L/XL… | Google TPU v6 / 174.0 | proprietary |
@@ -177,14 +181,15 @@
 | `PaPaGei` (ICLR 2025 (arXiv Oct 2024)) | `PPG_Wearable` | `public_only` | 57,641.0 | 5M (P) / 5.7M (S); ablation 35M &… | NVIDIA V100 / — | BSD-3-Clause (GitHub);… |
 | `Pulse-PPG` (IMWUT 2025 (arXiv Feb 2025)) | `PPG_Wearable` | `private_or_proprietary` | 55,000.0 | 28.5M (1D ResNet-26) | NVIDIA L40S / 120.0 | not_reported for… |
 | `BrainWave (arXiv:2402.10251 v8; Brant-2 lineage)` (arXiv Feb 2024 / v8 Sep 2026) | `EEG` | `mixed_public_private` | 40,000.0 | not_reported in cached HTML snippet | NVIDIA A100 / 400.0 | not_reported |
+| `PanLUNA` (arXiv Apr 2026) | `PSG_Multimodal` | `public_only` | 40,000.0 | 5.4M | not_reported (edge… / — | arXiv perpetual… |
 | `NeuroLM` (ICLR 2025 (arXiv Aug 2024)) | `EEG` | `public_only` | 25,000.0 | 254M / 500M / 1,696M (B/L/XL incl.… | NVIDIA A100-80G / — | MIT (GitHub) |
 | `LUNA` (NeurIPS 2025 (arXiv Oct 2025)) | `EEG` | `public_only` | 21,900.0 | 7M / 43M / 311M (Base/Large/Huge) | NVIDIA A100 / — | Apache-2.0 (GitHub) |
 
-## 10. 可复现算力与存储估算矩阵（v2.0 四口径并列，含 `commercial_clear_excl_mimic3_3m`）
+## 10. 可复现算力与存储估算矩阵（v3.0 七口径：原四口径 + 实测可用 `open_direct` 三口径）
 
-> NVIDIA 无稀疏稠密 BF16 FP32-accumulate 峰值（`H100=989.0`, `A100=312.0`, `RTX_5090=209.5`, `RTX_4090=165.2 TFLOPS`）、全量激活检查点（`+2ND`）与自注意力二次项（`+12LdsD`）；**卡时区间左端 = `MFU 0.45`（下界），右端 = `MFU 0.25`（上界）**。
+> NVIDIA 无稀疏稠密 BF16 FP32-accumulate 峰值（`H100=989.0`, `A100=312.0`, `RTX_5090=209.5`, `RTX_4090=165.2 TFLOPS`）、全量激活检查点（`+2ND`）与自注意力二次项（`+12LdsD`）；**卡时区间左端 = `MFU 0.45`（下界），右端 = `MFU 0.25`（上界）**。v3.0 新增仅纳入 Round 3 真解码通过（`PASS_READY` + `PASS_WITH_CAVEATS` = `679/728`）`open_direct` 主库的实测可用口径。
 
-### 10.1 四种口径存储预算与 `1x` Tokens（`channel_independent_patch`）
+### 10.1 存储预算与 `1x` Tokens（`channel_independent_patch`）
 
 | 场景 | 权限分档 | 计入小时 | 原始下载 (TB) | 重采样 `float16` (TB) | 预处理峰值 (TB) | `1x` Tokens |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -197,9 +202,12 @@
 | 严格可商用(含 MIMIC-III 3M h) | `Tier_A_open_direct` | 3,049,457.6 | 42.70 | 6.62 | 55.93 | 24.66B |
 | 严格可商用(含 MIMIC-III 3M h) | `Tier_B_plus_registration` | 3,050,188.7 | 43.81 | 6.80 | 57.41 | 24.83B |
 | 严格可商用(含 MIMIC-III 3M h) | `Tier_C_plus_credentialed_dua` | 3,082,510.7 | 43.82 | 7.49 | 58.81 | 26.22B |
-| **严格可商用(剔 MIMIC-III 3M h)** | `Tier_A_open_direct` | 49,457.6 | 36.00 | 1.22 | 38.43 | 3.06B |
-| **严格可商用(剔 MIMIC-III 3M h)** | `Tier_B_plus_registration` | 50,188.7 | 37.11 | 1.40 | 39.91 | 3.23B |
-| **严格可商用(剔 MIMIC-III 3M h)** | `Tier_C_plus_credentialed_dua` | 82,510.7 | 37.12 | 2.09 | 41.31 | 4.62B |
+| 严格可商用(剔 MIMIC-III 3M h) | `Tier_A_open_direct` | 49,457.6 | 36.00 | 1.22 | 38.43 | 3.06B |
+| 严格可商用(剔 MIMIC-III 3M h) | `Tier_B_plus_registration` | 50,188.7 | 37.11 | 1.40 | 39.91 | 3.23B |
+| 严格可商用(剔 MIMIC-III 3M h) | `Tier_C_plus_credentialed_dua` | 82,510.7 | 37.12 | 2.09 | 41.31 | 4.62B |
+| **v3.0 实测解码可用 `open_direct`(含 3M h)** | `Tier_A_open_direct` | 3,689,660.2 | 42.19 | 20.92 | 84.04 | 52.52B |
+| **v3.0 实测解码可用 `open_direct`(剔 3M h)** | `Tier_A_open_direct` | 689,660.2 | 35.49 | 15.52 | 66.54 | 30.92B |
+| **v3.0 实测可用+可商用 `open_direct`(剔 3M h)** | `Tier_A_open_direct` | 47,719.0 | 32.48 | 1.14 | 34.75 | 2.86B |
 
 ### 10.2 代表算力区间：`Tier_C_plus_credentialed_dua` 剔除 MIMIC-III 3M h（`channel_independent_patch`）
 
@@ -211,8 +219,70 @@
 | `3B` | 8.18e+20 | 510.5–919.0 | 1,618.3–2,913.0 | 1.83× | 936.5–1,685.7 |
 | `7B` | 1.88e+21 | 1,176.2–2,117.2 | 3,728.4–6,711.1 | 4.28× ⚠️ | 5,034.1–9,061.3 |
 
-## 11. 剩余 5 套 `paper_only`、排雷清单与可执行路线图
+## 11. Round 3 实操体检：全量 799 项真实下载、二进制波形解码与 `L4` 同步验真
+
+> 完整逐条实证档案见 [全量公开数据集实操下载与波形解码体检报告.md](../live-audit/全量公开数据集实操下载与波形解码体检报告.md)（[live_download_audit.jsonl](../live-audit/live_download_audit.jsonl) / [live_audit_summary.json](../live-audit/live_audit_summary.json)，独立红队 Gate 1/2/3A 全线 `VERIFIED PASS`）。所有二进制格式（EDF/EDF+/BDF、BrainVision `.vhdr/.eeg/.vmrk`、EEGLAB v5/v7.3 `.set/.fdt`、WFDB 单/多段 `.hea/.dat`、HDF5/SNIRF/NWB、MAT、FIFF、BIDS `physio.tsv.gz`）均在独立暂存区真下载真解码，每库落盘回执后立即删除原文件。
+
+### 11.1 全量 889 行（799 项实操 + 90 项凭据门控）五轨总账
+
+| 清单轨道 | 条数 | 实下文件 | 实下体量 (GiB / GB) | 实解通过 | `PASS_READY` | `PASS_CAVEATS` | `CORRUPT` | `BLOCKED` | `EMPTY` | `SKIPPED` | `L4` (脑–心 L4) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Track 1 PhysioNet (`open_direct`) | 143 | 1,370/1,388 | 6.67 / 7.16 | 793 | 81 | 60 | 0 | 0 | 2 | 0 | 36 (7) |
+| Track 2 External (`open_direct`) | 87 | 179/151 | 11.78 / 12.65 | 222 | 66 | 16 | 0 | 3 | 2 | 0 | 9 (3) |
+| Track 3 OpenNeuro (`open_direct`) | 498 | 3,785/3,880 | 139.84 / 150.16 | 725 | 289 | 167 | 30 | 10 | 0 | 2 | 167 (71) |
+| Track 4 开放伴随/文本 QA | 71 | 178/190 | 1.13 / 1.21 | 180 | 50 | 16 | 0 | 4 | 1 | 0 | 0 (0) |
+| 凭据/注册/审批主库（未下载） | 90 | 0/0 | 0.00 / 0.00 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 (0) |
+| **799 实操合计（+90 未下=889）** | **799 (+90)** | **5,512/5,609** | **159.42 / 171.17** | **1,920/2,037** | **486** | **259** | **30** | **17** | **5** | **2** | **212 (81)** |
+
+- **主库可用口径（`open_direct` 728 套）**：`PASS_READY=436` + `PASS_WITH_CAVEATS=243` = **`679/728`（93.27%）** 经实测波形/伴随解码可用；对应声明规模 **3,689,660.23 h**（剔 MIMIC-III 3M h 为 **689,660.23 h**）、**42,187.69 GB/GiB**、**366,285** 受试者；其中严格可商用且实测可用（剔 MIMIC-III 3M h）为 **627** 套 / **47,719.05 h**。
+- **Track 4 开放伴随/文本 QA（71 套）**：实测通过 **`66/71`**（`PASS_READY=50`、`PASS_WITH_CAVEATS=16`、`BLOCKED=4`、`EMPTY=1`），共下载 `1.126 GiB`、解析 **`4,870,838`** 行伴随文本/表格。
+
+### 11.2 实测 `L4_waveform_verified_sync` 榜单（全量 `212` 套；脑–心 L4 `81` 套）
+
+- **v2 → v3 同步跃迁实证**：`{'L0_single_modality->L4_waveform_verified_sync': 63, 'L1_same_dataset_unlinked->L4_waveform_verified_sync': 2, 'L2_same_subject_or_session_name->L4_waveform_verified_sync': 13, 'L3_shared_container_or_hardware_clock->L4_waveform_verified_sync': 134}`。原 v2.0 声明 `L3` 且进入实操的 **`201`** 套中，**`134`** 套通过严格 L4 波形同步验证，**`67`** 套未升格（原因：`{'no_single_container_with_2_active_physiological_modalities': 56, 'no_ok_decoded_items': 10, 'l4_not_evaluated': 1}`）。同时有大量 OpenNeuro 库原 v2.0 仅记为 `L0`/`L1`，但在二进制文件中实测解出活跃 `ECG`/`PPG`/`EOG`/`EMG`/`GSR` 通道并直接跃升 L4！
+- **脑–心实测 L4 精选前 20 套（共 `81` 套：PhysioNet `7` + External `3` + OpenNeuro `71`，按容量排序）**：
+
+| 全局 ID | 轨道 | v2 声明级别 | 实测 L4 模态组合 | 实测重叠 (s) | 容量 (GB/GiB) |
+| --- | --- | --- | --- | ---: | ---: |
+| `openneuro-eeg:ds004024` | `track3_openneuro` | `L3_shared_container_or_hardware_clock` | `ECG+EEG+EMG+EOG` | 58.8 | 1,083.04 |
+| `openneuro-eeg:ds005127` | `track3_openneuro` | `L3_shared_container_or_hardware_clock` | `ECG+EEG+EMG` | 377.2 | 418.37 |
+| `other-biosignals:openneuro_ds004080` | `track3_openneuro` | `L0_single_modality` | `ECG+EEG+EOG` | 190.5 | 269.11 |
+| `multimodal-psg-eog:physionet:challenge-2018` | `track1_physionet` | `L3_shared_container_or_hardware_clock` | `ECG+EEG+EMG+EOG+RESP+SPO2` | 31,875.0 | 266.60 |
+| `openneuro-eeg:ds008302` | `track3_openneuro` | `L3_shared_container_or_hardware_clock` | `ECG+EEG+PPG` | 229.9 | 209.31 |
+| `openneuro-eeg:ds006040` | `track3_openneuro` | `L3_shared_container_or_hardware_clock` | `ECG+EEG` | 183.5 | 182.90 |
+| `other-biosignals:openneuro_ds005356` | `track3_openneuro` | `L0_single_modality` | `ECG+EEG+EOG+MEG` | 1,227.0 | 161.57 |
+| `openneuro-eeg:ds008834` | `track3_openneuro` | `L3_shared_container_or_hardware_clock` | `ECG+EEG+EOG` | 5,425.0 | 124.88 |
+| `openneuro-eeg:ds006866` | `track3_openneuro` | `L0_single_modality` | `ECG+EEG+GSR_EDA` | 2,471.9 | 124.80 |
+| `openneuro-eeg:ds008349` | `track3_openneuro` | `L0_single_modality` | `ECG+EEG+EOG+GSR_EDA` | 270.2 | 122.22 |
+| `openneuro-eeg:ds005170` | `track3_openneuro` | `L0_single_modality` | `ECG+EEG+EMG` | 327.0 | 97.42 |
+| `openneuro-eeg:ds003602` | `track3_openneuro` | `L0_single_modality` | `ECG+EEG+EOG` | 312.6 | 78.56 |
+| `openneuro-eeg:ds008836` | `track3_openneuro` | `L3_shared_container_or_hardware_clock` | `ECG+EEG+EMG+GSR_EDA+PPG+RESP` | 1,908.8 | 72.65 |
+| `openneuro-eeg:ds003768` | `track3_openneuro` | `L3_shared_container_or_hardware_clock` | `ECG+EEG+EOG` | 613.7 | 70.13 |
+| `openneuro-eeg:ds005114` | `track3_openneuro` | `L0_single_modality` | `ECG+EEG+EOG` | 334.3 | 59.98 |
+| `openneuro-eeg:ds006861` | `track3_openneuro` | `L0_single_modality` | `ECG+EEG+GSR_EDA` | 1,180.0 | 55.97 |
+| `openneuro-eeg:ds004572` | `track3_openneuro` | `L3_shared_container_or_hardware_clock` | `ECG+EEG+EOG` | 300.0 | 46.77 |
+| `openneuro-eeg:ds005280` | `track3_openneuro` | `L0_single_modality` | `ECG+EEG` | 529.4 | 45.50 |
+| `openneuro-eeg:ds006848` | `track3_openneuro` | `L3_shared_container_or_hardware_clock` | `ECG+EEG+PPG` | 728.3 | 44.38 |
+| `openneuro-eeg:ds007216` | `track3_openneuro` | `L2_same_subject_or_session_name` | `ECG+EEG` | 519.9 | 43.16 |
+
+### 11.3 坏文件、阻断站点与元数据打架实测排雷表
+
+| 排雷类别 | 实测套数 | 代表 / 完整清单与工程处置建议 |
+| --- | ---: | --- |
+| **OpenNeuro 损坏/不可读 (`FAIL_CORRUPT_OR_UNREADABLE`)** | **30** | 全部 30 套：`ds002181, ds002833, ds003039, ds003343, ds003421, ds003570, ds003574, ds003751, ds004148, ds004166, ds004306, ds004388, ds004389, ds004502, ds004563, ds004718, ds004902, ds004952, ds005273, ds005363, ds005692, ds005697, ds005841, ds006554, ds006576, ds006735, ds007175, ds007181, ds007521, ds009134`（多为 `.vhdr` 指针指向缺失 `.eeg`/`.vmrk`、`.set` 缺 `.fdt` 或二进制头损毁；预训练管线须前置剔除或修复指针） |
+| **OpenNeuro S3 阻断 (`BLOCKED_NET_OR_PORTAL`)** | **10** | 全部 10 套：`ds003505, ds005516, ds006159, ds007994, ds008095, ds008427, ds008858, ds009133, ds009206, ds009215`（S3 返回 404/AccessDenied，暂不可直下） |
+| **External 站点阻断 (`BLOCKED_NET_OR_PORTAL`)** | **3** | `eeg-other:nmt_scalp_eeg, emg:ninapro_db10_meganepro, multimodal-psg-eog:ext:isruc-sleep`（`nmt_scalp_eeg` SSL 错误、`ninapro_db10_meganepro` Dataverse 403、`isruc-sleep` 仅 Google Drive 目录） |
+| **主库空波形 (`EMPTY_OR_NO_WAVEFORM`)** | **4** | `ecg:crisdb, ecg:mvtdb, eeg-other:upf_bonn_eeg, ppg:uci_ppg_dalia`（仅含特征/文档或原始链接缺失） |
+| **README/许可冲突主动跳过 (`SKIPPED`)** | **2** | `openneuro-eeg:ds005385, openneuro-eeg:ds008878`（尊重 README 36 个月保护期/非授权公开声明，不下载原始波形） |
+| **二进制 vs BIDS 元数据打架** | **73** | 细分 `{'ch_count_mismatch': 31, 'dur_mismatch': 21, 'vhdr_pointer_mismatch': 12, 'fdt_pointer_mismatch': 11, 'fs_mismatch': 3}`（以二进制实解采样率/通道数/时长为准，绝不盲信 `*_eeg.json`/`*_channels.tsv`） |
+| **物理质检异常（平线/伪迹/削波/NaN/INT24 哨兵）** | **平线 96 / 严伪迹 23** | `high_clipping=12`、`high_nan_inf=6`；BioSemi `INT24_MIN` (`-8388608`) 哨兵实测命中 **3 套**：`eeg-other:physionet_earh, eeg-other:physionet_earndb, openneuro-eeg:ds003645`；全量 PhysioNet 文件 SHA-256 失配 **`0`** 处 |
+
+### 11.4 本地 H 盘“检完即删”零残留工程证据
+
+- 全部 **`799/799`** 项实操任务均经 `SafeTempWorkspace` 隔离运行于本地 H 盘临时目录（单集峰值 **`3,832.94 MiB`**），落盘回执后立即彻底清空并校验 `tmp_cleanup_ok=True`（失败数 **`0`**）；全程 H 盘可用空间最低值为 **`320.792 GB`**（远高于 30 GB 红线），最终独立复核确认临时目录残留为 **`[]`**。
+
+## 12. 剩余 5 套 `paper_only`、排雷清单与可执行路线图
 
 1. **剩余未打通 `paper_only`（5 套）**：`ecg:tianchi-hefei-ecg, eeg-other:mahnob_hci, emg:putemg_poznan, multimodal-psg-eog:ext:amigos, multimodal-psg-eog:ext:deap`（TLS 错证 / 子页 404 / 静默跳转主页）。已升级 7 套：`nmt_scalp_eeg`, `upf_bonn_eeg`, `synapse_deepbeat` (2026-12-14 重传 7 文件), `synapse_ummc_simband`, `kaggle_fors_emg` (`0.3182 GB`, `ODbL 1.0`), `cpsc-2020` (镜像 docstring), `bremen_emg_uka` (`open_registration`)。
-2. **重大风险排雷**：`ICENTIA11K` (`631k h`, NC)、`emg2pose`/`emg2qwerty` (NC)、`BDSP Neurotech EEG` (`212k h`, CC BY-NC 4.0)、`challenge-2018` (`266.6 GB`, `ODC-By` vs `CCAL 3.0` 冲突)、`swec_ethz_longterm` (`2,656 h`, 仅科研教学)、`OpenNeuro` 12 套 CC0 冲突、TUH `TUEG v2.0.2` 停发报告、`EEG-To-Text` 撤回警示（`arXiv:2405.06459`）。
-3. **两周落地路径**：第 1–3 天提交 NSRR + PhysioNet/BDSP CITI（优先申请 `HEEDB v5.0`、`BDSP Neurotech EEG`、`MC-MED`、`MIMIC-IV-Note`），并行拉取 Tier A 种子集（`CinC 2018` 注意许可、`VitalDB`、`PTB-XL`、`MIMIC-IV-ECG`、`OpenNeuro ds004024/ds004279/ds006374/ds005873`、`BIG IDEAs`）；第 4–7 天做 `L4` 波形级互相关对齐与压缩比实测；第 8–10 天跑 50M–300M 消融与真实 MFU；第 11–14 天定稿算力申请包。
+2. **重大合规与工程排雷**：`ICENTIA11K` (`631k h`, NC)、`emg2pose`/`emg2qwerty` (NC)、`BDSP Neurotech EEG` (`212k h`, CC BY-NC 4.0)、`challenge-2018` (`266.6 GB`, `ODC-By` vs `CCAL 3.0` 冲突)、`swec_ethz_longterm` (`2,656 h`, 仅科研教学)、`OpenNeuro` 12 套 CC0 冲突、30 套 OpenNeuro 实测损毁库、73 套 BIDS 元数据打架库、3 套 BioSemi `INT24_MIN` 哨兵库、TUH `TUEG v2.0.2` 停发报告、`EEG-To-Text` 撤回警示（`arXiv:2405.06459`）。
+3. **两周落地路径（Round 3 实操验真已前置完成）**：第 1–3 天提交 NSRR + PhysioNet/BDSP CITI（优先申请 `HEEDB v5.0`、`BDSP Neurotech EEG`、`MC-MED`、`MIMIC-IV-Note`），直接基于 v3.0 实测通过清单拉取 `679` 套可用 `open_direct` 种子集（优先 `81` 套脑–心实测 L4 与 `212` 套全量 L4，前置屏蔽 `30` 套损毁与 `13` 套阻断库）；第 4–7 天执行 `D4-03-3D` 硬件偏斜预筛与全量重采样压测；第 8–10 天跑 50M–300M 消融与真实 MFU；第 11–14 天定稿算力申请包。

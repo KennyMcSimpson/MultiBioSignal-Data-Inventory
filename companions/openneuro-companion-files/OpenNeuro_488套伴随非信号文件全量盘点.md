@@ -26,7 +26,7 @@
 | `sourcedata` | 60,496 | 6.45% | 1714.66 | `sourcedata/**` 原始设备文件/备份（含嵌套） |
 | `spatial_electrode_geometry` | 48,056 | 5.12% | 64.92 | `*_electrodes.tsv`、`*_coordsystem.json`、`pos/`、`headmodel/` |
 | `other_non_eeg_modalities` | 44,473 | 4.74% | 3341.04 | `sub-*/` 下 MRI/fMRI/MEG/NIRS/iEEG/EMG/ECG/Motion/眼动/视频等 |
-| `behavioral_logs` | 30,829 | 3.29% | 72.94 | `sub-*/beh|behavior/**` 及 `*_responses.csv`/`.iqdat` |
+| `behavioral_logs` | 30,829 | 3.29% | 72.94 | `sub-*/beh\|behavior/**` 及 `*_responses.csv`/`.iqdat` |
 | `root_clinical_tables` | 20,216 | 2.15% | 0.01 | 根级 `participants.tsv/json` 与 `sessions/scans.tsv/json` |
 | `code_and_scripts` | 7,710 | 0.82% | 7.43 | 顶层 `code/**`（大小写不敏感）分析/范式代码 |
 | `documentation_governance` | 1,460 | 0.16% | 0.00 | 根级 `dataset_description.json`、`README*`、`CHANGES*`、`LICENSE*`、`*.pdf/docx/md` |
@@ -48,7 +48,7 @@
 | `phenotype/**` 问卷电池 | 0 | **20** | 4.1% | 175 | 87 `.tsv` + 87 `.json`（87/87 已拉取字典）+ 1 `.png` |
 | `events.tsv`（raw 侧实证） | 432（混入 json-only） | **433** | 88.7% | 101,817 | 另有 `events.json`-only：**3** 套（ds003810, ds004200, ds005079，合计 `has_events_files=436`）；`derivatives/` 内含 `*_events.tsv`：15 套（如 `ds003555`=227）；`*_stim.tsv.gz/.json`：2 套（4,372 文件） |
 | `stimuli/**` 多媒体刺激 | 0 | **106** | 21.7% | 120,626 | 图 87,718 / 视 21,633 / 音 2,041 / 文本对齐 865 |
-| `sub-*/beh|behavior/**`（互斥归类） | 52 | **51** | 10.5% | 30,829 | 互斥口径（`events` 优先于 `beh`，含 `ds006803` 无 `beh/` 目录之 `*_responses.csv`）；**全树任意 `beh`/`behavior`/`behavioral` 子目录=`61` 套**，raw `sub-*/beh` 子目录=`52` 套 |
+| `sub-*/beh\|behavior/**`（互斥归类） | 52 | **51** | 10.5% | 30,829 | 互斥口径（`events` 优先于 `beh`，含 `ds006803` 无 `beh/` 目录之 `*_responses.csv`）；**全树任意 `beh`/`behavior`/`behavioral` 子目录=`61` 套**，raw `sub-*/beh` 子目录=`52` 套 |
 | `electrodes.tsv` | 216 | **216** | 44.3% | 25,299 | `coordsystem.json`：193 套 |
 | `sessions.tsv` / `scans.tsv` | 24 / 153 | **25 / 153** | 5.1% / 31.4% | — | 纵向会话/扫描元表 |
 | `derivatives/**` | 61 (42,815) | **135** | 27.7% | 102,334 | 较昨日多发现 74 套、59,535 文件 |
